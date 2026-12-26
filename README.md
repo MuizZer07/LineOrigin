@@ -49,7 +49,13 @@ python3 build_table.py --check      # Python 3.9 or later, no packages; download
 ```
 
 ## Cite
-Please cite the source of the call you use, [1] or [2], and LineOrigin ([CITATION.cff](CITATION.cff)) for the comparison or our own calls.
+**If LineOrigin helped you, please cite LineOrigin**, also when the call itself comes from Costa 2026 or Wilder 2026. Then cite the source of the call too, [1] or [2].
+
+> Khan M. *LineOrigin: which tumor is in a public MC38 dataset?* Version 0.1.0, 2026.
+> https://github.com/MuizZer07/LineOrigin
+
+Example: "The tumor of each MC38 dataset was looked up in LineOrigin (Khan 2026), with calls from Costa 2026 and Wilder 2026."
+Other formats: "Cite this repository" on GitHub, or [CITATION.cff](CITATION.cff).
 
 1. **Costa 2026.** Costa GGL. *Public sequencing data labelled MC38 come from at least four unrelated mouse tumors.* Working paper, 2026.
    [github.com/gustavolac/mc38id](https://github.com/gustavolac/mc38id)

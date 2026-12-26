@@ -12,7 +12,7 @@ SAME = {"B16F10": "B16-F10"}
 CITED = {"mc38id": "costa_2026", "preprint": "wilder_2026", "lineorigin": "lineorigin"}      # full references: REFERENCES.md
 KNOWN = {"CT26", "4T1", "B16-F10", "Lewis lung carcinoma"}
 RETRACTED = {"33830945"}                                    # all linked PubMed records checked on 2026-12-25
-COSTA_NOTES = {                                             # studies with more than one signal, from his run table
+COSTA_NOTES = {                                             # studies with more than one signal, from the source's run table
     "PRJNA1129022": "tumor B and CT26 together in all 3 runs",
     "PRJNA801871": "different samples differ: 6 control runs are tumor B, 6 sgHcar1 runs are CT26",
     "PRJNA859788": "different samples differ: 3 runs are tumor A, 7 tumor C, 2 tumor C with a little CT26",

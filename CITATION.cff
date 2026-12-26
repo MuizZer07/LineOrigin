@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the source of the call you use (see references) and LineOrigin for the comparison or its own calls."
+message: "If LineOrigin helped you, please cite LineOrigin, and also the source of the call you use (see references)."
 title: "LineOrigin: which tumor is in a public MC38 dataset?"
 type: dataset
 authors:
