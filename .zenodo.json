@@ -1,0 +1,15 @@
+{
+  "title": "LineOrigin: which tumor is in a public MC38 dataset?",
+  "upload_type": "dataset",
+  "description": "<p>A lookup of public studies labelled MC38, a mouse tumor used in cancer immunotherapy research. For 405 studies it shows which of at least four tumors their public data show, what each source says (Costa 2026, Wilder 2026 and our own analysis), and whether they agree.</p><p>Page: https://muizzer07.github.io/LineOrigin/</p><p>Table, figures and text: CC BY 4.0. Code: MIT. If LineOrigin helped you, please cite it together with the source of the call you use.</p>",
+  "creators": [{"name": "Khan, Muiz", "affiliation": "Department of Computer Science, Wayne State University, Detroit, MI, USA"}],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": ["MC38", "mouse tumor model", "cell line authentication", "cancer immunotherapy", "public sequencing data"],
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.25548103", "relation": "isDerivedFrom", "scheme": "doi"},
+    {"identifier": "https://github.com/gustavolac/mc38id", "relation": "isDerivedFrom", "scheme": "url"},
+    {"identifier": "https://muizzer07.github.io/LineOrigin/", "relation": "isSupplementTo", "scheme": "url"}
+  ]
+}
