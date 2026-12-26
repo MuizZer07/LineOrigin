@@ -6,6 +6,10 @@ mouse model in cancer immunotherapy. (We cannot tell you which tumor is the orig
 
 **[Open the lookup](https://muizzer07.github.io/LineOrigin/)** · [Guide](docs/GUIDE.md) · [The conjecture and the grant](docs/CONJECTURE.md) · [Table](docs/table.tsv) · [Methods](METHODS.md) · [References](REFERENCES.md)
 
+**Watch the demo (1:48):** look up a study, see the evidence, compare two papers.
+
+[![Demo video: comparing two studies on the LineOrigin page. Opens YouTube](docs/figures/demo_video.png)](https://youtu.be/0ZatgDrz3jE)
+
 ![The lookup page after a search for one study: tumor C, and all three sources agree](docs/figures/page_search.png)
 
 ## The problem

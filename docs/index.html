@@ -48,6 +48,7 @@ ol{padding-left:22px;max-width:78ch}ol li{all:revert;margin-bottom:8px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:860px){.two{grid-template-columns:1fr}}
 .fig{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
 .fig svg{display:block;width:100%;height:auto}.fig text{fill:var(--soft);font-size:12px}.fig .hit{cursor:pointer}
+#play{display:block;padding:0;border-radius:10px;overflow:hidden;width:100%}#play img,#player iframe{display:block;width:100%;height:auto;aspect-ratio:64/27;border:0}
 #compare .verdict{font-size:1.15rem;font-weight:600;margin:8px 0}
 #tip{position:fixed;z-index:9;max-width:320px;padding:6px 10px;border-radius:6px;background:var(--ink);color:var(--bg);font-size:.85rem;pointer-events:none}
 @media(max-width:640px){.row{grid-template-columns:84px 1fr 92px;gap:8px;font-size:.82rem}}
@@ -58,7 +59,7 @@ ol{padding-left:22px;max-width:78ch}ol li{all:revert;margin-bottom:8px}
 <h1>Which tumor is in a public MC38 dataset?</h1>
 <p>Public data labelled MC38, a mouse cancer model, come from at least four tumors that share almost no mutations. Look up a study to see which
 one its data show, and who says so.</p>
-<p>A call describes deposited data. It does not tell you what is in your freezer. <a href="#limits">Limits</a> · <a href="https://github.com/MuizZer07/LineOrigin/blob/main/docs/GUIDE.md">How to read this page</a> · <a href="https://github.com/MuizZer07/LineOrigin/blob/main/docs/CONJECTURE.md">The conjecture and the grant</a></p>
+<p>A call describes deposited data. It does not tell you what is in your freezer. <a href="#video">Watch the demo (1:48)</a> · <a href="#limits">Limits</a> · <a href="https://github.com/MuizZer07/LineOrigin/blob/main/docs/GUIDE.md">How to read this page</a> · <a href="https://github.com/MuizZer07/LineOrigin/blob/main/docs/CONJECTURE.md">The conjecture and the grant</a></p>
 <label for="q">Study number, paper title or PubMed ID</label>
 <input id="q" type="search" placeholder="GSE262868, PRJNA1094412, checkpoint…" autocomplete="off">
 <div class="filters" id="tumors" role="group" aria-label="Tumor"></div>
@@ -73,6 +74,10 @@ one its data show, and who says so.</p>
 <figure class="fig" style="margin:0"><h3>Share of tumor A mutations in each study</h3><p class="soft">Each dot is one study read by Wilder 2026. Select a dot to open it.</p><div id="strip"></div></figure>
 </div>
 <p class="soft">The same numbers as tables: <a href="table.tsv">one row per study</a>, <a href="evidence_runs.tsv">one row per sample</a>, <a href="evidence_changes.tsv">named changes</a>.</p>
+<h2 id="video">Watch the demo</h2>
+<p>How to look up a study, see the evidence and compare two papers, in 1:48. <a href="https://youtu.be/0ZatgDrz3jE">Open it on YouTube</a></p>
+<div id="player"><button id="play" aria-label="Play the demo video (loads YouTube)"><img src="figures/demo_video.png" width="1280" height="540" loading="lazy" alt=""></button></div>
+<p class="soft">The video loads from YouTube only after you select it.</p>
 <h2>The tumors</h2>
 <dl>
 <dt class="tag A">Tumor A</dt><dd>The two MC38 stocks sequenced by Schrörs 2023. Carries Ptpn11 G503V.</dd>
@@ -261,6 +266,7 @@ function draw(){
 }
 $("q").oninput=()=>{tumor=null;year=null;shown=50;draw()};
 $("more").onclick=()=>{shown+=50;draw()};
+$("play").onclick=()=>{const f=el("iframe");f.src="https://www.youtube-nocookie.com/embed/0ZatgDrz3jE?autoplay=1";f.title="LineOrigin demo video";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";$("player").replaceChildren(f);f.focus()};
 draw();years();strip();route();
 </script>
 </body>

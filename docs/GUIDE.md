@@ -1,6 +1,7 @@
 # Guide: how to use LineOrigin and read its pictures
 
 You need no biology software and no sequencing files. Everything below works on the [page](https://muizzer07.github.io/LineOrigin/) itself.
+Prefer to watch? The [demo video](https://youtu.be/0ZatgDrz3jE) shows all of it in 1:48.
 
 ## The idea in one minute
 **MC38** is the name of a mouse tumor that many laboratories use to study cancer treatments. Public data with that name come from **at least four different tumors**.
