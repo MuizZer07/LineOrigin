@@ -20,6 +20,11 @@
 7. Privette S. *MC38 Literature, Cell-Bank and Marker-Expression Audit for Claude Conjectures #290* (v1.0.0). 2026.
    https://github.com/sirxcott/mc38-conjecture-290-audit. CC BY 4.0.
 
+## Software used for our own check
+8. Khan M. *Bio-STEWARD: Scientific Toolkit for Engineering, Workflow Assurance, Reproducibility, and Development* (v1.5.0). Zenodo, 2026.
+   https://doi.org/10.5281/zenodo.25579246. Code: https://github.com/MuizZer07/Bio-STEWARD. MIT. By the author of LineOrigin. It froze the rule for comparing our
+   calls with the sources ([METHODS](METHODS.md)). It checks declared rules, not whether the science is right.
+
 ## Data
 Sequencing data: the depositors of each study, named by accession in `table.tsv`. Titles from the European Nucleotide Archive, series numbers from NCBI GEO,
 both read on 25 December 2026.

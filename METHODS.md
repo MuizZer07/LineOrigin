@@ -50,7 +50,7 @@ lists of each stock's own mutations.
 **Status.** Exploratory. The rules for tumor A were amended once after first results were seen, because a control demanded exact equality that the method cannot give. No call changed.
 
 ## Do our calls agree with the sources?
-For 16 stocks we fixed the rule before we looked up what the sources say. Our development history records this, but it is not public, so you have to take our word. Rule: "consistent" needs at least 8 comparable stocks, 3 of them not tumor A, and no disagreement.
+For 16 stocks we fixed the rule before we looked up what the sources say. We froze the plan, the comparison script and our own calls with Bio-STEWARD 1.5.0 [8], which stores a fingerprint of each file and reports any later change. Its record is in our development history, which is not public, so you still have to take our word. Rule: "consistent" needs at least 8 comparable stocks, 3 of them not tumor A, and no disagreement.
 
 | | Stocks | Agree | Disagree |
 |---|---|---|---|
