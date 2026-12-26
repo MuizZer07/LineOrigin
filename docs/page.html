@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LineOrigin: which tumor is in a public MC38 dataset?</title>
 <style>
-:root{--bg:#fbfaf7;--card:#fff;--ink:#1d2320;--soft:#5b655f;--line:#dcdfd9;--accent:#17594a;--a:#dcebf7;--b:#fbe3cf;--c:#cdefe7;--d:#fbeabf;--x:#e9eae6}
-@media(prefers-color-scheme:dark){:root{--bg:#141816;--card:#1c211f;--ink:#e8ebe8;--soft:#a3ada7;--line:#333b37;--accent:#7fd0ba;--a:#1f4059;--b:#5c3a1b;--c:#0f5247;--d:#5c4711;--x:#343b38}}
+:root{--bg:#fbfaf7;--card:#fff;--ink:#1d2320;--soft:#5b655f;--line:#dcdfd9;--accent:#17594a;--a:#dcebf7;--b:#fbe3cf;--c:#cdefe7;--d:#ecdcf2;--x:#e9eae6;--ma:#257de0;--mb:#e0701c;--mc:#00a888;--md:#8a3fa0;--mx:#8b938e;--track:#eceee9}
+@media(prefers-color-scheme:dark){:root{--bg:#141816;--card:#1c211f;--ink:#e8ebe8;--soft:#a3ada7;--line:#333b37;--accent:#7fd0ba;--a:#1f4059;--b:#5c3a1b;--c:#0f5247;--d:#4b2a58;--x:#343b38;--ma:#338ced;--mb:#e07a2c;--mc:#00a888;--md:#c060b0;--mx:#8b938e;--track:#2a312e}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 main{max-width:1080px;margin:0 auto;padding:40px 20px 64px}
@@ -32,7 +32,25 @@ dt{align-self:start}dd{margin:0}
 h2{font-size:1.25rem;margin:36px 0 8px}
 .report{font-size:.85rem}
 ol{padding-left:22px;max-width:78ch}ol li{all:revert;margin-bottom:8px}
-@media(max-width:640px){li{grid-template-columns:1fr}}
+@media(max-width:640px){#list li{grid-template-columns:1fr}}
+.acts{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px}
+.panel{grid-column:1/-1;border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+.panel h3,.fig h3{font-size:1rem;margin:14px 0 2px}.panel h3:first-child{margin-top:0}
+.row{display:grid;grid-template-columns:118px 1fr 132px;gap:12px;align-items:center;min-height:30px;font-size:.9rem}
+.track{position:relative;height:22px;background:var(--track);border-radius:4px}
+.track i{position:absolute;top:0;bottom:0;border-left:2px dashed var(--soft)}
+.bar{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}
+.dot{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;padding:0;border:2px solid var(--card);border-radius:50%;cursor:default}
+.dot.w{border-radius:2px;transform:rotate(45deg)}.dot.l{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%);border:0}
+.scale{display:flex;justify-content:space-between;font-size:.78rem;color:var(--soft)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.85rem;color:var(--soft);margin:4px 0 8px}.key b{display:inline-block;width:12px;height:12px;margin-right:6px;background:var(--soft);vertical-align:-1px}
+.wide{overflow-x:auto}table{border-collapse:collapse;font-size:.85rem}th,td{text-align:left;padding:4px 10px 4px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:860px){.two{grid-template-columns:1fr}}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.fig svg{display:block;width:100%;height:auto}.fig text{fill:var(--soft);font-size:12px}.fig .hit{cursor:pointer}
+#compare .verdict{font-size:1.15rem;font-weight:600;margin:8px 0}
+#tip{position:fixed;z-index:9;max-width:320px;padding:6px 10px;border-radius:6px;background:var(--ink);color:var(--bg);font-size:.85rem;pointer-events:none}
+@media(max-width:640px){.row{grid-template-columns:84px 1fr 92px;gap:8px;font-size:.82rem}}
 </style>
 </head>
 <body>
@@ -40,14 +58,21 @@ ol{padding-left:22px;max-width:78ch}ol li{all:revert;margin-bottom:8px}
 <h1>Which tumor is in a public MC38 dataset?</h1>
 <p>Public data labelled MC38, a mouse cancer model, come from at least four tumors that share almost no mutations. Look up a study to see which
 one its data show, and who says so.</p>
-<p>A call describes deposited data. It does not tell you what is in your freezer. <a href="#limits">Limits</a></p>
+<p>A call describes deposited data. It does not tell you what is in your freezer. <a href="#limits">Limits</a> · <a href="https://github.com/MuizZer07/LineOrigin/blob/main/docs/GUIDE.md">How to read this page</a></p>
 <label for="q">Study number, paper title or PubMed ID</label>
 <input id="q" type="search" placeholder="GSE262868, PRJNA1094412, checkpoint…" autocomplete="off">
 <div class="filters" id="tumors" role="group" aria-label="Tumor"></div>
+<section id="compare" class="fig" hidden aria-live="polite"></section>
 <p id="count" class="soft" role="status"></p>
 <ul id="list"></ul>
 <button id="more" hidden>Show more</button>
 
+<h2 id="overview">All studies at a glance</h2>
+<div class="two">
+<figure class="fig" style="margin:0"><h3>Studies by year of deposit</h3><p class="soft">Select a bar to list its studies.</p><div class="key" id="yearkey"></div><div id="years"></div></figure>
+<figure class="fig" style="margin:0"><h3>Share of tumor A mutations in each study</h3><p class="soft">Each dot is one study read by Wilder 2026. Select a dot to open it.</p><div id="strip"></div></figure>
+</div>
+<p class="soft">The same numbers as tables: <a href="table.tsv">one row per study</a>, <a href="evidence_runs.tsv">one row per sample</a>, <a href="evidence_changes.tsv">named changes</a>.</p>
 <h2>The tumors</h2>
 <dl>
 <dt class="tag A">Tumor A</dt><dd>The two MC38 stocks sequenced by Schrörs 2023. Carries Ptpn11 G503V.</dd>
@@ -79,16 +104,17 @@ differences in transcriptome, mutanome and neoantigen expression.</i> Front Immu
 <a href="table.tsv">table.tsv</a>. <a href="https://github.com/MuizZer07/LineOrigin">Code, methods and full reference list</a>.</p>
 <h2 id="cite">Cite</h2>
 <p>If this page helped you, please cite LineOrigin, and also the source of the call you use.<br>
-Khan M. <i>LineOrigin: which tumor is in a public MC38 dataset?</i> Version 0.1.0, 2026. <a href="https://github.com/MuizZer07/LineOrigin">https://github.com/MuizZer07/LineOrigin</a></p>
+Khan M. <i>LineOrigin: which tumor is in a public MC38 dataset?</i> Zenodo, 2026. <a href="https://doi.org/10.5281/zenodo.25646136">doi:10.5281/zenodo.25646136</a></p>
 <p>Made by Muiz Khan, Department of Computer Science, Wayne State University. <a href="https://github.com/MuizZer07">GitHub</a> · <a href="https://scholar.google.com/citations?user=KgRBCVAAAAAJ">Google Scholar</a> · <a href="https://www.linkedin.com/in/muiz-ahmed-khan/">LinkedIn</a> · <a href="https://www.researchgate.net/profile/Muiz-Ahmed-Khan">ResearchGate</a></p>
 </main>
 <script>
 const ROWS=/*DATA*/[];
+const EV=/*EVIDENCE*/{};
 const NAME={A:"Tumor A",B:"Tumor B",C:"Tumor C",D:"Tumor D",other:"Another line",mixed:"More than one",none:"No call","":"Sources conflict"};
 const SOURCES=[["costa_2026","Costa 2026"],["wilder_2026","Wilder 2026"],["lineorigin","LineOrigin"]];
 const AGREE={"agree":"Sources agree","partly agree":"Sources partly agree","conflict":"Sources conflict","one source":"One source names it","no call":"No source names a tumor"};
 const $=id=>document.getElementById(id);
-let tumor=null,shown=50;
+let tumor=null,year=null,shown=50,opened=new Set(),picked=[];
 const clean=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
 function query(s){                                  // accept pasted links, "PMID 123" and stray punctuation
   const ids=s.match(/\b(GSE|PRJ[A-Z]{2}|[SED]RR)\d+\b/gi)||(/pubmed|pmid/i.test(s)&&s.match(/\b\d{6,}\b/g));
@@ -115,25 +141,124 @@ function card(r){
   for(const [k,n] of SOURCES)if(r[k])says.append(el("span","",n+": "+NAME[r[k]].toLowerCase().replace(/tumor (.)/,(m,x)=>"tumor "+x.toUpperCase())+(r[k+"_note"]?" ("+r[k+"_note"]+")":"")+(k==="wilder_2026"&&r.wilder_2026_sites?", "+r.wilder_2026_sites.replace("/"," of ")+" tumor A sites mutated":"")));
   box.append(says);
   const report=link("Report an error","https://github.com/MuizZer07/LineOrigin/issues/new?template=correction.yml&title="+encodeURIComponent("Correction: "+r.study)+"&study="+r.study);
-  report.className="report";box.append(report);
+  report.className="report";
+  const acts=el("div","acts"),show=el("button","",opened.has(r.study)?"Hide evidence":"Show evidence"),cmp=el("button","",picked.includes(r.study)?"Remove from comparison":"Compare");
+  li.id=r.study;show.setAttribute("aria-expanded",opened.has(r.study));
+  show.onclick=()=>{opened.has(r.study)?opened.delete(r.study):opened.add(r.study);const n=card(r);li.replaceWith(n);n.querySelector("button").focus()};
+  cmp.onclick=()=>{picked=picked.includes(r.study)?picked.filter(x=>x!==r.study):[...picked,r.study].slice(-2);compare();draw()};
+  acts.append(show,cmp,link("Link to this study","#"+r.study),report);box.append(acts);
+  if(opened.has(r.study))li.append(panel(r));
   return li;
 }
+// ---------------------------------------------------------------- evidence of one study
+const SETS=["A","B","C","D","CT26","MCA205","B16-F10","4T1"],CHANGES=[["Ptpn11 G503V","A"],["Trp53 G242V","A"],["Kras G12C","B"],["Trp53 R245L","B"],["Kras G13R","C"],["Apc Q186*","D"],["Trp53 G263V","D"]];
+const color=k=>"var(--m"+(/^[A-D]$/.test(k)?k.toLowerCase():"x")+")",pct=x=>Math.round(100*x)+" %",count=s=>s.split("/").map(Number),full=k=>/^[A-D]$/.test(k)?"Tumor "+k:k;
+function tip(node,txt){node.dataset.tip=txt;node.setAttribute("aria-label",txt);node.setAttribute("tabindex","0");return node}
+function row(name,mid,end){const d=el("div","row");d.append(el("div","",name),mid,el("div","soft",end));return d}
+function points(study){                             // every share of a tumor's own mutations: [set, source, run, sample, with, readable]
+  const e=EV[study]||{},r=ROWS.find(x=>x.study===study),out=[];
+  for(const x of e.r||[])SETS.forEach((k,i)=>out.push([k,"Costa 2026",x[0],x[2],...count(x[5+i])]));
+  if(r.wilder_2026_sites)out.push(["A","Wilder 2026",r.wilder_2026_run,"",...count(r.wilder_2026_sites)]);
+  if(e.l)out.push(["A","LineOrigin",e.l[0],"",...count(e.l[1])]);
+  return out}
+function fingerprint(study){
+  const box=el("div"),all=points(study),ok=all.filter(p=>p[5]>=10);
+  const keep=SETS.filter((k,i)=>i<4||ok.some(p=>p[0]===k&&p[4]/p[5]>=.3));
+  for(const k of keep){
+    const t=el("div","track"),mine=ok.filter(p=>p[0]===k);
+    for(const p of mine){const b=tip(el("span","dot "+(p[1][0]==="W"?"w":p[1][0]==="L"?"l":"")),p[1]+", "+p[2]+(p[3]?" ("+p[3]+")":"")+": "+p[4]+" of "+p[5]+" "+full(k)+" sites mutated, "+pct(p[4]/p[5]));
+      b.style.left="calc(7px + (100% - 14px)*"+p[4]/p[5]+")";b.style.background=color(k);t.append(b)}
+    const s=mine.map(p=>p[4]/p[5]),lo=Math.min(...s),hi=Math.max(...s);
+    box.append(row(full(k),t,s.length?(pct(lo)===pct(hi)?pct(lo):Math.round(100*lo)+" to "+pct(hi)):"not readable"))}
+  const sc=el("div","scale");sc.append(el("span","","0 %"),el("span","","50 %"),el("span","","100 %"));box.append(row("",sc,""));
+  if(all.length>ok.length)box.append(el("p","soft",all.length-ok.length+" counts with fewer than 10 readable sites are not drawn. They are in the table below."));
+  return box}
+function changes(study){
+  const c=(EV[study]||{}).c;if(!c)return null;
+  const box=el("div");
+  CHANGES.forEach(([n,k],i)=>{const [x,all]=count(c[i+1]),t=el("div","track");
+    if(all){const b=tip(el("span","bar"),n+": "+x+" of "+all+" reads carry it, "+pct(x/all)+" ("+c[0]+", Wilder 2026)");b.style.width=100*x/all+"%";b.style.background=color(k);if(x)t.append(b);else tip(t,b.dataset.tip)}
+    box.append(row(n+" ("+k+")",t,all?x+" of "+all+" reads":"not read"))});
+  return box}
+function numbers(r){
+  const e=EV[r.study]||{},d=el("details"),w=el("div","wide"),t=el("table");d.append(el("summary","","All numbers of this study"));
+  const line=(tag,cells)=>{const tr=el("tr");for(const c of cells)tr.append(el(tag,"",c));t.append(tr)};
+  line("th",["Source","Run","Data","Sample","The source's answer","Mouse strain",...SETS.map(full)]);
+  for(const x of e.r||[])line("td",["Costa 2026",x[0],x[1],x[2],x[3].replaceAll("_"," "),x[4],...x.slice(5)]);
+  if(r.wilder_2026)line("td",["Wilder 2026",r.wilder_2026_run,"","",NAME[r.wilder_2026],"",r.wilder_2026_sites]);
+  if(e.l)line("td",["LineOrigin",e.l[0],"","",NAME[r.lineorigin],"",e.l[1]]);
+  w.append(t);d.append(w,el("p","soft","Each cell: mutated sites / readable sites. A site is a place in the genome where only that tumor or line is known to be mutated."));return d}
+function panel(r){
+  const p=el("div","panel"),key=el("div","key"),c=changes(r.study);
+  p.append(el("h3","","Whose mutations are in the data?"),el("p","soft","Each mark shows how many of a tumor's own mutations one analysis found. A tumor that is there gives a high share; the others stay near 0 %. A few per cent is background."));
+  for(const [cls,n] of [["","one sample, Costa 2026"],["w","one sample, Wilder 2026"],["l","one sample, LineOrigin"]]){const s=el("span"),b=el("b");if(!cls)b.style.borderRadius="50%";if(cls==="w")b.style.transform="rotate(45deg) scale(.85)";if(cls==="l")b.style.clipPath="polygon(50% 0,100% 100%,0 100%)";s.append(b,n);key.append(s)}
+  p.append(key,fingerprint(r.study));
+  if(c)p.append(el("h3","","Known mutations of each tumor"),el("p","soft","Share of the reads at that place that carry the change. The letter is the tumor that it marks. Normal cells in the sample lower the share."),c);
+  p.append(numbers(r));return p}
+// ---------------------------------------------------------------- two studies
+function verdict(a,b){                              // [headline, explanation]
+  const t=[a.tumor,b.tumor],one=k=>/^[A-D]$/.test(k);
+  if(t.every(one))return t[0]===t[1]?["Same tumor: "+t[0],"Both data sets show tumor "+t[0]+". The stocks can still differ: cells change while they are grown."]:
+    ["Different tumors: "+t[0]+" and "+t[1],"The two data sets share the name MC38, not the tumor. A different result can come from that alone."];
+  if(t.includes("mixed"))return["Cannot be said","At least one study shows more than one tumor or line. Look at its samples one by one."];
+  if(t.includes("none")||t.includes(""))return["Cannot be said","No source names a tumor for at least one of the two studies."];
+  if(t.includes("other")&&t.some(one))return["Different","One data set shows a tumor or line that is none of the four."];
+  return["Cannot be said","Both data sets show something other than the four tumors. See the notes of the sources."]}
+function compare(){
+  const box=$("compare"),rows=picked.map(s=>ROWS.find(r=>r.study===s));box.hidden=!rows.length;if(!rows.length)return;
+  const clear=el("button","","Clear");clear.onclick=()=>{picked=[];compare();draw();$("q").focus()};
+  box.replaceChildren(el("h3","","Compare two studies"));
+  if(rows.length===1){box.append(el("p","",(rows[0].paper||rows[0].title||rows[0].study)+": "+NAME[rows[0].tumor]+". Now choose Compare on a second study."),clear);return}
+  const [head,why]=verdict(...rows),two=el("div","two");
+  box.append(el("p","verdict",head),el("p","",why));
+  for(const r of rows){const d=el("div");d.append(el("div","title",r.paper||r.title||r.study),el("p","soft",r.study+", "+NAME[r.tumor]+". "+AGREE[r.agreement]+"."),fingerprint(r.study));two.append(d)}
+  box.append(two,el("div","acts"));box.lastChild.append(clear,link("Link to this comparison","#"+picked.join("+")))}
+// ---------------------------------------------------------------- all studies
+const SVG="http://www.w3.org/2000/svg";
+function svg(tag,at,txt){const e=document.createElementNS(SVG,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!==undefined)e.textContent=txt;return e}
+function act(node,txt,go){tip(node,txt);node.setAttribute("role","button");node.classList.add("hit");node.onclick=go;node.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}};return node}
+const GROUPS=[["A","Tumor A"],["B","Tumor B"],["C","Tumor C"],["D","Tumor D"],["else","Another line or several"],["none","No call"]],group=r=>/^[A-D]$|^none$/.test(r.tumor)?r.tumor:"else";
+const shade=k=>k==="none"?"var(--line)":color(k);
+function years(){
+  const ys=[...new Set(ROWS.map(r=>r.deposited.slice(0,4)).filter(Boolean))].sort(),H=250,s=svg("svg",{viewBox:"0 0 480 300",role:"group","aria-label":"Studies by year and tumor"}),by=y=>ROWS.filter(r=>r.deposited.startsWith(y)),top=Math.max(...ys.map(y=>by(y).length)),w=440/ys.length;
+  ys.forEach((y,i)=>{let at=H+16;const all=by(y);
+    for(const [k,n] of GROUPS){const m=all.filter(r=>group(r)===k).length;if(!m)continue;const h=H*m/top;at-=h;
+      s.append(act(svg("rect",{x:30+i*w+2,y:at,width:w-4,height:Math.max(h-1.5,1),fill:shade(k),rx:2}),y+", "+n+": "+m+(m===1?" study":" studies"),()=>{$("q").value="";year=y;tumor=k==="else"?null:k;shown=50;draw();$("count").scrollIntoView({block:"center"})}))}
+    s.append(svg("text",{x:30+i*w+w/2,y:H+32,"text-anchor":"middle"},ys.length>9?"’"+y.slice(2):y),svg("text",{x:30+i*w+w/2,y:at-4,"text-anchor":"middle"},all.length))});
+  $("years").replaceChildren(s);
+  $("yearkey").replaceChildren(...GROUPS.map(([k,n])=>{const x=el("span"),b=el("b");b.style.background=shade(k);x.append(b,n);return x}));
+  const no=ROWS.filter(r=>!r.deposited).length;if(no)$("years").append(el("p","soft",no+" studies without a date in the sources are not drawn."))}
+function strip(){
+  const s=svg("svg",{viewBox:"0 0 480 330",role:"group","aria-label":"Share of tumor A mutations by study"}),X=x=>120+345*x;
+  GROUPS.forEach(([k,n],i)=>{const y=30+i*48;s.append(svg("text",{x:0,y:y+4},k==="else"?"Another, several":n),svg("line",{x1:X(0),x2:X(1),y1:y,y2:y,stroke:"var(--line)"}));
+    const seen={};ROWS.filter(r=>group(r)===k&&r.wilder_2026_sites).forEach(r=>{const [x,all]=count(r.wilder_2026_sites);if(all<10)return;const bin=Math.round(x/all*50),j=seen[bin]=(seen[bin]||0)+1,off=Math.min(18,Math.ceil((j-1)/2)*4)*(j%2?1:-1);
+      s.append(act(svg("circle",{cx:X(x/all),cy:y+off,r:4.5,fill:k==="none"?"var(--mx)":color(k),stroke:"var(--card)","stroke-width":1}),r.study+": "+x+" of "+all+" tumor A sites mutated, "+pct(x/all)+". "+NAME[r.tumor],()=>open(r.study)))})});
+  for(const v of [0,.5,1])s.append(svg("text",{x:X(v),y:320,"text-anchor":"middle"},pct(v)));
+  $("strip").replaceChildren(s);
+  const few=ROWS.filter(r=>r.wilder_2026_sites&&count(r.wilder_2026_sites)[1]<10).length;$("strip").append(el("p","soft",few+" studies with fewer than 10 readable sites are not drawn."))}
+function open(study){$("q").value=study;tumor=null;year=null;shown=50;opened.add(study);draw();const e=document.getElementById(study);if(e)e.scrollIntoView({block:"start"})}
+function route(){const ids=decodeURIComponent(location.hash.slice(1)).split("+").filter(s=>ROWS.some(r=>r.study===s));
+  if(ids.length===2&&ids[0]!==ids[1]){picked=ids;compare();draw();$("compare").scrollIntoView()}else if(ids.length===1)open(ids[0])}
+const TIP=el("div");TIP.id="tip";TIP.hidden=true;document.body.append(TIP);
+function hover(e){const t=e.target.closest&&e.target.closest("[data-tip]");TIP.hidden=!t;if(!t)return;TIP.textContent=t.dataset.tip;const b=t.getBoundingClientRect(),w=TIP.offsetWidth;TIP.style.left=Math.max(6,Math.min(innerWidth-w-6,b.left+b.width/2-w/2))+"px";TIP.style.top=(b.top>60?b.top-TIP.offsetHeight-8:b.bottom+8)+"px"}
+addEventListener("pointerover",hover);addEventListener("focusin",hover);addEventListener("scroll",()=>{TIP.hidden=true},{passive:true});addEventListener("hashchange",route);
 function draw(){
   const match=query($("q").value);
-  const hit=ROWS.filter(match);
+  const hit=ROWS.filter(r=>match(r)&&(year===null||r.deposited.startsWith(year)));
   const list=hit.filter(r=>tumor===null||r.tumor===tumor);
   $("tumors").replaceChildren(...[null,...Object.keys(NAME)].filter(k=>k===null||ROWS.some(r=>r.tumor===k)).map(k=>{
     const b=el("button","",(k===null?"All":NAME[k])+" "+(k===null?hit.length:hit.filter(r=>r.tumor===k).length));
     b.setAttribute("aria-pressed",tumor===k);
     b.onclick=()=>{tumor=k;shown=50;draw();[...$("tumors").children].find(x=>x.getAttribute("aria-pressed")==="true").focus()};
     return b}));
+  if(year!==null){const b=el("button","","Year "+year+" ×");b.setAttribute("aria-label","Remove the year "+year);b.onclick=()=>{year=null;draw();$("q").focus()};$("tumors").append(b)}
   $("count").textContent=list.length?list.length+(list.length===1?" study":" studies"):hit.length?"No match in this group. Choose All to see the "+hit.length+" found.":"No study found. These sources may not have read it; that says nothing about its tumor.";
   $("list").replaceChildren(...list.slice(0,shown).map(card));
   $("more").hidden=list.length<=shown;
 }
-$("q").oninput=()=>{tumor=null;shown=50;draw()};
+$("q").oninput=()=>{tumor=null;year=null;shown=50;draw()};
 $("more").onclick=()=>{shown+=50;draw()};
-draw();
+draw();years();strip();route();
 </script>
 </body>
 </html>

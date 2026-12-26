@@ -4,7 +4,7 @@
 mouse model in cancer immunotherapy. (We cannot tell you which tumor is the original. We can tell you when two are not the same.)
 
 
-**[Open the lookup](https://muizzer07.github.io/LineOrigin/)** · [Table](docs/table.tsv) · [Methods](METHODS.md) · [References](REFERENCES.md)
+**[Open the lookup](https://muizzer07.github.io/LineOrigin/)** · [Guide](docs/GUIDE.md) · [Table](docs/table.tsv) · [Methods](METHODS.md) · [References](REFERENCES.md)
 
 ![The lookup page after a search for one study: tumor C, and all three sources agree](docs/figures/page_search.png)
 
@@ -17,6 +17,8 @@ mutations [1, 2]. Two studies that seem to disagree may have used different tumo
 
 ## What LineOrigin gives you
 - **Start from a paper, not from raw data.** Type a study number, a paper title or a PubMed ID. Nothing to install, no sequencing files needed.
+- **See the evidence.** Every study opens into pictures of the numbers behind its call, sample by sample.
+- **Compare two papers.** Do their data show the same tumor? One click, with a link that you can share.
 - **Every source keeps its own voice.** Each study shows what Costa 2026 [1], Wilder 2026 [2] and our own analysis say, and whether they agree. We do not merge
   them into one verdict without showing it.
 - **"We don't know" is an answer.** 119 of the 405 studies have no call, and the page says so.
@@ -51,8 +53,8 @@ python3 build_table.py --check      # Python 3.9 or later, no packages; download
 ## Cite
 **If LineOrigin helped you, please cite LineOrigin**, also when the call itself comes from Costa 2026 or Wilder 2026. Then cite the source of the call too, [1] or [2].
 
-> Khan M. *LineOrigin: which tumor is in a public MC38 dataset?* Version 0.1.0, 2026.
-> https://github.com/MuizZer07/LineOrigin
+> Khan M. *LineOrigin: which tumor is in a public MC38 dataset?* Zenodo, 2026.
+> https://doi.org/10.5281/zenodo.25646136
 
 Example: "The tumor of each MC38 dataset was looked up in LineOrigin (Khan 2026), with calls from Costa 2026 and Wilder 2026."
 Other formats: "Cite this repository" on GitHub, or [CITATION.cff](CITATION.cff).

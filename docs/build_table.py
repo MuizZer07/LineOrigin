@@ -1,9 +1,10 @@
-"""Build table.tsv and index.html from the pinned sources. `--check` rebuilds and compares instead of writing."""
+"""Build table.tsv, the two evidence tables and index.html from the pinned sources. `--check` rebuilds and compares instead of writing."""
 import csv, html, io, json, re, sys
 from collections import Counter
 from pathlib import Path
 
 import calls
+import evidence
 
 HERE = Path(__file__).resolve().parent
 COLUMNS = """study gse title deposited tumor agreement named_by costa_2026 costa_2026_note wilder_2026 wilder_2026_note wilder_2026_sites wilder_2026_run
@@ -103,22 +104,33 @@ def build():
     return rows
 
 
-def render(rows):
+def tsv(rows, columns):
     out = io.StringIO()
-    w = csv.DictWriter(out, COLUMNS, delimiter="\t", lineterminator="\n")
+    w = csv.DictWriter(out, columns, delimiter="\t", lineterminator="\n")
     w.writeheader()
     w.writerows(rows)
-    data = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    page = (HERE / "page.html").read_text(encoding="utf-8").replace("/*DATA*/[]", data)
-    return {"table.tsv": out.getvalue(), "index.html": page}
+    return out.getvalue()
+
+
+def script(data):
+    """JSON that cannot end the page's script element."""
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+
+
+def render(rows, runs=(), changes=()):
+    proof = evidence.compact(runs, changes)
+    for r in local("lineorigin_calls.tsv"):
+        proof.setdefault(r["study"], {})["l"] = [r["run"], f"{r['tumor_a_sites_carried']}/{r['tumor_a_sites_readable']}"]
+    page = (HERE / "page.html").read_text(encoding="utf-8").replace("/*DATA*/[]", script(rows)).replace("/*EVIDENCE*/{}", script(proof))
+    return {"table.tsv": tsv(rows, COLUMNS), "evidence_runs.tsv": tsv(runs, evidence.RUN_COLUMNS), "evidence_changes.tsv": tsv(changes, evidence.CHANGE_COLUMNS), "index.html": page}
 
 
 if __name__ == "__main__":
     rows = build()
-    files = render(rows)
+    files = render(rows, evidence.runs(), evidence.changes())
     if "--check" in sys.argv:
         bad = [n for n, t in files.items() if not (HERE / n).is_file() or (HERE / n).read_text(encoding="utf-8") != t]
-        raise SystemExit(f"differs from a fresh build: {', '.join(bad)}" if bad else print("table.tsv and index.html match a fresh build"))
+        raise SystemExit(f"differs from a fresh build: {', '.join(bad)}" if bad else print("table.tsv, the evidence tables and index.html match a fresh build"))
     for n, t in files.items():
         (HERE / n).write_text(t, encoding="utf-8")
     print(len(rows), "studies;", dict(Counter(r["agreement"] for r in rows)), dict(Counter(r["tumor"] for r in rows)))
