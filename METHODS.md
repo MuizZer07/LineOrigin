@@ -1,0 +1,71 @@
+# Methods
+
+## The combined table
+One row per study (BioProject). We take the study calls of Costa 2026 and Wilder 2026 from fixed versions of their tables, checked by SHA-256, and translate
+their words into one vocabulary (`calls.py`). A word the script does not know stops the build.
+
+| Agreement | Meaning |
+|---|---|
+| agree | At least two sources name the same tumor or line, and none names another |
+| partly agree | One found more than one line and another a single one, or both say "another line" in different words |
+| conflict | Two sources name different tumors or lines |
+| one source | Only one names something |
+| no call | None does |
+
+A source that read a study without a call does not count against the others.
+
+**Notes** beside a call are our short versions of what the source says, not quotes. "More than one" covers two cases, and the note says which: two lines in one
+sample, or different samples of a study with different tumors.
+
+**Control samples.** In three studies the run that Wilder 2026 read is a sample of another cell line, by its own label: PRJNA1129022 (CT26), PRJEB127440 (CMT93) and
+PRJNA874066 (B16). These readings say nothing about the study's MC38. One of them had a call (CT26), which we do not count.
+
+**Weak and strong calls.** `wilder_2026_sites` shows how many of the readable tumor A sites are mutated. A call of A needs 10 % of them, so in shallow data it can rest on
+one to three sites.
+
+## Our own calls: 31 stocks analysed, 26 with a call
+**Selection.** Public GEO series labelled MC38, in a fixed order; one series per laboratory; cultured, untreated or control cells where available; paired RNA
+sequencing of at least 15 million read pairs. One sample per laboratory, plus a stated Kerafast stock as positive control.
+
+**Reading.** `bwa mem` 0.7.19 against GRCm39; `bcftools mpileup` 1.25 with mapping and base quality of at least 20. A site is readable with 10 reads. A
+mutation is carried with 2 supporting reads and 5 % of reads.
+
+**Tumor A.** 804 mutations found in exomes of both published MC38 stocks (Kerafast and Leiden; see Schrörs 2023) and in neither normal exome. A stock is
+inside if the lower 95 % limit of its share is at least 50 %, outside if the upper limit is at most 10 %. Fewer than 100 readable sites: no call.
+
+**Tumors B and C.** For each outside stock we list its own mutations and look for them in the other outside stocks. "Same group": in at least one direction, 20 or
+more are carried and the lower 95 % limit is above 10 %. "Different": the upper limit is at most 10 % in both directions. All "different" pairs share at most 1.1 %; all "same group" pairs share
+about 86 % or more in one direction. One B stock (PRJNA1294882) has about twice as many own mutations as the others, which carry 42 to 45 % of them; it carries most of theirs. The letters B and C follow Costa 2026.
+
+**Also in the pair comparison.** Two A stocks from the 31 (PRJNA723843, PRJNA1457124), as controls, and both tumor D studies (PRJNA698537, PRJNA1378553),
+which are not among the 31. We did not choose the D studies by our own rule, so we give them no call.
+
+**No call:** 3 stocks have too many inherited differences from C57BL/6 mice (one of them only slightly over our limit), 1 has too few readable sites, and in 1 the
+sample read shows macrophage genes.
+
+**What you can check.** `lineorigin_calls.tsv`: each call with its tumor A counts. `tumor_a_sites.tsv`: the 804 sites. Four of them are inherited variants of other mouse strains in the panel of Costa 2026 (1:59886326, 4:137948984, 6:39377390, 10:87927695); they are too few to change a call. `lineorigin_pairs.tsv`: for each pair of
+stocks, how many of one's own mutations the other carries; this is the evidence for B and C. Not included yet: the code that read the sequencing data, and the
+lists of each stock's own mutations.
+
+**Status.** Exploratory. The rules for tumor A were amended once after first results were seen, because a control demanded exact equality that the method cannot give. No call changed.
+
+## Do our calls agree with the sources?
+For 16 stocks we fixed the rule before we looked up what the sources say. Our development history records this, but it is not public, so you have to take our word. Rule: "consistent" needs at least 8 comparable stocks, 3 of them not tumor A, and no disagreement.
+
+| | Stocks | Agree | Disagree |
+|---|---|---|---|
+| **Compared for the first time** | 16 (9 A, 6 B, 1 C) | **16** | 0 (upper end of the two-sided 95 % interval: 21 %) |
+| Compared before the rule was fixed | 9 | 9 | 0 |
+| Costa 2026 built markers from the same study | 1 | 1 | 0 |
+
+- Always answering "A" would have agreed for 9 of the 16.
+- For B and C the 16 rest on Wilder 2026 alone; Costa 2026 did not read those studies.
+- In 4 of the 16, Wilder 2026 read the same run as we did; in 12, another run of the same study.
+- Agreement on A is not fully independent: our markers and Wilder's come from the same published stocks.
+- Tumor D was not part of this check.
+
+`lineorigin_calls.tsv` marks each stock's set (`check_set`), so the counts can be repeated.
+
+## Made with AI
+Code, analysis and text were written with Claude (Anthropic) under human direction. Costa 2026 states that its analysis, code and text were produced by Claude
+under the author's direction; Wilder 2026 states that its analysis code was written with Claude and that every number was computed by deterministic code. The three analyses are therefore less independent than three laboratories would be.
