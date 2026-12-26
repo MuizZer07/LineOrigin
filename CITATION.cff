@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "Please cite the source of the call you use (see references) and LineOrigin for the comparison or its own calls."
+title: "LineOrigin: which tumor is in a public MC38 dataset?"
+type: dataset
+authors:
+  - family-names: Khan
+    given-names: Muiz
+    affiliation: "Department of Computer Science, Wayne State University, Detroit, MI, USA"
+    website: "https://github.com/MuizZer07"
+version: "0.1.0"
+date-released: 2026-12-25
+repository-code: "https://github.com/MuizZer07/LineOrigin"
+url: "https://muizzer07.github.io/LineOrigin/"
+license:
+  - MIT
+  - CC-BY-4.0
+references:
+  - type: report
+    title: "Public sequencing data labelled MC38 come from at least four unrelated mouse tumors"
+    authors:
+      - family-names: Costa
+        given-names: Gustavo Gilson Lacerda
+    year: 2026
+    url: "https://github.com/gustavolac/mc38id"
+    notes: "Working paper"
+  - type: article
+    title: "At least four unrelated tumors circulate under the name MC38, and one of them is a KRAS G12C cancer"
+    authors:
+      - family-names: Wilder
+        given-names: Jared
+        orcid: "https://orcid.org/0009-0008-5560-5812"
+    year: 2026
+    doi: 10.5281/zenodo.25548103
+    notes: "Preprint, Zenodo"

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LineOrigin: which tumor is in a public MC38 dataset?</title>
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--ink:#1d2320;--soft:#5b655f;--line:#dcdfd9;--accent:#17594a;--a:#dcebf7;--b:#fbe3cf;--c:#cdefe7;--d:#fbeabf;--x:#e9eae6}
+@media(prefers-color-scheme:dark){:root{--bg:#141816;--card:#1c211f;--ink:#e8ebe8;--soft:#a3ada7;--line:#333b37;--accent:#7fd0ba;--a:#1f4059;--b:#5c3a1b;--c:#0f5247;--d:#5c4711;--x:#343b38}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 8px}
+p{max-width:68ch;margin:0 0 12px}
+a{color:var(--accent)}
+.soft{color:var(--soft)}
+label{display:block;font-weight:600;margin:28px 0 6px}
+input{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--soft);border-radius:8px;background:var(--card);color:inherit}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:inherit;font-size:.9rem;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+ul{list-style:none;padding:0;margin:12px 0}
+li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:150px 1fr;gap:4px 18px}
+.tag{justify-self:start;align-self:start;padding:4px 10px;border-radius:6px;font-weight:600;font-size:.9rem;background:var(--x)}
+.A{background:var(--a)}.B{background:var(--b)}.C{background:var(--c)}.D{background:var(--d)}
+.title{font-weight:600;overflow-wrap:anywhere}
+.says{font-size:.92rem;margin-top:4px}
+.says span{display:inline-block;margin-right:18px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}
+dt{align-self:start}dd{margin:0}
+h2{font-size:1.25rem;margin:36px 0 8px}
+.report{font-size:.85rem}
+ol{padding-left:22px;max-width:78ch}ol li{all:revert;margin-bottom:8px}
+@media(max-width:640px){li{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Which tumor is in a public MC38 dataset?</h1>
+<p>Public data labelled MC38, a mouse cancer model, come from at least four tumors that share almost no mutations. Look up a study to see which
+one its data show, and who says so.</p>
+<p>A call describes deposited data. It does not tell you what is in your freezer. <a href="#limits">Limits</a></p>
+<label for="q">Study number, paper title or PubMed ID</label>
+<input id="q" type="search" placeholder="GSE262868, PRJNA1094412, checkpoint…" autocomplete="off">
+<div class="filters" id="tumors" role="group" aria-label="Tumor"></div>
+<p id="count" class="soft" role="status"></p>
+<ul id="list"></ul>
+<button id="more" hidden>Show more</button>
+
+<h2>The tumors</h2>
+<dl>
+<dt class="tag A">Tumor A</dt><dd>The two MC38 stocks sequenced by Schrörs 2023. Carries Ptpn11 G503V.</dd>
+<dt class="tag B">Tumor B</dt><dd>Carries Kras G12C. Shares about 500 mutations with data deposited as MCA205, a mouse fibrosarcoma line (Costa 2026).</dd>
+<dt class="tag C">Tumor C</dt><dd>Carries Kras G13R.</dd>
+<dt class="tag D">Tumor D</dt><dd>Carries Apc Q186* and Trp53 G263V. Rests on two studies.</dd>
+</dl>
+<p>The supplier does not tell you the tumor: Costa 2026 found A, B and D in studies that name Kerafast as their source.</p>
+<h2 id="limits">Limits</h2>
+<p>A call describes the deposited data that were read, usually one to three runs per study. It does not say that a laboratory made a mistake, and
+it does not show which tumor is the original MC38. All sources read the same public data, so an error in a deposit reaches all of them.
+Costa 2026 and Wilder 2026 are not peer reviewed, and neither is this page. All three used the
+same AI, Claude, for the analysis or its code, so they may share blind spots. The idea of four tumors comes from
+<a href="https://conjectures.claude.com/genome-gazing/290">Claude Conjectures, item 290</a>.</p>
+<h2>Sources</h2>
+<p>If you use a call, cite the source named beside it. The letters A to D are those of Costa 2026; we translated the other sources into them.</p>
+<ol>
+<li id="costa"><b>Costa 2026.</b> Costa GGL. <i>Public sequencing data labelled MC38 come from at least four unrelated mouse tumors.</i> Working paper, 2026. Tool,
+panel and tables: <a href="https://github.com/gustavolac/mc38id">mc38id</a>, commit f2fb1c7. Tool, panel and tables:
+<a href="https://github.com/gustavolac/mc38id/blob/f2fb1c7de45d84ea83b119f8d1c4c72268c9bc07/LICENSE">MIT</a>.</li>
+<li id="wilder"><b>Wilder 2026.</b> Wilder J. <i>At least four unrelated tumors circulate under the name MC38, and one of them is a KRAS G12C cancer.</i> Preprint,
+Zenodo, 22 December 2026. <a href="https://doi.org/10.5281/zenodo.25548103">doi:10.5281/zenodo.25548103</a>.
+<a href="https://github.com/jaredwilder/mc38-at-least-four-unrelated-tumors">Code and tables</a>, commit 1d55db6. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+<li id="schrors"><b>Schrörs 2023.</b> Schrörs B, Hos BJ, Yildiz IG, et al. <i>MC38 colorectal tumor cell lines from two different sources display substantial
+differences in transcriptome, mutanome and neoantigen expression.</i> Front Immunol. 2023;14:1102282.
+<a href="https://doi.org/10.3389/fimmu.2023.1102282">doi:10.3389/fimmu.2023.1102282</a>. The published mutations behind tumor A.</li>
+</ol>
+<p>LineOrigin: our own analysis of public reads, with a call for 26 stocks. Notes beside a call are our short versions of what the source says. Study titles from ENA, series numbers from NCBI GEO. Everything on this page as a table:
+<a href="table.tsv">table.tsv</a>. <a href="https://github.com/MuizZer07/LineOrigin">Code, methods and full reference list</a>.</p>
+<p>Made by Muiz Khan, Department of Computer Science, Wayne State University. <a href="https://github.com/MuizZer07">GitHub</a> · <a href="https://scholar.google.com/citations?user=KgRBCVAAAAAJ">Google Scholar</a> · <a href="https://www.linkedin.com/in/muiz-ahmed-khan/">LinkedIn</a> · <a href="https://www.researchgate.net/profile/Muiz-Ahmed-Khan">ResearchGate</a></p>
+</main>
+<script>
+const ROWS=/*DATA*/[];
+const NAME={A:"Tumor A",B:"Tumor B",C:"Tumor C",D:"Tumor D",other:"Another line",mixed:"More than one",none:"No call","":"Sources conflict"};
+const SOURCES=[["costa_2026","Costa 2026"],["wilder_2026","Wilder 2026"],["lineorigin","LineOrigin"]];
+const AGREE={"agree":"Sources agree","partly agree":"Sources partly agree","conflict":"Sources conflict","one source":"One source names it","no call":"No source names a tumor"};
+const $=id=>document.getElementById(id);
+let tumor=null,shown=50;
+const clean=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
+function query(s){                                  // accept pasted links, "PMID 123" and stray punctuation
+  const ids=s.match(/\b(GSE|PRJ[A-Z]{2}|[SED]RR)\d+\b/gi)||(/pubmed|pmid/i.test(s)&&s.match(/\b\d{6,}\b/g));
+  if(ids||/^\s*\d{6,}\s*$/.test(s)){                // whole numbers only: GSE2765 must not show GSE276571
+    const want=(ids||[s.trim()]).map(x=>" "+x.toLowerCase()+" ");
+    return r=>want.some(w=>(" "+text.get(r)+" ").includes(w))}
+  const words=clean(s).split(" ").filter(Boolean);
+  return r=>words.every(w=>text.get(r).includes(w))}
+const text=new Map(ROWS.map(r=>[r,[r.study,r.gse,r.title,r.paper,r.pmid,r.wilder_2026_run,r.lineorigin_run].join(" ")]).map(([r,t])=>[r,clean(t)]));
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
+function link(txt,href){const a=el("a","",txt);a.href=href;return a}
+function card(r){
+  const li=el("li"),box=el("div");
+  li.append(el("span","tag "+(/^[A-D]$/.test(r.tumor)?r.tumor:""),NAME[r.tumor]),box);
+  box.append(el("div","title",r.paper||r.title||r.study));
+  const ids=el("div","soft");
+  ids.append(link(r.study,(r.study.startsWith("PRJNA")?"https://www.ncbi.nlm.nih.gov/bioproject/":"https://www.ebi.ac.uk/ena/browser/view/")+r.study));
+  for(const g of r.gse.split(",").filter(Boolean))ids.append(" · ",link(g,"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc="+g));
+  for(const p of r.pmid.split(",").filter(Boolean))ids.append(" · ",link("PubMed "+p,"https://pubmed.ncbi.nlm.nih.gov/"+p+"/"));
+  if(r.paper_note)ids.append(" · ",el("b","","paper "+r.paper_note));
+  box.append(ids);
+  const says=el("div","says");
+  says.append(el("span","",AGREE[r.agreement]+"."));
+  for(const [k,n] of SOURCES)if(r[k])says.append(el("span","",n+": "+NAME[r[k]].toLowerCase().replace(/tumor (.)/,(m,x)=>"tumor "+x.toUpperCase())+(r[k+"_note"]?" ("+r[k+"_note"]+")":"")+(k==="wilder_2026"&&r.wilder_2026_sites?", "+r.wilder_2026_sites.replace("/"," of ")+" tumor A sites mutated":"")));
+  box.append(says);
+  const report=link("Report an error","https://github.com/MuizZer07/LineOrigin/issues/new?template=correction.yml&title="+encodeURIComponent("Correction: "+r.study)+"&study="+r.study);
+  report.className="report";box.append(report);
+  return li;
+}
+function draw(){
+  const match=query($("q").value);
+  const hit=ROWS.filter(match);
+  const list=hit.filter(r=>tumor===null||r.tumor===tumor);
+  $("tumors").replaceChildren(...[null,...Object.keys(NAME)].filter(k=>k===null||ROWS.some(r=>r.tumor===k)).map(k=>{
+    const b=el("button","",(k===null?"All":NAME[k])+" "+(k===null?hit.length:hit.filter(r=>r.tumor===k).length));
+    b.setAttribute("aria-pressed",tumor===k);
+    b.onclick=()=>{tumor=k;shown=50;draw();[...$("tumors").children].find(x=>x.getAttribute("aria-pressed")==="true").focus()};
+    return b}));
+  $("count").textContent=list.length?list.length+(list.length===1?" study":" studies"):hit.length?"No match in this group. Choose All to see the "+hit.length+" found.":"No study found. These sources may not have read it; that says nothing about its tumor.";
+  $("list").replaceChildren(...list.slice(0,shown).map(card));
+  $("more").hidden=list.length<=shown;
+}
+$("q").oninput=()=>{tumor=null;shown=50;draw()};
+$("more").onclick=()=>{shown+=50;draw()};
+draw();
+</script>
+</body>
+</html>
