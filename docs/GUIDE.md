@@ -17,6 +17,9 @@ share almost none. So the mutations in a data set show which tumor it holds, wha
 
 A name such as "Kras G12C" means: in the gene Kras, building block 12 of the protein changed from G to C.
 
+The whole background is on its own page: where MC38 comes from, what the conjecture claims, what speaks against it, and the grant that goes with it.
+**[The conjecture and the grant](CONJECTURE.md)**.
+
 ## Three things to do
 **1. Look up a study.** Type a study number (`GSE276571`, `PRJNA1157863`), words of the paper's title, or a PubMed ID.
 

@@ -4,14 +4,19 @@
 mouse model in cancer immunotherapy. (We cannot tell you which tumor is the original. We can tell you when two are not the same.)
 
 
-**[Open the lookup](https://muizzer07.github.io/LineOrigin/)** · [Guide](docs/GUIDE.md) · [Table](docs/table.tsv) · [Methods](METHODS.md) · [References](REFERENCES.md)
+**[Open the lookup](https://muizzer07.github.io/LineOrigin/)** · [Guide](docs/GUIDE.md) · [The conjecture and the grant](docs/CONJECTURE.md) · [Table](docs/table.tsv) · [Methods](METHODS.md) · [References](REFERENCES.md)
 
 ![The lookup page after a search for one study: tumor C, and all three sources agree](docs/figures/page_search.png)
 
 ## The problem
 Papers treat MC38 as one tumor. The public sequencing data say otherwise: samples with that name come from at least four tumors that share almost no
 mutations [1, 2]. Two studies that seem to disagree may have used different tumors. The idea comes from
-[Claude Conjectures, item 290](https://conjectures.claude.com/genome-gazing/290).
+[Claude Conjectures, item 290](https://conjectures.claude.com/genome-gazing/290), an open catalog published by Anthropic on 17 December 2026 of statements
+"supported by strong evidence, but that haven't been confirmed by experiment", together with funding for laboratories that want to test them.
+
+**New to all this?** [The conjecture and the grant](docs/CONJECTURE.md) tells the whole story on one page: what a conjecture is, where MC38 comes from
+(a colon tumor induced in 1975), what item 290 claims and on what evidence, what speaks against it, what is still open, and the public rules for applying,
+including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 should read, because public work on it already exists.
 
 ![Number of public MC38 studies by tumor: A 174, B 90, C 9, D 2, another line 7, more than one 4, no call 119](docs/figures/studies_by_tumor.png)
 
