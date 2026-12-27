@@ -6,24 +6,25 @@ const LINES = { LLC: "Lewis lung carcinoma (LLC)", LL2: "Lewis lung carcinoma (L
   CT26: "CT26 colon carcinoma", "4T1": "4T1 breast carcinoma", MCA205: "MCA205 fibrosarcoma", "B/MCA205": "tumor B or MCA205", "B/MCA205-shared": "tumor B or MCA205", "unconfirmed-E": "an unconfirmed fifth group" };
 const number = n => n.toLocaleString("en-US"), nameOf = x => { const t = /^(?:MC38-)?([A-D])$/.exec(x)?.[1]; return t ? "tumor " + t : LINES[x] ?? x; };
 const LLC = "Our marks for LLC are not enough by themselves: in our test they also named Hepa1-6 liver cells (294 of 400 times with few reads) and one 4T1 sample.";
-let worker, studies = {}, texts, stopped = false;
+let worker, studies = {}, texts, stopped = false, early = null, broken = false;
 
 async function load() {
   const get = async f => { const r = await fetch(f); if (!r.ok) throw new Error(f); return r.text(); };
   try {
     texts = await Promise.all(["panel/sites.tsv", "panel/kmers.tsv", "panel/strains.tsv", "panel/lineorigin_marks.tsv"].map(get));
     $("version").textContent = "mc38id marker panel: " + (await get("panel/VERSION")).trim();
-  } catch { fail("The marker panel could not be loaded. Please reload the page."); $("files").disabled = true; return; }
+  } catch { broken = true; early = null; fail("The marker panel could not be loaded. Please reload the page."); $("files").disabled = true; return; }
+  start();
   try {
     const [head, ...rows] = (await get("../table.tsv")).trim().split("\n").map(l => l.split("\t")), at = head.indexOf("tumor");
     for (const r of rows) studies[r[at]] = (studies[r[at]] ?? 0) + 1;
   } catch { /* the answer works without the number of studies */ }
-  start();
 }
 function start() {
   worker = new Worker("worker.js", { type: "module" }); worker.onmessage = ({ data }) => told(data);
   worker.onerror = () => fail("The checker stopped unexpectedly. Please reload the page and try again.");
   worker.postMessage({ panel: texts });
+  if (early) { const files = early; early = null; $("busy").hidden = true; check(files); }
 }
 function told(d) {
   if (d.ready) { $("files").disabled = false; document.body.dataset.ready = "yes"; return; }
@@ -35,7 +36,8 @@ function told(d) {
 function fail(m) { $("busy").hidden = true; $("error").textContent = m; $("error").hidden = false; }
 
 function check(list) {
-  const files = [...list]; if (!files.length || !worker || !$("busy").hidden) return;
+  const files = [...list]; if (!files.length || broken || !$("busy").hidden) return;
+  if (!worker) { early = files; $("error").hidden = $("result").hidden = true; $("busy").hidden = false; $("bar").value = 0; $("state").textContent = "The page is still loading. It starts with your files by itself."; return; }
   $("error").hidden = $("result").hidden = true;
   if (new Set(files.map(f => f.name + "/" + f.size + "/" + f.lastModified)).size < files.length) return fail("The same file was chosen twice.");
   stopped = false; $("busy").hidden = false; $("bar").value = 0; $("state").textContent = "Reading…";
@@ -86,7 +88,7 @@ function show(r) {
 }
 
 $("files").onchange = e => check(e.target.files);
-$("stop").onclick = () => { stopped = true; worker.postMessage({ cancel: true }); $("state").textContent = "Stopping…"; };
+$("stop").onclick = () => { if (!worker) { early = null; return fail("Stopped. Nothing was checked."); } stopped = true; worker.postMessage({ cancel: true }); $("state").textContent = "Stopping…"; };
 const drop = $("drop");
 addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
 addEventListener("dragleave", e => { if (!e.relatedTarget) drop.classList.remove("over"); });
