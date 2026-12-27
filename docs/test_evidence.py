@@ -26,13 +26,16 @@ def test_only_unconfirmed_single_cell_calls_are_weak():
     rows = json.dumps(stored("table.tsv"))
     out = subprocess.run(["node", "-e", f"{rule}console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0)).filter(weak).map(r=>r.study)))"],
                          input=rows, capture_output=True, text=True, check=True).stdout
-    assert json.loads(out) == ["PRJNA1200040", "PRJNA1261905", "PRJNA1391446", "PRJNA1468071", "PRJNA850409", "PRJNA850413"]
+    alone = {r["study"] for r in stored("table.tsv") if r["named_by"] == "lineorigin_cells"}
+    theirs, ours = [s for s in json.loads(out) if s not in alone], [s for s in json.loads(out) if s in alone]
+    assert theirs == ["PRJNA1200040", "PRJNA1261905", "PRJNA1391446", "PRJNA1468071", "PRJNA850409", "PRJNA850413"]
+    assert ours == sorted(r["study"] for r in stored("lineorigin_cells.tsv") if r["label"] == "ours alone") and len(ours) == 17
 
 
 def test_every_row_belongs_to_a_study_of_the_table():
-    # every study has evidence rows, except exactly those that only the single-cell source read
+    # every study has evidence rows, except exactly those that only a single-cell source read
     studies = {r["study"] for r in stored("table.tsv") if r["costa_2026"] or r["wilder_2026"] or r["lineorigin"]}
-    assert all(r["rodrigues_2026"] for r in stored("table.tsv") if r["study"] not in studies)
+    assert all(r["rodrigues_2026"] or r["lineorigin_cells"] for r in stored("table.tsv") if r["study"] not in studies)
     runs, changes = stored("evidence_runs.tsv"), stored("evidence_changes.tsv")
     assert {r["study"] for r in runs + changes} == studies
     assert len({r["run"] for r in runs}) == len(runs) and len({r["study"] for r in changes}) == len(changes)

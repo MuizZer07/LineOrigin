@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **[Look up a study](https://muizzer07.github.io/LineOrigin/)** | Which tumor is in the data of a paper? 448 public studies, with the evidence and who says so |
+| **[Look up a study](https://muizzer07.github.io/LineOrigin/)** | Which tumor is in the data of a paper? 515 public studies, with the evidence and who says so |
 | **[Check your own sample](https://muizzer07.github.io/LineOrigin/checker/)** | Drop your RNA sequencing files. The answer is worked out in your browser; the files are not uploaded |
 
 Free, no account, nothing to install.
@@ -28,7 +28,7 @@ mutations [1, 2]. Two studies that seem to disagree may have used different tumo
 (a colon tumor induced in 1975), what item 290 claims and on what evidence, what speaks against it, what is still open, and the public rules for applying,
 including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 should read, because public work on it already exists.
 
-![Number of public MC38 studies by tumor: A 183, B 101, C 10, D 2, another line 7, more than one 4, no call 141](docs/figures/studies_by_tumor.png)
+![Number of public MC38 studies by tumor: A 217, B 113, C 14, D 2, another line 7, more than one 4, no call 158](docs/figures/studies_by_tumor.png)
 
 ## When it helps
 | You are... | LineOrigin tells you | Go to |
@@ -44,7 +44,7 @@ including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 
 - **Start from a paper, not from raw data.** Type a study number, a paper title or a PubMed ID.
 - **Every source keeps its own voice.** Costa 2026 [1], Wilder 2026 [2], Rodrigues 2026 [3] (single cells) and our own analysis stand side by side, and you see whether they agree.
 - **See the evidence.** Most studies open into pictures of the numbers behind the call, sample by sample; single-cell studies into the counts of marks.
-- **"We don't know" is an answer.** 141 of the 448 studies have no call, and the page says so. Weak calls are marked.
+- **"We don't know" is an answer.** 158 of the 515 studies have no call, and the page says so. Weak calls are marked.
 - **You can check it, and correct it.** One command rebuilds the table from fixed versions of the sources, and every study has a "Report an error" link.
 
 ## The checker for your own sample
@@ -63,10 +63,11 @@ including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 
   With 16 stocks, a disagreement rate of up to 21 % is still possible ([Methods](METHODS.md)).
 - All sources read the same public data. Costa 2026, Wilder 2026 and we used the same AI, Claude, for the analysis or its code. They may share blind spots.
 - The 25 single-cell calls of Rodrigues 2026 rest on few reads and on the marks of Costa 2026. Weak ones are marked as such in the table.
+- We read one sample for each of 86 more single-cell studies and could name the tumor in 50. In 33 of them mc38id fits our call ("firm"); the other 17 are "ours alone". Two of the 50 are samples that were also deposited under another study number ([Methods](METHODS.md)).
 
 ![Share of tumor A mutations carried by each of our 26 stocks: 79 to 91 % in tumor A stocks, under 4 % in tumor B and C stocks](docs/figures/marker_evidence.png)
 
-![Studies per year of deposit by tumor; in 2026 there were 35 of tumor A and 37 of tumor B](docs/figures/tumors_by_year.png)
+![Studies per year of deposit by tumor; in 2026 there were 40 of tumor A and 40 of tumor B](docs/figures/tumors_by_year.png)
 
 ## Can you trust other MC38 checkers?
 This is a test of other programs, made in 0.2, before our checker page existed. How often does a tool say "MC38" when the sample is labelled as something else? We gave 89 bulk RNA samples of other mouse tumors or normal

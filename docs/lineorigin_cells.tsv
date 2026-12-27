@@ -1,0 +1,87 @@
+study	run	call	label	note	A	B	C	D	same_data_as	pmid	paper
+PRJDB20363	DRR1056219	none		no tumor seen; sorted cells	6/399	3/145	2/264	1/804			
+PRJDB33099	DRR865945	none		no tumor seen	0/149	0/49	0/93	3/359			
+PRJDB35031	DRR787925	none		no tumor seen	3/413	5/115	1/250	0/780			
+PRJDB35177	DRR994818	B	firm	mc38id names it too	0/451	94/147	1/255	1/843			
+PRJDB38485	DRR812521	A	ours alone	mc38id sees too little to name a tumor	14/291	0/95	0/182	1/624			
+PRJDB41604	DRR1001677	A	firm	mc38id names it too	132/215	0/60	0/134	6/442			
+PRJEB34105	ERR4065017	none		no tumor seen	6/324	4/97	4/179	4/676			
+PRJEB39127	ERR4300897	none		no tumor seen; T cells from lymph nodes	0/416	0/138	0/236	1/810			
+PRJEB82211	ERR13927725	A	ours alone	mc38id sees too little to name a tumor	20/447	0/144	0/242	1/871	PRJEB32398		
+PRJNA1007644	SRR25723150	B	firm	mc38id says tumor B or MCA205	0/373	30/128	0/214	1/773		38012650	Ginseng-derived nanoparticles reprogram macrophages to regulate arginase-1 release for ameliorating T cell exhaustion in tumor microenvironment.
+PRJNA1016471	SRR26057866	none		the run read is labelled MC38, but its data look like CT26, by our marks and by mc38id; the study's other runs were not read	0/250	0/93	0/174	1/514		39137402	LTβR Agonism Promotes Antitumor Immune Responses via Modulation of the Tumor Microenvironment.
+PRJNA1028557	SRR26396636	A	firm	mc38id names it too	195/465	0/144	0/251	0/863		38063196	Intratumoral aluminum hydroxide-anchored IL-12 drives potent antitumor activity by remodeling the tumor microenvironment.
+PRJNA1028612	SRR26400221	C	firm	mc38id names it too	4/425	1/120	153/243	0/785			
+PRJNA1040812	SRR26841267	B	firm	mc38id names it too	2/416	77/114	1/236	1/774		39840525	Targeting MAPK14 by Lobeline Upregulates Slurp1-Mediated Inhibition of Alternative Activation of TAM and Retards Colorectal Cancer Growth.
+PRJNA1050170	SRR27145284	none		too few readable marks; sorted cells	0/0	0/0	0/0	0/0		39639025	Intratumoral delivery of lipid nanoparticle-formulated mRNA encoding IL-21, IL-7, and 4-1BBL induces systemic anti-tumor immunity.
+PRJNA1079757	SRR28072428	none		no tumor seen	6/218	0/72	0/132	0/466		38499573	Senescence drives immunotherapy resistance by inducing an immunosuppressive tumor microenvironment.
+PRJNA1083734	SRR28223035	A	ours alone	mc38id sees too little to name a tumor	25/354	0/97	0/200	1/694			
+PRJNA1083988	SRR28229998	C	firm	mc38id names it too	0/370	0/126	40/208	1/752		38886748	Remodeling of anti-tumor immunity with antibodies targeting a p53 mutant.
+PRJNA1087112	SRR28327320	none		tumor B or MCA205, by our marks only	1/211	5/68	0/122	1/446			
+PRJNA1093027	SRR28490586	A	ours alone	mc38id sees too little to name a tumor	14/255	0/82	0/138	2/501		39397001	Non-homogenous intratumor ionizing radiation doses synergize with PD1 and CXCR2 blockade.
+PRJNA1094965	SRR28519474	A	firm	mc38id names it too	110/296	0/84	1/178	0/585		39648671	Vascular smooth muscle cell plasticity in the tumor microenvironment.
+PRJNA1097966	SRR28596298	A	firm	mc38id names it too	206/345	0/103	1/183	2/629		40307212	Inhibition of MBTPS1 enhances antitumor immunity and potentiates anti-PD-1 immunotherapy.
+PRJNA1102424	SRR28748027	B	firm	mc38id says tumor B or MCA205	1/405	45/126	1/235	1/802			
+PRJNA1111551	SRR29024622	none		no tumor seen; sorted cells	3/246	0/69	0/128	0/497		38878769	Fasting reshapes tissue-specific niches to improve NK cell-mediated anti-tumor immunity.
+PRJNA1112447	SRR29060185	A	firm	mc38id names it too	114/305	0/89	0/164	0/586		39888317	A 3D Self-Assembly Platform Integrating Decellularized Matrix Recapitulates In Vivo Tumor Phenotypes and Heterogeneity.
+PRJNA1120486	SRR29300194	none		no tumor seen; sorted cells	0/133	0/29	0/77	3/304		40215981	ZEB2 is a master switch controlling the tumor-associated macrophage program.
+PRJNA1135960	SRR29829132	A	firm	mc38id names it too	322/504	0/149	0/291	2/916		39227567	Mitochondrial rewiring with small-molecule drug-free nanoassemblies unleashes anticancer immunity.
+PRJNA1138765	SRR29920552	C	firm	mc38id names it too	0/365	0/126	115/220	2/738		39806486	Lipid nanoparticles deliver DNA-encoded biologics and induce potent protective immunity.
+PRJNA1142498	SRR30057358	none		too few readable marks; sorted cells	0/0	0/0	0/0	0/0		40216735	In vivo armed macrophages curb liver metastasis through tumor-reactive T-cell rejuvenation.
+PRJNA1146202	SRR30230077	A	firm	mc38id names it too	275/521	0/163	1/307	4/970		39358493	NitraTh epitope-based neoantigen vaccines for effective tumor immunotherapy.
+PRJNA1146388	SRR30188287	none		too few readable marks; sorted cells	0/0	0/0	0/0	0/0		40343794	Mapping the genetic landscape establishing a tumor immune microenvironment favorable for anti-PD-1 response.
+PRJNA1147182	SRR30242532	A	ours alone	mc38id sees too little to name a tumor	14/446	0/151	0/260	0/843			
+PRJNA1161227	SRR30669801	B	ours alone	mc38id sees too little to name a tumor	1/253	12/64	1/140	7/556			
+PRJNA1180909	SRR31190467	B	firm	mc38id names it too	1/419	10/135	1/257	1/840			
+PRJNA1183363	SRR31271266	A	ours alone	mc38id sees too little to name a tumor	16/271	0/81	1/169	10/570		41225152	Destruction of VISTA by TRIM25 ablation in T cells potentiates cancer immunotherapy.
+PRJNA1185788	SRR31341004	none		no tumor seen; sorted cells	13/389	0/112	1/231	3/729		43171530	AXL Inhibits Efferocytosis-Driven Type 1 Conventional Dendritic Cell-Dependent Antitumor Immunity.
+PRJNA1189054	SRR31434177	none		no tumor seen; sorted cells	1/316	3/97	0/192	2/660			
+PRJNA1198872	SRR31732355	none		no tumor seen; sorted cells	3/413	0/121	0/247	0/786		40530506	Tumor-associated NK Cells Regulate Distinct CD8+ T-cell Differentiation Program in Cancer and Contribute to Resistance against Immune Checkpoint Blockers.
+PRJNA1217896	SRR32191200	none		no tumor seen; immune cells from the liver	0/312	0/95	0/174	0/536		43049446	VEGF-4-1BB Conditional Bifunctional Antibody Drives Tumor-Localized Immunity through Sustained Macrophage and T-cell Activation.
+PRJNA1222393	SRR32320615	A	firm	mc38id names it too	163/294	0/100	0/172	2/623	PRJNA1223387		
+PRJNA1226251	SRR32418705	none		no tumor seen	1/422	0/113	0/236	3/816		40448626	RUNX1/SLAMF3 Axis Drives Immunosuppression to Contribute to Colorectal Cancer Liver Metastasis by Blocking Phagocytosis and Depleting C1QC(+) Tumor-Associated Macrophages.
+PRJNA1230217	SRR32535738	none		no tumor seen; sorted cells	3/345	0/114	0/197	2/709			
+PRJNA1236389	SRR32702691	none		no tumor seen	2/351	0/109	0/181	2/627			
+PRJNA1244404	SRR32926367	B	firm	mc38id says tumor B or MCA205	0/360	16/98	1/193	3/759			
+PRJNA1244527	SRR32941133	none		too few readable marks	0/0	0/0	0/1	0/0		40484646	Targeting TBK1 potentiates oncolytic virotherapy via amplifying ICAM1-mediated NK cell immunity in chemo-resistant colorectal cancer.
+PRJNA1247289	SRR32999334	A	firm	mc38id names it too	55/311	0/96	1/178	2/637		40307254	CAR macrophages with built-In CD47 blocker combat tumor antigen heterogeneity and activate T cells via cross-presentation.
+PRJNA1255567	SRR33319150	A	firm	mc38id names it too	284/531	2/186	4/296	6/1035		42409767	mTORC1 suppression by Trp53 mutation drives resistance to immune checkpoint blockade.
+PRJNA1261927	SRR33537109	B	firm	mc38id says tumor B or MCA205	3/353	43/117	3/217	0/723			
+PRJNA1266105	SRR33654695	B	firm	mc38id says tumor B or MCA205	4/386	38/130	2/223	4/776		41390689	Targeting LRBA triggers CTLA4 degradation and antitumor immunity for cancer immunotherapy.
+PRJNA1268438	SRR33724015	none		no tumor seen; sorted cells	2/347	0/100	1/180	0/665		40593647	Different tumour-resident memory T-cell subsets regulate responses to anti-PD-1 and anti-CTLA-4 cancer immunotherapies.
+PRJNA1291784	SRR34551228	none		no tumor seen	1/151	1/64	0/79	1/312		41265436	Macrophage-targeted immunocytokine leverages myeloid, T, and NK cell synergy for cancer immunotherapy.
+PRJNA1295937	SRR34710120	none		no tumor seen	0/300	0/94	0/175	2/586		41319226	cGAS-STING signaling in the tumor microenvironment induces myeloid cell activation and favors T cell-mediated antitumor immunity.
+PRJNA1310600	SRR35123646	A	firm	mc38id names it too	229/383	0/107	0/230	4/770		41129257	Targeting STING-induced immune evasion with nanoparticulate binary pharmacology improves tumor control in mice.
+PRJNA1314645	SRR35244568	A	ours alone	mc38id sees too little to name a tumor	24/345	0/109	0/197	1/696		41322421	Single-cell atlas of the tumor immune microenvironment across syngeneic murine models.
+PRJNA1321339	SRR35287025	A	firm	mc38id names it too	159/345	0/103	0/181	1/701			
+PRJNA1327766	SRR35362146	none		no tumor seen; sorted cells	3/325	0/99	0/181	1/637			
+PRJNA1327955	SRR35372497	none		no tumor seen; sorted cells	6/349	1/118	1/227	2/717		43049446	VEGF-4-1BB Conditional Bifunctional Antibody Drives Tumor-Localized Immunity through Sustained Macrophage and T-cell Activation.
+PRJNA1330703	SRR35495078	A	firm	mc38id names it too	335/573	3/172	4/307	22/1055			
+PRJNA1365850	SRR36092089	none		no tumor seen; sorted cells	11/550	0/182	0/325	2/1040		42897128	Matrix metalloproteinase-guided targeting of vesicular stomatitis virus to tumors following systemic administration.
+PRJNA1378100	SRR36661282	A	firm	mc38id names it too	140/341	0/101	0/199	0/675		42161938	microRNA-25 drives immune checkpoint therapy resistance by repressing innate and humoral immunity via Syndecan-3.
+PRJNA1413508	SRR36968872	B	firm	mc38id says tumor B or MCA205	0/367	38/117	0/225	1/758			
+PRJNA1415162	SRR37001528	none		no tumor seen; cells from the thymus	1/408	1/140	0/234	2/850		42490439	Distinct thymic pDC populations promote tumor immune tolerance through complementary mechanisms.
+PRJNA1503525	SRR39879319	A	ours alone	mc38id sees too little to name a tumor	41/313	0/93	0/172	3/661			
+PRJNA1542989	SRR41153640	B	firm	mc38id says tumor B or MCA205	2/424	70/126	1/239	3/789			
+PRJNA665505	SRR12706976	none		no tumor seen; sorted cells	0/354	0/115	0/213	4/713		33651880	Single-cell analyses identify circulating anti-tumor CD8 T cells and markers for their enrichment.
+PRJNA796815	SRR17603497	A	ours alone	mc38id sees too little to name a tumor	13/267	0/73	0/148	1/557			
+PRJNA825572	SRR18718505	none		no tumor seen; sorted cells	3/178	2/50	0/100	0/364		35829695	A CD4(+) T cell reference map delineates subtype-specific adaptation during acute and chronic viral infections.
+PRJNA828105	SRR18811427	A	ours alone	mc38id sees too little to name a tumor	30/240	0/71	2/126	0/470		35487695,38789721	Fluorescent tracking identifies key migratory dendritic cells in the lymph node after radiotherapy.
+PRJNA849218	SRR19654320	C	firm	mc38id names it too	3/319	0/93	154/209	1/639		36518525	Single-cell CRISPR immune screens reveal immunological roles of tumor intrinsic factors.
+PRJNA861983	SRR20614882	none		no tumor seen; sorted cells	6/295	1/74	0/159	0/585		38900864	JAK inhibition enhances checkpoint blockade immunotherapy in patients with Hodgkin lymphoma.
+PRJNA867183	SRR20958499	none		no tumor seen; sorted cells	1/59	1/13	2/35	7/104		36266363	SUSD2 suppresses CD8(+) T cell antitumor immunity by targeting IL-2 receptor signaling.
+PRJNA896152	SRR22106229	A	ours alone	mc38id sees too little to name a tumor	17/252	0/72	0/160	0/527		36921054	Synthetic enforcement of STING signaling in cancer cells appropriates the immune microenvironment for checkpoint inhibitor therapy.
+PRJNA896606	SRR26045716	A	ours alone	mc38id sees too little to name a tumor	38/258	1/79	0/151	2/554		37625402	Tumor immunogenicity dictates reliance on TCF1 in CD8(+) T cells for response to immunotherapy.
+PRJNA896975	SRR37389063	A	ours alone	mc38id sees too little to name a tumor	13/351	0/104	1/186	1/672			
+PRJNA907008	SRR22467028	A	firm	mc38id names it too	86/312	0/96	0/189	0/595			
+PRJNA912695	SRR22752815	none		no tumor seen; sorted cells	1/241	0/66	1/125	0/472		38267402	Rapid functional impairment of natural killer cells following tumor entry limits anti-tumor immunity.
+PRJNA914721	SRR22851119	A	firm	mc38id names it too	60/264	0/73	0/143	0/549		38267413	Tumour-retained activated CCR7(+) dendritic cells are heterogeneous and regulate local anti-tumour cytolytic activity.
+PRJNA930780	SRR23321722	none		no tumor seen; sorted cells	0/118	0/37	1/51	0/257		37001504	A neutrophil response linked to tumor control in immunotherapy.
+PRJNA931972	SRR23349930	A	ours alone	mc38id sees too little to name a tumor	35/174	1/57	0/92	0/354		37075115	Engineering kinetics of TLR7/8 agonist release from bottlebrush prodrugs enables tumor-focused immune stimulation.
+PRJNA945885	SRR23891436	A	firm	mc38id names it too	110/298	1/87	0/166	2/575		37286594	Tumour immune rejection triggered by activation of α2-adrenergic receptors.
+PRJNA980605	SRR24837273	B	firm	mc38id names it too	2/347	74/108	1/180	1/671			
+PRJNA983400	SRR24911758	none		no tumor seen; sorted cells	8/545	0/167	0/295	1/954			
+PRJNA984745	SRR24952875	A	ours alone	mc38id sees too little to name a tumor	79/218	0/55	0/128	1/442		39666821	Nutrient-driven histone code determines exhausted CD8(+) T cell fates.
+PRJNA989525	SRR25083653	A	firm	mc38id names it too	88/152	1/54	0/90	0/365			
+PRJNA991594	SRR25146897	A	ours alone	mc38id sees too little to name a tumor	14/20	1/6	0/10	0/27		38060331	Hemorrhage-activated NRF2 in tumor-associated macrophages drives cancer growth, invasion, and immunotherapy resistance.
+PRJNA994499	SRR25265331	none		no tumor seen; sorted cells	0/363	0/100	0/190	1/686		38744277	IL-7-primed bystander CD8 tumor-infiltrating lymphocytes optimize the antitumor efficacy of T cell engager immunotherapy.

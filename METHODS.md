@@ -18,6 +18,14 @@ A source that read a study without a call does not count against the others.
 every MC38 study that this source could read (49: 25 with a tumor, 24 without), not its control samples. 43 of them are new in the table. If the author's comparison shows that the stricter rule of mc38id for few reads does not name the
 same tumor, or if the sample is not in that comparison, the note says so (6 studies). These calls are not independent of Costa 2026.
 
+**Our own single-cell calls.** We read one sample for each of 86 single-cell studies that name MC38 and had no call (67 of them new in the table). They come from 133 such studies that a search of the European Nucleotide Archive returned;
+the others had a call, had been read in a test, or could not be read, and two (PRJDB36258, PRJDB38380) turned out not to name MC38 at all. The rule: a tumor is named if the method of our checker page names it in the sample, its signal is at least 1 % of that of a pure sample
+and a tenth of the strongest line in the sample, and mc38id does not contradict it. A sample with fewer than 25 readable marks of A to D, or fewer than 5 of any of the four, counts as not read. List and rule were fixed before the first read. "Firm" (33 studies): mc38id, which we ran on the same reads,
+names the same tumor, or "tumor B or MCA205" for B (7 of the 11 B calls). "Ours alone" (17): mc38id sees too little to name one. All else is no call (36).
+*Test of the rule:* on 80 other public samples it named the same tumor as an earlier call in 28 of 29 MC38 samples, could not read one, and named no wrong tumor in the 46 others that it could read (exact 95 % interval: up to 7.7 %). An earlier version of the rule had failed such a test
+(3 of 26 MC38 samples with a wrong or an extra name, 1 of 41 others called MC38). Not tested: tumor D, mixtures, and tumor B against MCA205. The 86 studies themselves are no test, as their tumors were not known.
+*Same reads twice:* PRJEB82211 holds the reads of a sample of PRJEB32398, and PRJNA1222393 those of a sample of PRJNA1223387. They are marked and are no further evidence.
+
 **Notes** beside a call are our short versions of what the source says, not quotes. "More than one" covers two cases, and the note says which: two lines in one
 sample, or different samples of a study with different tumors.
 

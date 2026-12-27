@@ -108,8 +108,8 @@ to you, the [catalog](https://conjectures.claude.com) has several hundred others
 ## What LineOrigin adds
 This repository is not a test of the conjecture. It makes the existing public answers usable:
 
-- **448 public studies labelled MC38**, each with the answer of Costa 2026, Wilder 2026, Rodrigues 2026 (single cells) and our own analysis side by side, and whether they agree.
-- **141 studies with no answer**, shown as such instead of guessed.
+- **515 public studies labelled MC38**, each with the answer of Costa 2026, Wilder 2026, Rodrigues 2026 (single cells) and our own analyses side by side, and whether they agree.
+- **158 studies with no answer**, shown as such instead of guessed.
 - **The evidence behind each call**, sample by sample, as pictures and as tables you can download.
 - **A comparison of two studies**: did their data show the same tumor? With a link you can paste into a paper or an e-mail.
 - **A [checker for your own sample](https://muizzer07.github.io/LineOrigin/checker/)** that runs in the browser, for bulk RNA, with [its test and what failed](checker/README.md).

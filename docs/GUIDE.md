@@ -11,9 +11,9 @@ share almost none. So the mutations in a data set show which tumor it holds, wha
 
 | Tumor | Known by | Seen in |
 |---|---|---|
-| **A** | Ptpn11 G503V, Trp53 G242V | 183 studies |
-| **B** | Kras G12C, Trp53 R245L | 101 studies |
-| **C** | Kras G13R | 10 studies |
+| **A** | Ptpn11 G503V, Trp53 G242V | 217 studies |
+| **B** | Kras G12C, Trp53 R245L | 113 studies |
+| **C** | Kras G13R | 14 studies |
 | **D** | Apc Q186*, Trp53 G263V | 2 studies |
 
 A name such as "Kras G12C" means: in the gene Kras, building block 12 of the protein changed from G to C.
@@ -48,9 +48,22 @@ Each row is one tumor. Each mark is one analysis of one sample. Its place shows 
 - A circle is from Costa 2026, a diamond from Wilder 2026, a triangle from LineOrigin.
 - **100 % is not expected.** RNA data show only genes that are switched on, and normal cells dilute the tumor.
 - **A few per cent is background:** reading errors, or places where the mouse strain differs.
-- **Single-cell studies** (Rodrigues 2026) have no marks in this picture. The page says in words how many marks were seen, as one read is enough there.
+- **Single-cell studies** (Rodrigues 2026; LineOrigin, single cells) have no marks in this picture. The page says in words how many marks were seen, as one read is enough there.
 - The sources use different lists of mutations, so their marks for one sample need not fall on the same spot.
 - Rows for other lines (CT26, MCA205, B16-F10, 4T1) appear only when at least 30 % of their mutations are found, the limit from which Costa 2026 calls a line.
+
+## Reading our single-cell calls
+We read one sample for each of 86 single-cell studies. Its call can carry these words:
+
+| Words | Meaning |
+|---|---|
+| one single-cell sample | One sample stands for the whole study. Another sample may differ |
+| firm | mc38id, which we ran on the same reads, fits our call. For tumor B it may say "tumor B or MCA205"; the note tells you |
+| ours alone | mc38id sees too little in these reads to name a tumor. Read it with care; a comparison with such a study says "possibly" |
+| no tumor seen | Often because the sample was sorted for immune cells. It does not mean that the study did not use MC38 |
+| shares a sample with | The reads of this sample were also deposited under another study number. An equal answer there is no second proof |
+
+"Firm" is not a second source: we ran both methods ourselves, on the same reads.
 
 ## Reading "Known mutations of each tumor"
 Each bar is one well-known mutation. Its length is the share of reads that carry it. "4 of 20 reads" is weaker evidence than "40 of 200". "Not read" means that no read covered
@@ -127,11 +140,12 @@ In a spreadsheet, import the evidence tables as **text**. Otherwise a count such
 | `study`, `gse`, `title`, `deposited` | Study number, GEO number, title and date of the deposit |
 | `tumor` | `A`, `B`, `C`, `D`, `other` (another line or tumor), `mixed` (more than one), `none`. Empty if the sources conflict |
 | `agreement`, `named_by` | How that was reached, and which sources name something |
-| `costa_2026`, `wilder_2026`, `lineorigin`, `rodrigues_2026` | The answer of each source. Empty: it did not read the study |
+| `costa_2026`, `wilder_2026`, `lineorigin`, `rodrigues_2026`, `lineorigin_cells` | The answer of each source. Empty: it did not read the study |
 | `..._note` | What the source adds, in our short words |
 | `wilder_2026_sites` | Mutated / readable places of tumor A |
-| `rodrigues_2026_sites` | Single cells: marks of the named tumor seen / readable |
-| `wilder_2026_run`, `lineorigin_run`, `rodrigues_2026_run` | The sample that was read |
+| `rodrigues_2026_sites`, `lineorigin_cells_sites` | Single cells: marks of the named tumor seen / readable |
+| `wilder_2026_run`, `lineorigin_run`, `rodrigues_2026_run`, `lineorigin_cells_run` | The sample that was read |
+| `same_data_as` | The study that holds the reads of one sample too, under its own number |
 | `pmid`, `paper`, `paper_note` | The paper as linked by the sources, and whether it was retracted |
 
 ### evidence_runs.tsv

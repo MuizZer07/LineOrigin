@@ -34,6 +34,18 @@ def test_a_control_sample_is_not_counted_as_evidence():
     assert b.wilder(row)[0] == "none" and b.wilder(row | {"study": "other"})[0] == "other"
 
 
+def test_our_single_cell_calls_keep_their_label():
+    row = dict(run="r", call="A", label="ours alone", note="n", A="5/9", B="0/3", C="0/4", D="0/5")
+    assert b.own_cells(row) == ("A", "one single-cell sample; ours alone: n", "5/9", "r")
+    assert b.own_cells(row | {"call": "none", "label": ""}) == ("none", "one single-cell sample; n", "", "r")
+
+
+def test_the_same_reads_point_at_each_other_and_say_the_same():
+    table = {r["study"]: r for r in b.local("table.tsv")}
+    pairs = {s: r["same_data_as"] for s, r in table.items() if r["same_data_as"]}
+    assert len(pairs) == 4 and all(pairs[o] == s and table[o]["tumor"] == table[s]["tumor"] for s, o in pairs.items())
+
+
 def test_no_call_says_why():
     row = {"study": "x", "final_assignment": "not assigned (too few covered sites)", "registered_call": "no call"}
     assert "little tumor" in b.wilder(row)[1] and "too few" in b.wilder(row | {"registered_call": "not readable"})[1]

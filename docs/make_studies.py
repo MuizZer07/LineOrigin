@@ -4,6 +4,7 @@ import csv, json, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import build_table
 import calls
 import single_cell
 
@@ -23,7 +24,7 @@ def title(study):
 
 
 if __name__ == "__main__":
-    every = sorted(set().union(*calls.source_calls().values(), single_cell.studies()))
+    every = sorted(set().union(*calls.source_calls().values(), single_cell.studies(), {r["study"] for r in build_table.local("lineorigin_cells.tsv")}))
     path, old = Path(__file__).with_name("studies.tsv"), {}
     if "--new" in sys.argv:
         with open(path, encoding="utf-8", newline="") as f:

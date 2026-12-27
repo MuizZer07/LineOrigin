@@ -1,9 +1,12 @@
 study	gse	title	first_public
 PRJDB15767		Whole tumor tissue RNA sequencing, tumor microenvironment analysis of tumor-bearing mice.	
 PRJDB20211		Transcriptome analysis of MC-38 tumors from control and Meflin-lineage specific C3 KO mice	
+PRJDB20363		Single cell RNA sequence in cancer murine model	2025-06-19
 PRJDB30805		Microsatellite-instable tumor hijacks TREX1 to escape immunosurveillance by suppressing tumor intrinsic cGAS induced antitumor immunity (PRJCA024292)	2025-12-07
 PRJDB33099		Deciphering the immunobilogical mechanism of solid tumor liver metastasis using artificial intelligence and multi-omics data (PRJCA031365)	
 PRJDB34749		NEK8 blockade potentiates radiation-induced antitumor immunity and abscopal effect via lactate metabolism reprogramming in colorectal cancer (PRJCA036988)	
+PRJDB35031		scRNA-seq data of TILs from the MC38 tumor model (PRJCA038154)	2025-11-16
+PRJDB35177		Single-Cell Radiotherapy Avoids Damaging Immune Cells and Induces Stronger Anti-Tumour Immunity (PRJCA038841)	2026-05-02
 PRJDB36277		Vascular Normalization Augments the Anti-tumor Efficacy of Combined HDAC Inhibitor with PD-1 Therapy in Solid Tumors (PRJCA027883)	
 PRJDB36291		RX-Af01 augments the efficacy of immunotherapy against solid tumors (PRJCA028809)	
 PRJDB38386		Transcriptomic profiles of tumor-infiltrated and splenic dendritic cells (PRJCA027015)	2025-12-08
@@ -15,6 +18,7 @@ PRJDB41032		C9orf50: A Novel Regulator of RNA Splicing and Therapeutic Target fo
 PRJDB41097		CRC-immunity (PRJCA035254)	
 PRJDB41130		Biological effects of EGFR activating mutations to the response to immune checkpoint inihibitors (PRJCA038433)	
 PRJDB41599		Tumor-intrinsic Caspases-DFFB Axis Drives Immune Escape by Aggregating Cytosolic Histones to Suppress mtDNA-dependent cGAS Activation (PRJCA050552)	
+PRJDB41604		Immune-modulating effects of CAR-LNP-Ery (PRJCA050641)	2026-05-02
 PRJDB43371		bulk RNA sequencing data of mouse MC38 tumors (PRJCA025319)	
 PRJDB44181		BCKA and macrophage in tumor immunology (PRJCA050724)	
 PRJDB44915		scRNA-seq data from: DJ-1 inhibition reshapes tumor microenvironment and potentiates immune checkpoint inhibitors (PRJCA059419)	
@@ -29,6 +33,7 @@ PRJEB22559		Mouse tumors were induced by conditional alleles of the WNT, EGFR, T
 PRJEB32398		Single cell RNA-seq profiling of T cells isolated from MC38 mouse tumors	
 PRJEB32653		Targeting CD39 in cancer - a novel immune mechanism of action.	2020-01-06
 PRJEB34105		Single-cell RNA-sequencing of immune cells in (1) mouse Renca model treated with anti-CSF1R and (2) mouse MC38 model treated with anti-CD40	
+PRJEB39127		Single cell RNA-seq profiling of T cells isolated from LNs of MC38 tumor-bearing mice	2021-02-16
 PRJEB42741		RNAseq profiling of tumor, tumor-draining-lymph nodes, blood and tumor-associated macrophages of MC38 mice treated with the PI3Kg inhibitor AZD3458 and a combination of AZD3458 and anti-PD-1	
 PRJEB52507		RNA-seq analysis of CD8 tumour infiltrating lymphocytes from GFP-Egr2 Knockin and hCD2-Cre Egr2loxP/loxP Egr3-/- mice	
 PRJEB56190		Inhibition of PARP14 restores response to α-PD1 immune checkpoint inhibition in tumours with resistance driven by IFNγ. PARP14 study.	
@@ -38,29 +43,36 @@ PRJEB64233		Bulk RNA-Seq analysis of MC38 colon carcinoma cells isolated from Ra
 PRJEB64235		Bulk RNA-Seq analysis of MC38 colon carcinoma cells and MC38 Bap1-knockout cells in vitro	
 PRJEB72744		Trex1 knock out in cancer cell lines	
 PRJEB82069		Bulk RNA-seq of Cd4 T cells from mice with MC38 tumors	
+PRJEB82211		Single-cell RNA-seq of MC38 tumor model	2024-12-06
 PRJNA1005920		SMART-seq of tumor-infiltrating leukocytes in MC38 tumor models	
 PRJNA1006429	GSE241125	A β-1,3/1,6-glucan from Durvillaea Antarctica enhances anti-tumor effects of immune checkpoint inhibitor antibodies	
 PRJNA1006730	GSE241212	Nonfucosylation of an anti-TIGIT antibody enhances FcyR engagement, driving innate immune activation and antitumor activity	
+PRJNA1007644	GSE241285	GDNPs reprogram macrophages to regulate arginase-1 release for ameliorating T cell exhaustion in tumor microenvironment	2023-12-09
 PRJNA1012467	GSE242237	The early effects of radiotherapy on gene expression in RM9 and MC38 tumor tissues.	
 PRJNA1013927	GSE242552	Nuclear receptor coactivator SRC-1 promotes colorectal cancer immune escape by enhancing PD-L1 transcription and protein stability	
 PRJNA1013965	GSE242577	A β-1,3/1,6-glucan from Durvillaea Antarctica enhances anti-tumor effects of immune checkpoint inhibitor antibodies II	
 PRJNA1015132	GSE242839	PD-1 is induced on tumor-associated macrophages in obesity to directly restrain anti-tumor immunity	
 PRJNA1015542	GSE242928	Tumor-intrinsic P2RY6 signaling promotes prostaglandin E2 production to suppress anti-tumor immunity [ATAC]	2024-09-18
 PRJNA1016266	GSE243040	Modified C-type natriuretic peptide normalizes tumor vasculature and improves solid tumor therapies	
+PRJNA1016471	GSE243170	LTBR-mediated immunomodulation of the tumor microenvironment promotes anti-tumor responses	2024-08-10
 PRJNA1020834	GSE243980	Gene expression of MC38 tumor tissues from PBS, VNP20009 and HCS1-treated mice.	
 PRJNA1021506	GSE244139	Intracellular zinc protects tumors from T cell-mediated cytotoxicity [MC38 RNAseq]	
 PRJNA1021538	GSE244156	Identification and analysis of differently expressed genes in liver macrophages from WT and FABP7 KO mice with MC38 metastatic.	
 PRJNA1023526	GSE244545	VISTA promotes the metabolism and differentiation of myeloid-derived suppressor cells by STAT3 and polyamine-dependent mechanisms	2024-01-03
 PRJNA1027773	GSE245293	Comparison of syngeneic tumor models reveals different tumor microenvironments with distinct subsets of cancer-associated fibroblasts polarized by infiltrating T cells	
+PRJNA1028557	GSE245465	Intratumoral aluminum hydroxide-anchored IL-12 drives potent anti-tumor activity by remodeling the tumor microenvironment	2023-10-20
+PRJNA1028612	GSE245501	Gene expression profile at single-cell level of Rspo3-overexpressing xenograft from C57BL/6 mice	2025-10-04
 PRJNA1029646	GSE245743	Intracellular expression of a chimeric antigen reverses resistance to cancer immunotherapy	
 PRJNA1034147	GSE246700	Regulatory T cells in the Tumor Microenvironment Display a Unique Chromatin Accessibility Profile (ATAC-Seq)	2025-03-01
 PRJNA1034148	GSE246701	Regulatory T cells in the Tumor Microenvironment Display a Unique Chromatin Accessibility Profile (RNA-Seq)	
 PRJNA1035108	GSE246923	Opposing tumor cell-intrinsic and -extrinsic roles of the IRF1 transcription factor in anti-tumor immunity	
 PRJNA1036129	GSE247046	Effect of Aurora-A knockdown on gene expression in murine CRC cell lines.	
 PRJNA1037077	GSE247303	68Ga-FAPI PET imaging assesses tumor immunity and guides TGF-β inhibition to sensitize metastatic colorectal cancer to immunotherapy	
+PRJNA1040812	GSE247841	Targeting MAPK14 by lobeline upregulates Slurp1-mediated inhibition of alternative activation of TAM and retards colorectal cancer growth	2025-02-15
 PRJNA1043055	GSE248223	FOXP3+ regulatory T Cell perturbation mediated by the IFNγ-STAT1-IFITM3 feedback loop is essential for anti-tumor immunity	
 PRJNA1044251		Transcriptome of tumor tissues from MC38 bearing mice Transcriptome	
 PRJNA1048463	GSE249299	Inhibition of PARP11 inactivates tumor-infiltrating regulatory T cells and improves the efficacy of immunotherapies.	
+PRJNA1050170	GSE249674	Intratumoral administration of lipid nanoparticles carrying mRNA encoding for IL-21, IL-7, and 4-1BBL induces anti-tumor immunity in preclinical tumor models.	2024-11-14
 PRJNA1051026	GSE249852	A Single-atom Manganese Nanozyme Mn-N/C Promotes Anti-tumor Immune Response via Eliciting Type I Interferon Signaling	
 PRJNA1051964	GSE250065	NFKB2 mediates colorectal cancer cell immune escape and metastasis in a STAT2/PD-L1-dependent manner	
 PRJNA1054587	GSE250590	Suppression of the mRNA export pathway dampens viral mimicry response and promotes tumor immune evasion [RNA-seq]	
@@ -78,32 +90,45 @@ PRJNA1079204	GSE256328	CXCL14 suppresses the progression of colon cancer by regu
 PRJNA1079209	GSE256330	CXCL14 suppresses the progression of colon cancer by regulating tumor epithelial-mesenchymal transition and tumor microenvironment [Tumor]	
 PRJNA1079245		Establishing a Model Composed of Immune-Related Gene-Modules to Predict Tumor Immunotherapy Response	
 PRJNA1079757	GSE256486	Gene expression profile of tumor infiltrating cells in MC38 tumor that grown on C57/Bl6 mice subjected to total body irradiation (TBI) with ABT263 treatment,	2024-03-30
+PRJNA1083734		ATG-101 is a tetravalent PD-L1 4-1BB bispecific antibody that stimulates anti-tumor immunity through PD-L1 blockade and PD-L1-directed 4-1BB activation	2024-03-30
+PRJNA1083988	GSE260908	Remodeling of anti-tumor immunity with antibodies targeting a p53 mutant	2024-06-29
 PRJNA1086632		Transcriptome sequencing for MC38 tumour samples	
 PRJNA1087112		Single cell RNA sequence of tumor infiltrating CD45 cells from MC38 tumor bearing WT and ARHGAP9 knockout mice	
 PRJNA1091224		RNAseq of MC38 tumor	
+PRJNA1093027	GSE262699	Non-homogenous intratumor ionizing radiation doses synergize with PD1 and CXCR2 blockade	2024-09-09
 PRJNA1094412	GSE262868	Inhibition of MBTPS1 reprograms cold into inflamed tumors and potentiates anti-PD-1 immunotherapy	
+PRJNA1094965	GSE262942	Vascular smooth muscle cell phenotype switching during cancer progression.	2025-03-01
 PRJNA1095827	GSE263092	The roles of Ptpn22 Ser452 phosphorylation in tumor-infiltrating CD8+ T cells from mouse	
 PRJNA1097279	GSE264082	Large-scale transcript variants dictate neoepitopes for cancer immunotherapy	
+PRJNA1097966	GSE263524	Inhibition of MBTPS1 reprograms cold into inflamed tumors and potentiates anti-PD-1 immunotherapy [scRNA-seq]	2025-03-17
 PRJNA1101055	GSE264145	Inhibition of DUSP18 impairs cholesterol biosynthesis and promotes anti-tumor immunity in colorectal cancer	
 PRJNA1101982	GSE264328	A novel small molecule Enpp1 inhibitor improves tumor control following radiation therapy by targeting stromal Enpp1 expression	
 PRJNA1102383	GSE264417	Surgery-induced Neutrophil Extracellular Traps lead to tumor metastasis by reprogramming cancer cell lipid metabolism	
+PRJNA1102424	GSE264446	Targeting LRRC25 enhances antitumor immunity of tumor-associated macrophages through CD8+ T cells [scRNA-seq]	2025-01-03
 PRJNA1102878	GSE264513	Targeting the mevalonate pathway potentiates NUAK1 inhibition-induced immunogenic cell death and antitumor immunity	
 PRJNA1105101	GSE265991	Pien Tze Huang enhances the killing effect of autologous T cells in colorectal cancer by inhibiting PD-L1, stem cell markers, and STAT3.	
 PRJNA1108698	GSE266900	Cxcr3 promotes protection from colorectal cancer liver metastasis by driving NK infiltration and plasticity	2025-03-17
 PRJNA1109522	GSE267071	3D Intercellular Assembly of Decellularized Matrix Recapitulates In Vivo Tumor Heterogeneity	
+PRJNA1111551	GSE267467	Fasting reshapes tissue-specific niches to improve the innate immune response to cancer	2024-10-30
+PRJNA1112447	GSE267714	A 3D Self-Assembly Platform Integrating Decellularized Matrix Recapitulates In Vivo Tumor Phenotypes and Heterogeneity	2025-01-28
 PRJNA1114460		RNA-seq: Interleukin-10 deficiency suppresses colorectal cancer metastasis by enriching gut Parabacteroides distasonis	
 PRJNA1117909	GSE268619	Trigger inducible tertiary lymphoid structure formation using covalent organic frameworks for cancer immunotherapy	2024-11-04
 PRJNA1119984	GSE269029	Complex interaction of tumor-derived factors instructs the niche specific phenotypes of tumor-associated macrophages (in vivo ATAC-Seq)	2025-08-05
+PRJNA1120486	GSE269191	ZEB2 is a Master Switch Controlling the Tumor-Associated Macrophage Program [in vivo]	2025-03-12
 PRJNA1129011	GSE270910	Context-dependent roles for autophagy in myeloid cells in tumor progression [Atg5_MC38]	
 PRJNA1129022		The role and mechanism of sympathetic nerve signals in colorectal tumors	
+PRJNA1135960	GSE272255	Mitochondrial Rewiring with Small-Molecule Drug-Free Nanoassemblies Unleashes Anticancer Immunity	2024-08-02
 PRJNA1136964		SAKit: an all-in-one analysis pipeline for identifying novel proteins resulting from variant events at both large and small scales	
 PRJNA1137861	GSE272634	NPM1 inhibits tumoral antigen presentation to promote immune evasion and tumor progression	
 PRJNA1138765	GSE272803	Lipid nanoparticles deliver DNA-encoded biologics and induce potent protective immunity	
 PRJNA1142004	GSE273487	Mapping the genetic landscape establishing a tumor immune microenvironment favorable for anti-PD-1 response in mice and humans (RNA-Seq I).	
 PRJNA1142006	GSE273488	Mapping the genetic landscape establishing a tumor immune microenvironment favorable for anti-PD-1 response in mice and humans (RNA-Seq II).	
+PRJNA1142498	GSE273608	In vivo armed macrophages curb liver metastasis through tumor reactive T cell rejuvenation (TAD12)	2025-03-17
 PRJNA1145987	GSE274337	Cell-type-specific requirement for TYK2 in murine immune cells under steady state and challenged conditions	
+PRJNA1146202		Single-cell sequencing of CD45+ cells in the MC38 subcutaneous transplantation model after immunization of cancer vaccine Adpgk-NitraTh	2024-08-12
 PRJNA1146352	GSE274402	The Immune Landscape of Tumor-Associated Macrophage Reprogramming.	2025-04-05
 PRJNA1146388	GSE274421	Mapping the genetic landscape establishing a tumor immune microenvironment favorable for anti-PD-1 response in mice and humans.	2025-05-06
+PRJNA1147182	GSE274545	3D genome organization by CTCF prevents exTreg differentiation to control autoimmunity peripheral tolerance and immunotherapy outcomes [scRNAseq_scTCRseq]	2025-10-04
 PRJNA1148133	GSE274822	RNA sequencing of tumor-associated macrophages from Gpr65-wild-type and -knockout C57BL/6J mice fed with high-fat diet	
 PRJNA1148134	GSE274825	RNA sequencing of MC38 tumor cells from control-diet- and high-fat-diet-fed C57BL/6J mice	
 PRJNA1148135	GSE274824	RNA sequencing of tumor-associated macrophages from control-diet- and high-fat-diet-fed C57BL/6J mice	
@@ -115,30 +140,40 @@ PRJNA1157863	GSE276571	MTA-cooperative PRMT5 inhibitors enhance T cell-mediated 
 PRJNA1159820	GSE276964	Gene expression profiling of MC38 Zfx KO clones in vitro	
 PRJNA1159822	GSE276965	Gene expression profiling of MC38 Zfx KO clones in vivo	
 PRJNA1160258	GSE277030	UCA remodels tumor microenvironment(scRNA-Seq)	2026-06-19
+PRJNA1161227		Single cell RNA sequencing of CD45+ cells sorted from tumor tissues of MC38 allograft-bearing mice treated with vehicle or RES	2024-12-12
 PRJNA1166132	GSE278229	ChREBP-mediated choline deprivation and chemokine secretion shape TAMs to promote immune evasion	
 PRJNA1168672		Investigating and exploiting interaction of therapeutic probiotics and drugs	
 PRJNA1170855		Epigenetically targeting PRMT5 promotes antitumor immunity by inducing endogenous retroviruses expression and triggering viral mimicry response	
 PRJNA1173102	GSE279478	Exploring the genetic changes caused by vaccine treatment on MC38 tumor tissue	2024-10-29
 PRJNA1176460	GSE280105	Targeting G-quadruplex by TMPyP4 for inhibition of colorectal cancer through cell cycle arrest and boosting anti-tumor immunity	
 PRJNA1176547	GSE280146	An engineered mycobacterium smegmatis expressing anti-PD-L1/IL-15 immunocytokine induces and activates specific antitumor immunity	
+PRJNA1180909	GSE280847	scRNA-seq analysis of Cd45+ cells isolated from MC38 tumors inoculated in p53+/-, Lck-Cre and p53fl7KQ/-, Lck-Cre mice	2025-09-08
+PRJNA1183363	GSE281314	Destruction of VISTA by TRIM25 ablation in T cells potentiates cancer immunotherapy	2025-09-25
 PRJNA1183892	GSE281467	Coactivation of innate immune suppressive cells induces acquired resistance against cancer immunotherapy targeting the innate immune system [TIICs RNA-seq]	2025-01-17
 PRJNA1184750	GSE281579	Gene expression profiling using RNA-Seq data of 12 mouse syngeneic tumor models treated with lenvatinib	
+PRJNA1185788	GSE281838	Axl inhibition on dendritic cells enhances STING anticancer therapy through type I interferon signaling	2025-09-17
 PRJNA1185799	GSE281840	Anterior cingulate cortex mediates the comorbidity between colorectal cancer and depression-like behaviors	
 PRJNA1187211	GSE282109	Targeting MDA5 enhances tumor immunity through immunogenic cell death and augments the efficacy of immune checkpoint blockade	
 PRJNA1189054	GSE282507	Targeting MDA5 enhances tumor immunity through immunogenic cell death and augments the efficacy of immune checkpoint blockade [scRNA-seq]	2026-09-21
 PRJNA1195571	GSE283772	Effects and Mechanisms of ACSL4 Induces Immunosuppression in Colorectal Cancer	
 PRJNA1198112	GSE284264	Spatial genomics reveals cholesterol metabolism as a key factor in immunotherapy resistance in colorectal cancer [bulk RNA-seq]	
 PRJNA1198118	GSE284266	Cholesterol 25-hydroxylase enhances immunosuppressive function of MDSCs in colorectal cancer	
+PRJNA1198872	GSE284356	Natural killer cells regulate distinct CD8+ T cell differentiation program in cancer and contribute to resistance against immune checkpoint blockers	2025-02-02
 PRJNA1200040	GSE284681	HNRNPA2B1 enhances immune evasion in colorectal cancer	2025-09-16
 PRJNA1205712	GSE285725	SCG2-LILRB4 interaction supports MDSCs suppressive function by upregulating IL-6-STAT3 signaling pathway	
 PRJNA1214419	GSE305582	ProCTLA-4 treatment	2025-08-14
 PRJNA1216283	GSE288148	Deep-Red and Ultrafast Photocatalytic Proximity Labeling Empowered in situ Dissection of Tumor-Immune Interactions in Primary Tissues	
 PRJNA1216609	GSE288240	­Histone deacetylase enzyme activity is not the universal anti-cancer target of HDAC inhibitors [RNA-seq_MC38]	
+PRJNA1217896	GSE288512	Single-cell RNA sequencing of tumor-infiltrating lymphocytes and liver immune cells following AMP-410 treatment	2026-09-12
+PRJNA1222393		Sequential JAK inhibition boosts antitumor T cell responses to combined anti-PD-1 and anti-CTLA4	2026-03-03
 PRJNA1222873	GSE289410	Blocking plasma cell fate enhances antigen-specific presentation by B cells to boost anti-tumor immunity	2025-03-22
 PRJNA1223387	GSE289532	Sequential JAK inhibition boosts antitumor T cell responses to combined anti-PD-1 and anti-CTLA4	2025-03-12
 PRJNA1226250	GSE290134	RNA Sequencing Identification of MC38-P and Its Liver Metastatic Derivatives, MC38-LM3a and MC38-LM3b [Bulk RNA-seq]	
+PRJNA1226251	GSE290135	The scRNA-seq analysis of immune cells in colorectal cancer liver metastatic lesions formed by MC38-LM3b-shScramble and MC38-LM3b-shSLAMF3.	2025-09-16
 PRJNA1226636	GSE290240	Differentially expressed genes in cells with CDK2 inhibition or genetic ablation, together with JQ1 treatment	
+PRJNA1230217	GSE290839	PD-1 regulates tumor-infiltrating CD8+ T cells in both a cell-intrinsic and cell-extrinsic fashion [scRNA-seq]	2025-06-01
 PRJNA1232984		Bulk RNA-seq of murine tumor models across immunotherapy treatment groups	
+PRJNA1236389	GSE292054	Local glycan engineering induces systemic antitumor immune reactions via antigen cross-presentation	2026-06-19
 PRJNA1240646		Transcriptomic analyses of MC38 tumors following ECN-NO treatment.	
 PRJNA1240671	GSE292673	Directed evolution of a genetically encoded photocatalyst for temporally resolved proximity labeling of subcellular RNAs and proteins	
 PRJNA1241772	GSE292864	RNA-seq of xenograft tumor in control group and C26 group	
@@ -148,11 +183,15 @@ PRJNA1243949	GSE293295	Discovery of BMS-986408, a First-In-Class Dual DGK⍺ and
 PRJNA1244404	GSE293421	TMEM16F Phospholipid Scramblase Regulates Tumorigenesis by Modulating the Tumor Immune Microenvironment	2025-10-04
 PRJNA1244527	GSE293436	Targeting TBK1 potentiates oncolytic virotherapy via RIPK1-ICAM1 mediated NK killing in chemo-resistant colorectal cancer [scRNA-seq]	2025-06-21
 PRJNA1246209	GSE293780	Analysis of (MC38) tumor infiltrating T regulatory cells From ERT2Cre control and ERT2CreTIM-3(FLEX4) KO mouse.	
+PRJNA1247289	GSE293891	UTD vs HER2.eSPR macrophage treatment in MC38.HER2 TIL	2025-04-28
 PRJNA1252740	GSE295063	Effect of MetAP2 Inhibitor Evexomostat (SDX-7320) on Gene Expression in MC38 Tumors from Lean and Obese Mice	
+PRJNA1255567	GSE295668	Trp53 Mutation-Mediated mTORC1 Inhibition and Inflammation Suppression Confer Resistance to Checkpoint Immunotherapy	2025-09-08
 PRJNA1257275	GSE295992	Preclinical efficacy of a systemically-active, second-generation STING agonist that promotes antitumor immunity in combination with radiotherapy	
 PRJNA1261905	GSE296902	Target macrophage SPP1 promtes CD8 T cell infiltrations	2026-07-02
+PRJNA1261927	GSE296919	Tumor-activating IL2 rejuvenates intratumoral TIM3-CD8+T cell responses through targeting TIM3+CD8+T cell	2025-05-25
 PRJNA1262380	GSE297011	The effects of nintedanib combined with radiation on gene transcription in the MC38 cell line	
 PRJNA1263868	GSE297452	RNA-Seq of T26-treated and untreated MC38 cell	
+PRJNA1266105	GSE297744	Targeting LRBA triggers CTLA4 degradation and antitumor immunity for cancer immunotherapy	2025-05-24
 PRJNA1268402	GSE298128	Proteostasis sustains T cell differentiation potential and tumor-infiltrating lymphocyte function [RNA-seq]	
 PRJNA1268438	GSE298152	scRNAseq and scTCRseq data from tumor-infiltrating lymphocytes	
 PRJNA1268780	GSE298273	Tumor-derived RAC1A159V mutation promotes an immunosuppressive tumor microenvironment that represses response to immune checkpoint inhibitor [RNA-Seq]	
@@ -163,7 +202,9 @@ PRJNA1271699		Mouse syngeneic model RNAseq sequencing
 PRJNA1277268	GSE299896	Micropeptide UEIS attenuates cGAS-STING-type I IFN signalling to repress anti-tumour immunity	2026-04-26
 PRJNA1289057	GSE302141	Macrophage–tumor cell juxtacrine signaling activates a ferroptosis-protective circuit that drives radioresistance	
 PRJNA1289174	GSE302196	RNAseq of Rpl18*-specific T cells from MC38 tumor and draining lymph node	
+PRJNA1291784	GSE302715	A tumor-associated macrophage-targeted immunocytokine leveraging T and NK cell synergy for potent cancer immunotherapy [scRNA-seq]	2025-11-23
 PRJNA1294882	GSE303349	CXCL16-driven CD4+ T cells orchestrate immunosurveillance against MHC-I-deficient tumors	
+PRJNA1295937	GSE303616	cGAS-STING activation promotes innate and adaptive immunity crosstalk and enhances anti-tumor response	2025-07-28
 PRJNA1298913	GSE304102	Cuproptosis and disulfidptosis converge to empower PD-L1 checkpoint therapy via Cadict-induced PD-L1 translation	
 PRJNA1301792	GSE304565	Macrophage programming rewires cancer‑cell phenotypes	2025-10-04
 PRJNA1302144	GSE304726	Transcriptomic analysis of hypothalamus in cancer cachexia and control mice	
@@ -171,18 +212,25 @@ PRJNA1303573	GSE304945	Tumor-Secreted ADAMTSL4 Activates Latent TGFβ1 to Drive 
 PRJNA1309153	GSE306115	Improving Immunotherapy Responses by Dual Inhibition of Macrophage Migration Inhibitory Factor and PD-1	2025-09-08
 PRJNA1309623	GSE306164	Gene expression prolife at single cell level of cells in the pre-metastatic niche liver with WT or hepatocytes LRG1 knockout	2026-06-19
 PRJNA1310450	GSE306313		
+PRJNA1310600	GSE306421	Targeting STING–induced immune evasion with nanoparticulate binary pharmacology improves tumor control in mice	2025-10-04
 PRJNA1311353	GSE306584	Targeting PAR2 reprograms myeloid cells to enhance antigen presentation and potentiate PD-1 checkpoint blockade therapy	
 PRJNA1312273		Effects of MI37 in MC38 tumor-bearing mice with treated anti-PD-1	
 PRJNA1313482		Systemic effects of S. boulardii in colorectal cancer: mouse colon metagenomes and tumor transcriptomes Raw sequence reads	
+PRJNA1314645	GSE307143	Single-Cell Atlas of the Tumor Immune Microenvironment Across Syngeneic Murine Models	2025-11-06
 PRJNA1314749		USP13 Stabilizes SOCS1 to Reverse alpha-PD-1 Resistance in MSI-H Colorectal Cancer	
+PRJNA1321339	GSE308848	Targeting AEBP1 to mitigate pro-tumor activity of cancer-associated fibroblasts and increase therapeutic efficacy to anti-PD-1	2025-09-16
 PRJNA1322559	GSE307699	scRNA-seq of MC38 syngeneic colorectal tumors after FAP-CAR mRNA-LNP therapy	2025-12-12
+PRJNA1327766	GSE307901	Hematopoietic Tet2 inactivation enhances the response to checkpoint blockade immunotherapy	2025-10-04
+PRJNA1327955	GSE307999	Single-cell RNA and TCR sequencing of tumor-infiltrating lymphocytes and draining lymph node immune cells following AMP-410 treatment	2026-09-12
 PRJNA1330271	GSE308355	CLK1 Promotes MDSC Trafficking and Reprograms the Tumor Microenvironment by activating Hippo/YAP signaling in Colorectal Cancer	
+PRJNA1330703	GSE308465	A myeloid mechanical immune checkpoint suppresses T-cell activation through CD209–ICAM-2–ERM signalling	2026-09-12
 PRJNA1333816	GSE309030	IFN-γ induces hematopoietic stem cell myelopoiesis through Meis1 in tumor	
 PRJNA1335378	GSE309508	Targeting Truncated O-Glycan Elicits Dual T Cell Immunity and Overcomes MHC-I Heterogeneity to Design Effective Cancer Vaccine	
 PRJNA1337651		TAMs Mediated Resistance to Oncolytic Virus M1 in Solid Tumors	
 PRJNA1346137		Lipophilic statins deplete GPX4 to promote ferroptosis and sensitize cancer cells to immune checkpoint blockade	
 PRJNA1357383			
 PRJNA1365318	GSE310218	Dietary methionine restriction primes T cell metabolism for activation and tumor inhibition and enhances the efficacy of immune checkpoint blockade	
+PRJNA1365850	GSE310378	Engineered Vesicular Stomatitis Virus for Cancer-Specific Delivery of Potent Immunotherapy Payloads	2026-06-19
 PRJNA1378100	GSE313004	microRNA-25 drives initial resistance to immune checkpoint therapy by repressing innate and humoral immunity via Syndecan3 [single_cell_RNA_seq_MC38]	2026-02-09
 PRJNA1378257	GSE313097	An Investigation of the Anticancer Mechanism of Caesalpinia sappan L. Extract Against Colorectal Cancer by Integrating a Network Pharmacological Analysis and Experimental Validation	
 PRJNA1378553	GSE313112	Inhibition of METTL3 by STC-15 induces RNA misprocessing that results in dsRNA formation and activates innate immunity [RNA-Seq MC38]	
@@ -193,7 +241,9 @@ PRJNA1396646	GSE315389	FACS-Based Genome-Wide CRISPR Screening Platform Identifi
 PRJNA1396892		Effects of the Sononeoperfusion Alteration on Transcriptomic Profile in MC38 Tumor Tissues of C57 Mice	
 PRJNA1402282	GSE316313	Single-cell RNA sequencing of MC38 subcutaneous allograft tumors in C57BL/6J mice treated with FOLFOX alone or in combination with a composite probiotics	2026-06-19
 PRJNA1406175	GSE317150	Costimulatory CD28 bispecific antibodies synergize with conventional and targeted chemotherapy to elicit potent anti-tumor responses.	
+PRJNA1413508		Tumor cells sequencing	2026-06-19
 PRJNA1415152	GSE317742	Characterization of dendritic cells migrated from the tumor site to the thymus [RNA-Seq]	
+PRJNA1415162	GSE317744	Thymic CD11c+ cells [scRNA-seq]	2026-02-09
 PRJNA1415237		Characterization of Bacillus licheniformis from elephants and its therapeutic potential in colorectal cancer mouse models	
 PRJNA1417626		Tumor cell RNA sequencing	
 PRJNA1420777		mRNA for monocytes and tumor	
@@ -237,6 +287,7 @@ PRJNA1533213	GSE348233	A matrikine organizes the dendritic cell–T cell triads 
 PRJNA1534888	GSE348561	PLA2G2E is an inducer of IL-1B and CXCL2	
 PRJNA1537127	GSE349032	Stress-induced STRIP1 secretion remodels antitumor immunity via a brain-to-tumor axis	2026-10-10
 PRJNA1537732		Bulk RNA-seq of GLTSCR1 control or knockdown MC38 subcutaneous tumors treated with PD-1 inhibitor	
+PRJNA1542989	GSE350548	Single-cell RNA sequencing of pooled MC38 subcutaneous tumors with OSM overexpression or empty-vector control in C57BL/6 mice	2026-11-17
 PRJNA1543518		RNA-seq analysis of MC38 supernatant-induced RAW264.7 cells with or without Pdl1 knockdown	
 PRJNA1543581		RNA-seq analysis of MC38 supernatant-treated RAW264.7 cells with or without Spp1 knockdown	
 PRJNA1544484	GSE350945	TIM-3/CTLA-4 dual-blocking DC–T cell engagers enhance immune priming and establish durable antitumor immunity	2026-11-17
@@ -387,10 +438,12 @@ PRJNA816563		A paradigm shift of PD-L1 immunotherapy based on a tracking-to-trig
 PRJNA818189	GSE199047	Transcriptional profiling of IL6R-deficient CD8 T cells isolated from subcutaneous MC38 tumors treated with anti-PD-L1 therapy	
 PRJNA818703	GSE199177	The transcription factor IRF2 drives interferon-mediated CD8+ T cell exhaustion to restrict anti-tumor immunity	
 PRJNA821444	GSE199751	The immune checkpoint B7x promotes tumor-infiltrating tregs and resistance to anti-CTLA-4 therapy.	
+PRJNA825572	GSE200635	Single-cell gene expression of tumor-specific CD4 T cells	2022-05-18
 PRJNA826485	GSE200752	RNAseq of macrophages and NK cells from MC38 tumors with PtdSer externalization blockade	
 PRJNA827027	GSE200855	Effects of Id1 depletion in TAMs on the genes expression of MC38 cells.	
 PRJNA827171	GSE200909	Synthetic Essentiality of Tryptophan 2,3-dioxygenase 2 in APC-Mutated Colorectal Cancer II	
 PRJNA827172	GSE200908	Synthetic Essentiality of Tryptophan 2,3-dioxygenase 2 in APC-Mutated Colorectal Cancer I	
+PRJNA828105	GSE201026	Fluorescent tracking identifies tumor migratory dendritic cells as critical for cross-presentation in the lymph node following radiation therapy induced maturation	2022-04-26
 PRJNA830984		Macrophages transcriptome sequencing in mouse tumors	
 PRJNA831652	GSE201414	Synthetic Essentiality of Tryptophan 2,3-dioxygenase 2 in APC-Mutated Colorectal Cancer [ChIP-Seq]	2022-07-15
 PRJNA832275	GSE201590	Cryoablation reshapes the immune microenvironment in the distal tumor and enhances the anti-tumor immunity	
@@ -407,13 +460,16 @@ PRJNA860111	GSE208567	Epigenetically-controlled tumor antigens derived from spli
 PRJNA860806	GSE208721	Chemo-immonotherapeutic effects of PD-L1-targeted antibody-catalyst conjugate plus DOX prodrug in a mouse model of colon cancer	
 PRJNA861983	GSE209647	Transcriptomic studies on ruxolitinib with or without checkpoint inhibitors as a cancer therapy	2024-06-22
 PRJNA862743	GSE209864	F. nucleatum-derived succinic acid induces tumor resistance to immunotherapy in colorectal cancer	
+PRJNA867183	GSE210704	Gene expression profile at single cell level of FACS sorted CD8+ T cells from subcutaneous MC38 tumors from WT and Susd2-/- mice	2022-10-06
 PRJNA869176	GSE212259,GSE212260	Mus musculus Raw sequence reads	
 PRJNA869659	GSE211231	Azide-containing amino acid modulation of cellular transcriptome and proteome composition – implications on click chemistry based secretome analysis	
 PRJNA874066	GSE212128	Gene expression profile at single cell level of B16 and MC38 tumor infiltrating CD45+ TILs isolated from Gpr65-deficient and WT mice	
 PRJNA877360	GSE212803	Krüppel-like factor 4 regulates the cytolytic effector function of exhausted CD8 T-cells [SMART-Seq]	
 PRJNA886642	GSE214662	Cancer cell-intrinsic XBP1 mediates immunosuppressive reprogramming of intratumoral myeloid cells by promoting cholesterol production	
 PRJNA891219	GSE215879	RNAseq analysis of in vivo and in vitro isolated tumor monocyte subsets and macrophages	
+PRJNA896152	GSE216897	Constitutive active STING signaling in MC38 tumor cells [CITE-seq]	2023-03-21
 PRJNA896153	GSE216896	Constitutive active STING signaling in MC38 tumor cells [RNA-Seq]	
+PRJNA896606	GSE217038	Tumor context dictates reliance on Tcf1 for response to immunotherapy	2023-08-25
 PRJNA896975	GSE217121	Dissection of the T-cell infiltrate in mouse pancreatic tumors reveals an extensive and diverse tumor-reactive T-cell repertoire	2025-06-04
 PRJNA898282	GSE217250	Expression data from Mus musculus tumor stromal vascular fraction	
 PRJNA898981	GSE217419	YH29407 with anti-PD-1 ameliorates anti-tumor effects via increased T cell functionality and antigen presenting machinery in the tumor microenvironment	
@@ -421,27 +477,38 @@ PRJNA900581	GSE217803	ARID1A suppresses R-loop mediated STING-Type I Interferon 
 PRJNA901359	GSE217896	K74R mutation effects in bone marrow, MSC and tumor microenvironment	
 PRJNA907008	GSE219087	Distant antimetastatic effect of enterotropic colon cancer-derived α4β7 CD8 T cells [scRNA-seq]	
 PRJNA910560	GSE220635	Single-cell transcriptomics reveals the natural product cannabinoid rewires tumor microenvironment via inhibiting alternative activation of macrophage and synergizes with PD-1 blockade	2023-09-30
+PRJNA912695	GSE221064	scRNA-seq reveals the temporal dynamics of NK cells in subcutaneous MC38-Ova murine tumours	2023-12-16
+PRJNA914721	GSE221513	scRNA-seq of myeloid cells from subcutaneous MC38-Ova tumours and draining lymph nodes (LN) in photoconvertible Kaede mice	2023-12-16
 PRJNA914991	GSE221564	Tumor cell intrinsic RIG-I activation is sufficient to drive immune mediated tumor rejection	
 PRJNA917440	GSE222002	Targeting tumor cells toward the antigenic specificity of bystander T cells in tumor microenvironment potentiates cancer immunotherapy	2023-02-05
 PRJNA925166	GSE223159	Osr2 functions as a mechanical checkpoint to augment CD8+ T cell exhaustion [Osr2KO_vs_WT_RNA_CD8]	
 PRJNA928680	GSE223856	Targeting CD43 optimizes cancer immunotherapy through reinvigorating anti-tumor immune response in colorectal cancer	
+PRJNA930780	GSE224400	A neutrophil response linked to tumor control in immunotherapy II	2023-02-07
+PRJNA931972	GSE224626	Synthetic TLR7/8 agonist bottlebrush prodrugs enable tumor-selective immune stimulation following systemic administration	2023-05-02
 PRJNA934654		Vehicle/vinblastin-treated macrophages sequencing	
 PRJNA935419		Lactobacillus plantarum and its metabolite, indole-3-lactic acid ameliorates colorectal tumorigenesis through contributing to CD8+ T cell immunity via epigenetic regulation	
 PRJNA939544	GSE226290	Tumour immune rejection triggered by activation of a2-adrenergic receptors	
 PRJNA942622	GSE226991	MVA.scIL12 treatment in a mouse model of peritoneal carcinomatosis (PCa)	
+PRJNA945885	GSE227601	Tumour immune rejection triggered by activation of a2-adrenergic receptors (scRNA-Seq)	2023-03-22
 PRJNA950363	GSE228560	Artificial Intelligence-powered Drug Discovery against CTLA-4 in Cancer	2024-02-17
 PRJNA953438	GSE229231	Gene expression of MC38 tumor tissues from WT or TLR4 deletion mice during Salmonella treatment.	
 PRJNA956951	GSE230003	PRL-3 induces Kupffer cells to recruit MDSCs in liver through exosome ITGαvβ5	
 PRJNA960856	GSE230368	Immune suppressive effects of radiotherapy promote metastasis	
 PRJNA974019	GSE232823	c-Myb upregulation stimulates antitumor immunity in a murine colorectal cancer model	
 PRJNA979149	GSE233981	Mutations in CHEK2 affect the tumor immune microenvironment and increase the response to PD-1 inhibitor therapy	
+PRJNA980605	GSE234240	The diapause-like colorectal cancer cells induced by SMC4 attenuation are characterized by low proliferation and chemotherapy insensitivity[scRNA-seq]	2023-06-22
 PRJNA980623		Fibrinogen like protein 2 modulating cholesterol metabolism in Myeloid derived suppressor cells	
+PRJNA983400	GSE234875	CD45+ single cell transcriptomes in the MC38 tumor microenvironment	2024-01-02
 PRJNA984287	GSE235066	Immunomodulatory effect of cisplatin and carboplatin in human and mouse cell line in vitro	
 PRJNA984609	GSE235112	Tumor cell intrinsic type I interferon signaling dictates CD47-SIRPα blockade immunotherapy via metabolic reprograming [dataset 2]	
 PRJNA984610	GSE235111	Tumor cell intrinsic type I interferon signaling dictates CD47-SIRPα blockade immunotherapy via metabolic reprograming [dataset 1]	
+PRJNA984745	GSE235195	Nutrient-driven histone code determines exhausted CD8+ T cell fates	2025-03-17
 PRJNA989185	GSE236180	Tumor-secreted FGF21 acts as an immune suppressor by rewiring cholesterol metabolism of CD8+ T cells	
+PRJNA989525	GSE236227	Transcriptional analysis of CD8+ T lymphocytes isolated from syngeneic MC38 tumors implanted in young adult or aged mice	2024-08-26
 PRJNA990662	GSE236339	Tumor cell-intrinsic Piezo2 drives radioresistance by impairing CD8+ T cell stemness maintenance	
 PRJNA990673	GSE236345	Tumor cell-intrinsic Piezo2 drives radioresistance by impairing CD8+ T cell stemness maintenance	
+PRJNA991594	GSE236576	Mixed cell-type spheroids endorse the generation and maintenance of heme-TAMs in an experimental tumor microenvironment	2024-01-07
+PRJNA994499	GSE237266	IL-7-primed bystander CD8 tumor-infiltrating lymphocytes optimize the antitumor efficacy of T-cell engager immunotherapy in solid tumors	2024-04-17
 PRJNA996034	GSE237612	Hemorrhage-induced NRF2 signaling in tumor-associated macrophages drives cancer growth, invasion, and immunotherapy resistance	2024-01-07
 PRJNA997211		Targeting the immunoglobulin IGSF9 enhances anti-tumor T cell activity and sensitivity to anti-PD-1 immunotherapy	
 PRJNA997341	GSE237982	XTX301, a tumor-activated Interleukin-12 has the potential to widen the therapeutic index of IL-12 treatment for solid tumors as evidenced by pre-clinical studies.	
