@@ -42,7 +42,7 @@ def studies(rows):
     ax.spines["bottom"].set_visible(False)
     ax.tick_params(length=0)
     finish(fig, "studies_by_tumor.png", f"{len(rows)} public MC38 studies: which tumor is in the data?",
-           "Number of studies. Calls by Costa 2026, Wilder 2026 and LineOrigin, combined.\nNo call: the sources read the study but could not name a tumor, often because the sample holds little tumor.")
+           "Number of studies. Calls by Costa 2026, Wilder 2026, Rodrigues 2026 and LineOrigin, combined.\nNo call: the sources read the study but could not name a tumor, often because the sample holds little tumor.")
 
 
 def years(rows):
@@ -66,7 +66,7 @@ def years(rows):
     ax.tick_params(length=0)
     fig.legend(loc="upper left", bbox_to_anchor=(0.012, 0.905), ncol=4, frameon=False, handlelength=1, handleheight=1)
     finish(fig, "tumors_by_year.png", "In 2026, tumor B was deposited about as often as tumor A",
-           f"Studies with a tumor named, by year of deposit ({len(dated)} studies; {undated} more have no date in the sources).\nThe share moves from year to year: B was 53 % in 2024, 32 % in 2025 and 48 % in 2026.")
+           f"Studies with a tumor named, by year of deposit ({len(dated)} studies{f"; {undated} more have no date" if undated else ""}).\nThe share moves from year to year: B was " + ", ".join(f"{100 * n[y, 'B'] / sum(n[y, t] for t in COLOR):.0f} % in {y}" for y in (2024, 2025, 2026)) + ".")
 
 
 def false_calls(rows):

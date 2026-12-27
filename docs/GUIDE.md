@@ -1,7 +1,7 @@
 # Guide: how to use LineOrigin and read its pictures
 
 You need no biology software and no sequencing files. Looking up and comparing studies works on the [page](https://muizzer07.github.io/LineOrigin/) itself.
-Prefer to watch? The [demo video](https://youtu.be/0ZatgDrz3jE) shows that in 1:48. New in 0.2, and not in the video: [if you test your own reads](#if-you-test-your-own-reads).
+Prefer to watch? The [demo video](https://youtu.be/0ZatgDrz3jE) shows that in 1:48. Not in the video: [if you test your own reads](#if-you-test-your-own-reads).
 
 ## The idea in one minute
 **MC38** is the name of a mouse tumor that many laboratories use to study cancer treatments. Public data with that name come from **at least four different tumors**.
@@ -11,9 +11,9 @@ share almost none. So the mutations in a data set show which tumor it holds, wha
 
 | Tumor | Known by | Seen in |
 |---|---|---|
-| **A** | Ptpn11 G503V, Trp53 G242V | 174 studies |
-| **B** | Kras G12C, Trp53 R245L | 90 studies |
-| **C** | Kras G13R | 9 studies |
+| **A** | Ptpn11 G503V, Trp53 G242V | 183 studies |
+| **B** | Kras G12C, Trp53 R245L | 101 studies |
+| **C** | Kras G13R | 10 studies |
 | **D** | Apc Q186*, Trp53 G263V | 2 studies |
 
 A name such as "Kras G12C" means: in the gene Kras, building block 12 of the protein changed from G to C.
@@ -48,6 +48,7 @@ Each row is one tumor. Each mark is one analysis of one sample. Its place shows 
 - A circle is from Costa 2026, a diamond from Wilder 2026, a triangle from LineOrigin.
 - **100 % is not expected.** RNA data show only genes that are switched on, and normal cells dilute the tumor.
 - **A few per cent is background:** reading errors, or places where the mouse strain differs.
+- **Single-cell studies** (Rodrigues 2026) have no marks in this picture. The page says in words how many marks were seen, as one read is enough there.
 - The sources use different lists of mutations, so their marks for one sample need not fall on the same spot.
 - Rows for other lines (CT26, MCA205, B16-F10, 4T1) appear only when at least 30 % of their mutations are found, the limit from which Costa 2026 calls a line.
 
@@ -56,8 +57,12 @@ Each bar is one well-known mutation. Its length is the share of reads that carry
 the place. About half of the reads is common for a real mutation, because a cell usually has a second, normal copy of the gene.
 
 ## If you test your own reads
-The lookup covers published studies. For your own sequencing data you need a checker, a tool that reads the data and names the tumor. LineOrigin does not offer one. The public ones run on a computer's command line, so
-you may want to ask a colleague in bioinformatics or your sequencing service. We tested two public programs (mc38id and MC38-Check), the written rule of Wilder 2026, and a limited version of our own method, on bulk RNA samples labelled as **something else**, and counted how often each still said "MC38". The [full test](CHECKERS.md) has the numbers, the limits and a table of which checker answers which question.
+The lookup covers published studies. For your own sequencing data you need a checker, a tool that reads the data and names the tumor.
+
+**New in 0.3: the [checker page](https://muizzer07.github.io/LineOrigin/checker/).** Choose the FASTQ files of one bulk RNA sample. They are read in your browser and not uploaded. You get our answer, that of mc38id beside it, and whether known targets such as Adpgk are there.
+Read [how it was tested and what failed](checker/README.md) before you rely on it: it cannot rule a tumor out, it says only "possibly" for Lewis lung carcinoma, and single cells and DNA were not tested.
+
+**The test of 0.2** was made before that, with other tools. The public ones run on a computer's command line. We tested two public programs (mc38id and MC38-Check), the written rule of Wilder 2026, and a limited version of our own method, on bulk RNA samples labelled as **something else**, and counted how often each still said "MC38". The [full test](CHECKERS.md) has the numbers, the limits and a table of which checker answers which question.
 
 **How to read its results**
 | Word | Meaning |
@@ -80,7 +85,7 @@ We did not test whether a checker names the *right* MC38 tumor: too few samples 
 ## What the answers mean
 | Answer | Meaning |
 |---|---|
-| Sources agree | Two or three analyses name the same tumor |
+| Sources agree | Two or more analyses name the same tumor |
 | One source names it | Only one analysis read the study, or only one could name a tumor |
 | Sources partly agree | For example, one saw two tumors and the other saw one of them |
 | No call | At least one source read the study, and none names a tumor. The reason stands beside it |
@@ -88,7 +93,7 @@ We did not test whether a checker names the *right* MC38 tumor: too few samples 
 | Different tumors | Two different letters. A different result in the two papers *can* come from that alone; it does not have to |
 
 ## Questions
-**My study is not there.** No source has read it. That says nothing about its tumor. You can check your own reads with [mc38id](https://github.com/gustavolac/mc38id) or
+**My study is not there.** No source has read it. That says nothing about its tumor. You can check your own reads on the [checker page](https://muizzer07.github.io/LineOrigin/checker/), or with [mc38id](https://github.com/gustavolac/mc38id) or
 [MC38-Check](https://github.com/Rahul-Gonal/MC38-Check). Read first [how often each of them is wrong](CHECKERS.md).
 
 **Does this show what is in my freezer?** No. It describes data that somebody deposited.
@@ -122,10 +127,11 @@ In a spreadsheet, import the evidence tables as **text**. Otherwise a count such
 | `study`, `gse`, `title`, `deposited` | Study number, GEO number, title and date of the deposit |
 | `tumor` | `A`, `B`, `C`, `D`, `other` (another line or tumor), `mixed` (more than one), `none`. Empty if the sources conflict |
 | `agreement`, `named_by` | How that was reached, and which sources name something |
-| `costa_2026`, `wilder_2026`, `lineorigin` | The answer of each source. Empty: it did not read the study |
+| `costa_2026`, `wilder_2026`, `lineorigin`, `rodrigues_2026` | The answer of each source. Empty: it did not read the study |
 | `..._note` | What the source adds, in our short words |
 | `wilder_2026_sites` | Mutated / readable places of tumor A |
-| `wilder_2026_run`, `lineorigin_run` | The sample that was read |
+| `rodrigues_2026_sites` | Single cells: marks of the named tumor seen / readable |
+| `wilder_2026_run`, `lineorigin_run`, `rodrigues_2026_run` | The sample that was read |
 | `pmid`, `paper`, `paper_note` | The paper as linked by the sources, and whether it was retracted |
 
 ### evidence_runs.tsv
@@ -152,5 +158,5 @@ In a spreadsheet, import the evidence tables as **text**. Otherwise a count such
 | `label` | `contradicted` if the sample's data speak against its label |
 
 ## Where the numbers come from
-Costa 2026 and Wilder 2026 published them; we show them unchanged. The full citations are in the [references](../REFERENCES.md), and our own analysis is in the
+Costa 2026, Wilder 2026 and Rodrigues 2026 published them; we show them unchanged. The full citations are in the [references](../REFERENCES.md), and our own analysis is in the
 [methods](../METHODS.md). Please cite the source of a number together with LineOrigin.

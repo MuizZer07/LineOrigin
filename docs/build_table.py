@@ -5,12 +5,13 @@ from pathlib import Path
 
 import calls
 import evidence
+import single_cell
 
 HERE = Path(__file__).resolve().parent
 COLUMNS = """study gse title deposited tumor agreement named_by costa_2026 costa_2026_note wilder_2026 wilder_2026_note wilder_2026_sites wilder_2026_run
-lineorigin lineorigin_note lineorigin_run pmid paper paper_note""".split()
+lineorigin lineorigin_note lineorigin_run rodrigues_2026 rodrigues_2026_note rodrigues_2026_sites rodrigues_2026_run pmid paper paper_note""".split()
 SAME = {"B16F10": "B16-F10"}
-CITED = {"mc38id": "costa_2026", "preprint": "wilder_2026", "lineorigin": "lineorigin"}      # full references: REFERENCES.md
+CITED = {"mc38id": "costa_2026", "preprint": "wilder_2026", "lineorigin": "lineorigin", "single cell": "rodrigues_2026"}      # full references: REFERENCES.md
 KNOWN = {"CT26", "4T1", "B16-F10", "Lewis lung carcinoma"}
 RETRACTED = {"33830945"}                                    # all linked PubMed records checked on 2026-12-25
 COSTA_NOTES = {                                             # studies with more than one signal, from the source's run table
@@ -84,8 +85,9 @@ def build():
     a = {r["study"]: r for r in calls.fetch("mc38id")}
     b = {r["study"]: r for r in calls.fetch("preprint")}
     papers = {r["study"]: r for n in ("preprint papers 1", "preprint papers 2") for r in calls.fetch(n)}
+    cells = single_cell.studies()
     rows = []
-    for s in sorted({*a, *b, *ours}):
+    for s in sorted({*a, *b, *ours, *cells}):
         p, q, w, o = papers.get(s, {}), a.get(s, {}), b.get(s, {}), ours.get(s, {})
         found = {}
         if q:
@@ -94,12 +96,14 @@ def build():
             found["preprint"] = wilder(w)
         if o:
             found["lineorigin"] = (o["call"] or "none", o["no_call_reason"])
+        if s in cells:
+            found["single cell"] = cells[s][:2]
         tumor, agree, who = agreement(found)
         c, d, e = (found.get(k, ("", "")) for k in ("mc38id", "preprint", "lineorigin"))
         pmids = list(dict.fromkeys(x for x in (p.get("pmid"), q.get("pmid")) if x))        # the paper whose title is shown comes first
         rows.append(dict(zip(COLUMNS, (
-            s, info[s]["gse"], plain(info[s]["title"] or q.get("title", "")), w.get("deposited", ""), tumor, agree, who,
-            *c, *d, w.get("published_MC38_sites_mutant/covered", ""), w.get("run", ""), *e, o.get("run", ""),
+            s, info[s]["gse"], plain(info[s]["title"] or q.get("title", "")), w.get("deposited", "") or info[s]["first_public"], tumor, agree, who,
+            *c, *d, w.get("published_MC38_sites_mutant/covered", ""), w.get("run", ""), *e, o.get("run", ""), *cells.get(s, ("",) * 4),
             ",".join(pmids), plain(p.get("title", "")), "retracted" if RETRACTED & set(pmids) else ""))))
     return rows
 

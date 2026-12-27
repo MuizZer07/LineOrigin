@@ -14,6 +14,10 @@ their words into one vocabulary (`calls.py`). A word the script does not know st
 
 A source that read a study without a call does not count against the others.
 
+**Single cells (0.3).** Rodrigues 2026 read 10x single-cell libraries, one or two samples per study, with the marks of Costa 2026 and a rule for few reads: at least 5 marks of a tumor seen and p < 0.0001. We take over
+every MC38 study that this source could read (49: 25 with a tumor, 24 without), not its control samples. 43 of them are new in the table. If the author's comparison shows that the stricter rule of mc38id for few reads does not name the
+same tumor, or if the sample is not in that comparison, the note says so (6 studies). These calls are not independent of Costa 2026.
+
 **Notes** beside a call are our short versions of what the source says, not quotes. "More than one" covers two cases, and the note says which: two lines in one
 sample, or different samples of a study with different tumors.
 
@@ -70,6 +74,9 @@ For 16 stocks we fixed the rule before we looked up what the sources say. We fro
 Question, samples, numbers and limits: [CHECKERS](docs/CHECKERS.md). Rules: [the plan](docs/check_0_2/PLAN.md), frozen with Bio-STEWARD [8] before the first test sample was run. In short: 89 public RNA samples
 labelled as six other mouse tumor lines or four normal tissues, one per study, taken in the order of a hash of the study number after the archive record was read. The first 15 million reads or read pairs. The outside
 checkers at fixed versions with their own settings; Wilder's rule as we wrote it down from the authors' scripts. A call counts as false if tumor A, B, C or D is named, alone or in a mixture. Exact 95 % intervals. Exploratory: no hypothesis was tested.
+
+## The checker for your own samples (0.3)
+Marks, rule and the claims to be tested were frozen with Bio-STEWARD [8] before 56 public samples were read once. Four of six claims were met. Numbers, failures and limits: [the checker](docs/checker/README.md).
 
 ## Made with AI
 Code, analysis and text were written with Claude (Anthropic) under human direction. Costa 2026 states that its analysis, code and text were produced by Claude

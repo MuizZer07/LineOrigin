@@ -4,19 +4,21 @@ Open [index.html](index.html) in a browser; it needs no server. The same data as
 
 | | Studies |
 |---|---|
-| Read by at least one source | 405 |
-| One of tumors A to D named | 275 |
-| Named by two or more sources, which agree | 92 (88 of them A to D) |
+| Read by at least one source | 448 |
+| One of tumors A to D named | 296 |
+| Named by two or more sources, which agree | 95 (91 of them A to D) |
 | Partly agree (for example one found two tumors, the other one) | 4 |
 | Conflict | **0** |
-| No source names a tumor | 119 |
+| No source names a tumor | 141 |
 
-"Agree" includes our own calls. Costa 2026 and Wilder 2026 name the same tumor in all 79 studies where both name one of A to D.
+"Agree" includes our own calls. Rodrigues 2026 uses the marks of Costa 2026; in one study (PRJNA775970) the agreement is between these two only, so it is not independent. Costa 2026 and Wilder 2026 name the same tumor in all 79 studies where both name one of A to D.
 
 ## Columns
 - `tumor`: A, B, C, D, `other` (another line or tumor), `mixed` (more than one), `none`; empty if sources conflict. `agreement`, `named_by`: how that was reached.
-- `costa_2026`, `wilder_2026`, `lineorigin`: each source's call; `_note` is our short version of what it adds. Empty: the source did not read the study.
+- `costa_2026`, `wilder_2026`, `lineorigin`, `rodrigues_2026` (single cells): each source's call; `_note` is our short version of what it adds. Empty: the source did not read the study.
 - `wilder_2026_sites`: mutated / readable tumor A sites in the run that Wilder 2026 read.
+- `rodrigues_2026_sites`: marks of the named tumor seen with at least one read / readable marks, in `rodrigues_2026_run`.
+- `deposited`: from Wilder 2026; where it gives none, the date of the European Nucleotide Archive.
 - `pmid`, `paper`: as linked by the sources, not checked by us. `paper_note`: retracted papers, checked in PubMed on 2026-12-25.
 
 ## Rebuild
@@ -27,6 +29,7 @@ python3 build_table.py --check   # compares the stored files with a fresh build
 | File | What it is |
 |---|---|
 | `calls.py` | Fixed source versions; translates their words. An unknown word stops the build |
+| `single_cell.py` | The calls of Rodrigues 2026: fixed versions, joined for each study |
 | `lineorigin_calls.tsv` | Our 31 stocks: call, reason if none, tumor A counts |
 | `lineorigin_pairs.tsv` | 16 stocks compared two by two, tumor D studies included: the evidence for tumors B and C. Rule: METHODS, "Tumors B and C" |
 | `tumor_a_sites.tsv` | The 804 sites that define tumor A (GRCm39) |

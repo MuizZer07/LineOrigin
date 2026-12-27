@@ -1,0 +1,94 @@
+import { needed } from "./core.js";
+// The page around worker.js. It loads the panel once; after that nothing is requested, and the files are never sent.
+const $ = id => document.getElementById(id), QUICK = 2e6;
+const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; };
+const LINES = { LLC: "Lewis lung carcinoma (LLC)", LL2: "Lewis lung carcinoma (LLC)", B16: "B16-F10 melanoma", B16F10: "B16-F10 melanoma", Pan02: "Pan02 pancreatic cells", PAN02: "Pan02 pancreatic cells", EMT6: "EMT6 breast carcinoma", EL4: "EL4 lymphoma", ID8: "ID8 ovarian cells", TC1: "TC-1 lung cells", TRAMPC2: "TRAMP-C2 prostate cells",
+  CT26: "CT26 colon carcinoma", "4T1": "4T1 breast carcinoma", MCA205: "MCA205 fibrosarcoma", "B/MCA205": "tumor B or MCA205", "B/MCA205-shared": "tumor B or MCA205", "unconfirmed-E": "an unconfirmed fifth group" };
+const number = n => n.toLocaleString("en-US"), nameOf = x => { const t = /^(?:MC38-)?([A-D])$/.exec(x)?.[1]; return t ? "tumor " + t : LINES[x] ?? x; };
+const LLC = "Our marks for LLC are not enough by themselves: in our test they also named Hepa1-6 liver cells (294 of 400 times with few reads) and one 4T1 sample.";
+let worker, studies = {}, texts, stopped = false;
+
+async function load() {
+  const get = async f => { const r = await fetch(f); if (!r.ok) throw new Error(f); return r.text(); };
+  try {
+    texts = await Promise.all(["panel/sites.tsv", "panel/kmers.tsv", "panel/strains.tsv", "panel/lineorigin_marks.tsv"].map(get));
+    $("version").textContent = "mc38id marker panel: " + (await get("panel/VERSION")).trim();
+  } catch { fail("The marker panel could not be loaded. Please reload the page."); $("files").disabled = true; return; }
+  try {
+    const [head, ...rows] = (await get("../table.tsv")).trim().split("\n").map(l => l.split("\t")), at = head.indexOf("tumor");
+    for (const r of rows) studies[r[at]] = (studies[r[at]] ?? 0) + 1;
+  } catch { /* the answer works without the number of studies */ }
+  start();
+}
+function start() {
+  worker = new Worker("worker.js", { type: "module" }); worker.onmessage = ({ data }) => told(data);
+  worker.onerror = () => fail("The checker stopped unexpectedly. Please reload the page and try again.");
+  worker.postMessage({ panel: texts });
+}
+function told(d) {
+  if (d.ready) { $("files").disabled = false; document.body.dataset.ready = "yes"; return; }
+  if (d.progress !== undefined) { if (stopped) return; $("bar").value = d.progress; $("state").textContent = `Reading: ${Math.round(100 * d.progress)} %, ${number(d.reads)} reads so far`; return; }
+  $("busy").hidden = true; $("files").value = "";
+  if (d.cancelled || stopped) return fail("Stopped. Nothing was checked.");
+  if (d.error) fail(d.error); else show(d.result);
+}
+function fail(m) { $("busy").hidden = true; $("error").textContent = m; $("error").hidden = false; }
+
+function check(list) {
+  const files = [...list]; if (!files.length || !worker || !$("busy").hidden) return;
+  $("error").hidden = $("result").hidden = true;
+  if (new Set(files.map(f => f.name + "/" + f.size + "/" + f.lastModified)).size < files.length) return fail("The same file was chosen twice.");
+  stopped = false; $("busy").hidden = false; $("bar").value = 0; $("state").textContent = "Reading…";
+  worker.postMessage({ files, single: $("single").checked, limit: $("quick").checked ? QUICK : undefined });
+}
+
+const list = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a.at(-1);
+const theirs = ({ verdict: v, calls }) => v === "insufficient_coverage" ? "cannot tell, too few marks can be read" : v === "none_detected" ? "no tumor and no other line found" : list(calls.map(c => nameOf(c.lab) + (c.low ? " (weak marks)" : "")));
+
+/** [headline, explanation, letter for the colour] */
+function verdict({ answer: a, mine, call }) {
+  const share = t => { const f = mine.lists[t].share; return f >= 0.8 ? "about as strong as in a pure sample" : f < 0.01 ? "less than 1 % as strong as in a pure sample" : `roughly ${Math.round(100 * f)} % as strong as in a pure sample`; };
+  const t = a.names[0], also = a.maybe.length ? " Possibly also " + nameOf("LLC") + ". " + LLC : "";
+  if (a.kind === "unknown") return ["Cannot be told", a.second === "names" ? `Our marks are too few to name anything. mc38id alone names ${theirs(call)}: take that as a hint, and read more of the sample if you can.` : "Too few marks can be read to say anything about the four tumors. More reads may help."];
+  if (a.kind === "none") return ["No MC38 tumor found", "No pattern of MC38 marks passed our rule in these reads. That does not rule a tumor out: in our test one sample of tumor A was missed even where a fifth of the reads came from it. The sample may also be another cell line, or tissue with few tumor cells."];
+  if (a.kind === "disagree") return ["The two methods disagree", "Please do not rely on either answer. Look at the numbers below, and read more of the sample if you can."];
+  if (a.kind === "possible") return ["Possibly " + nameOf("LLC"), LLC + " None of the four MC38 tumors was named."];
+  if (a.by) return ["mc38id names " + list(a.names.map(nameOf)), "Our marks name none of the four MC38 tumors. They do not know " + (a.names.length > 1 ? "these lines" : "this line") + ", so the answer rests on mc38id alone."];
+  if (a.kind === "line") return ["Not MC38: " + nameOf(t), `These reads carry the marks of this cell line, ${share(t)}.` + (t === "MCA205" ? " MCA205 shares many mutations with tumor B; the marks that tell them apart point to MCA205." : "") + also];
+  if (a.kind === "mixture") return ["More than one: " + list(a.names.map(nameOf)), a.names.map(x => `${nameOf(x).replace(/^t/, "T")}: marks ${share(x)}.`).join(" ") + also];
+  if (a.kind === "pair") return ["Tumor B or MCA205", `These two share many mutations, and the marks that tell them apart did not decide. The shared marks are ${share(t)}.` + also];
+  return ["Tumor " + t, `These reads carry the marks of MC38 tumor ${t}, ${share(t)}.` + also, t];
+}
+
+function show(r) {
+  const [title, text, t] = verdict(r), box = $("result"), st = r.call.st, second = { agrees: "The second opinion agrees", fits: "The second opinion fits, but one of the two cannot tell tumor B from MCA205", names: "Only the second opinion names something", silent: "The second opinion cannot say", nothing: "The second opinion finds nothing", unaware: "The second opinion does not know this line", partly: "The second opinion agrees in part", differs: "The second opinion differs" }[r.answer.second];
+  const partial = r.files.some(f => f.partial), kids = [el("p", "verdict", el("span", "tag " + (t ?? ""), title)), el("p", "", text), el("p", r.answer.second === "differs" ? "warn" : "", `${r.answer.maybe.length && r.answer.second === "agrees" ? `The second opinion agrees on ${list(r.answer.names.map(nameOf))}, not on LLC` : second}: mc38id says ${theirs(r.call)}.`)];
+  if (partial) kids.push(el("p", "warn", "Quick look: only the first part of your files was read. Read them whole before you rely on this. “Not found” is never said for a target in a quick look."));
+  if (r.call.traces.length) kids.push(el("p", "warn", "mc38id also sees traces of " + r.call.traces.map(x => { const [lab, n] = x.split(":"); return `${nameOf(lab)} (${n.replace("/", " of ")} marks)`; }).join(", ") + ". Too few to name it."));
+  if (r.answer.kind === "tumor" && studies[t]) kids.push(el("p", "", `${number(studies[t])} study records in our table show tumor ${t}. `, Object.assign(el("a", "", "Open the lookup"), { href: "../" })));
+  const cells = (tag, a) => { const tr = el("tr"); a.forEach(x => { const c = el(tag, "", x); if (tag === "th") c.scope = "col"; tr.append(c); }); return tr; }, rows = el("tbody");
+  const CLS = { A: "A_T", B: "Bp", C: "C", D: "Q", MCA205: "Mp", "B/MCA205": "BM", CT26: "CT26", "4T1": "X910", LLC: "line_LL2", B16: "line_B16F10", Pan02: "line_PAN02" };
+  for (const l of new Set(["A", "B", "C", "D", "MCA205", ...r.mine.called])) {
+    const m = r.mine.lists[l], [n, d] = st[CLS[l]] ?? [0, 0], bar = el("b"); bar.style.cssText = `width:${Math.min(100, Math.max(0, m.score) / needed(l) * 50)}%;background:var(--m${/^[A-D]$/.test(l) ? l.toLowerCase() : "x"})`;
+    rows.append(cells("td", [l === "B/MCA205" ? "Shared by B and MCA205" : nameOf(l).replace(/^t/, "T"), el("div", "score", el("div", "track", bar, el("i")), el("span", "", number(Math.round(Math.max(0, m.score))))), String(needed(l)), `${number(m.mutant)} of ${number(m.readable)}`, CLS[l] ? n ? `${number(d)} of ${number(n)}` : "none readable" : "not known to it"]));
+  }
+  kids.push(el("h3", "", "What the tumor answer rests on"), el("div", "wide", el("table", "", el("thead", "", cells("th", ["", "Our score", "Needed", "Our marks, mutated", "mc38id marks, mutated"])), rows)));
+  kids.push(el("p", "soft", "The dashed line is the score needed; long bars are cut off. Marks must also lie in at least 4 places. For B and MCA205 the table counts only the marks that tell the two apart, and one must be clearly ahead of the other. Our marks count from the first read, those of mc38id from 8 reads. The page uses the standard rule of mc38id, not its separate mode for few reads."));
+  const body = el("tbody"), head = el("tr"); for (const h of ["Target", "Known in", "In your reads", "Read pairs with it"]) { const th = el("th", "", h); th.scope = "col"; head.append(th); }
+  for (const x of r.targets) {
+    const say = { present: "present", absent: "not found", unknown: "cannot be told" }[x.answer], cell = el("td", "", el("span", x.answer, say)); if (x.reason) cell.append(el("br"), el("span", "soft", x.reason));
+    body.append(el("tr", "", el("td", "", el("b", "", x.name), el("br"), el("span", "soft", x.why)), el("td", "", "tumor " + x.tumor), cell, el("td", "", `${number(x.alt)} of ${number(x.all)}`, ...(x.both ? [el("br"), el("span", "soft", `left out, as they show both letters: ${number(x.both)}`)] : []))));
+  }
+  kids.push(el("h3", "", "Is your target there?"), el("div", "wide", el("table", "", el("thead", "", head), body)), el("p", "soft", "Present is not the same as effective. “Known in” does not mean every stock: neoantigens differ between stocks of tumor A."));
+  if (r.call.strain !== "-") kids.push(el("p", "soft", `Mouse strain that fits best: ${r.call.strain.replaceAll("_", " ")} (${(100 * r.call.concordance).toFixed(1)} % of the inherited marks).`));
+  kids.push(el("p", "soft", "Read: " + r.files.map(f => `${f.name} (${number(f.reads)} reads${f.partial ? ", not the whole file" : ""}${r.files.filter(g => g.group === f.group).length > 1 ? ", one of a pair" : ""})`).join(", ") + (r.files.length > 1 && new Set(r.files.map(f => f.group)).size === r.files.length ? ". Each file counts by itself, no pairs of files." : "")));
+  box.replaceChildren(...kids); box.hidden = false; box.scrollIntoView({ block: "start" });
+}
+
+$("files").onchange = e => check(e.target.files);
+$("stop").onclick = () => { stopped = true; worker.postMessage({ cancel: true }); $("state").textContent = "Stopping…"; };
+const drop = $("drop");
+addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
+addEventListener("dragleave", e => { if (!e.relatedTarget) drop.classList.remove("over"); });
+addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over"); check(e.dataTransfer.files); });
+load();

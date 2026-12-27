@@ -75,7 +75,8 @@ one its data show, and who says so.</p>
 </div>
 <p class="soft">The same numbers as tables: <a href="table.tsv">one row per study</a>, <a href="evidence_runs.tsv">one row per sample</a>, <a href="evidence_changes.tsv">named changes</a>.</p>
 <h2 id="checkers">Checking your own data? Know your checker</h2>
-<p>LineOrigin looks up published studies; for your own sequencing files you need a checker program such as mc38id or MC38-Check. We gave four checkers public bulk RNA samples that are labelled as something else, and counted how often each still named an MC38 tumor. This is not a ranking: the samples are few, we chose them, and one method is ours.</p>
+<p><a href="checker/"><b>Check your own RNA sequencing files</b></a> here in the browser (new in 0.3). They are not uploaded. You get our answer and that of mc38id side by side.</p>
+<p>How far can you trust a checker? Before that, in 0.2, we gave four checkers public bulk RNA samples that are labelled as something else, and counted how often each still named an MC38 tumor. This is not a ranking: the samples are few, we chose them, and one method is ours.</p>
 <div class="wide"><table><thead><tr><th>Checker</th><th>Called MC38</th><th>No verdict</th><th>Good to know</th></tr></thead><tbody>
 <tr><td>mc38id</td><td>1 of 89</td><td>3</td><td>That one sample does not fit its own label</td></tr>
 <tr><td>Wilder’s rule, as written</td><td>14 of 89</td><td>39</td><td>13 are Lewis lung carcinoma, which shares Kras G12C with tumor B</td></tr>
@@ -99,7 +100,7 @@ one its data show, and who says so.</p>
 <h2 id="limits">Limits</h2>
 <p>A call describes the deposited data that were read, usually one to three runs per study. It does not say that a laboratory made a mistake, and
 it does not show which tumor is the original MC38. All sources read the same public data, so an error in a deposit reaches all of them.
-Costa 2026 and Wilder 2026 are not peer reviewed, and neither is this page. All three used the
+Costa 2026, Wilder 2026 and Rodrigues 2026 are not peer reviewed, and neither is this page. At least the first two and this page used the
 same AI, Claude, for the analysis or its code, so they may share blind spots. The idea of four tumors comes from
 <a href="https://conjectures.claude.com/genome-gazing/290">Claude Conjectures, item 290</a>, which is a conjecture: supported by evidence, not confirmed by
 experiment. Its own page states the limits, among them that the groups could still be sublines of one tumor if filtering removed the mutations they share, and
@@ -114,6 +115,8 @@ panel and tables: <a href="https://github.com/gustavolac/mc38id">mc38id</a>, com
 <li id="wilder"><b>Wilder 2026.</b> Wilder J. <i>At least four unrelated tumors circulate under the name MC38, and one of them is a KRAS G12C cancer.</i> Preprint,
 Zenodo, 22 December 2026. <a href="https://doi.org/10.5281/zenodo.25548103">doi:10.5281/zenodo.25548103</a>.
 <a href="https://github.com/jaredwilder/mc38-at-least-four-unrelated-tumors">Code and tables</a>, commit 1d55db6. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+<li id="rodrigues"><b>Rodrigues 2026.</b> Rodrigues LF. <i>MC38 single-cell immunotherapy audit.</i> Zenodo, 23 December 2026, v1.1.0. <a href="https://doi.org/10.5281/zenodo.25575724">doi:10.5281/zenodo.25575724</a>.
+<a href="https://github.com/birnayt/mc38-scrna-io-audit">Code and tables</a>, commit 32f3e27. Tables: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; code: MIT. Single-cell studies, read with the marks of Costa 2026.</li>
 <li id="schrors"><b>Schrörs 2023.</b> Schrörs B, Hos BJ, Yildiz IG, et al. <i>MC38 colorectal tumor cell lines from two different sources display substantial
 differences in transcriptome, mutanome and neoantigen expression.</i> Front Immunol. 2023;14:1102282.
 <a href="https://doi.org/10.3389/fimmu.2023.1102282">doi:10.3389/fimmu.2023.1102282</a>. The published mutations behind tumor A.</li>
@@ -129,7 +132,7 @@ Khan M. <i>LineOrigin: which tumor is in a public MC38 dataset?</i> Zenodo, 2026
 const ROWS=/*DATA*/[];
 const EV=/*EVIDENCE*/{};
 const NAME={A:"Tumor A",B:"Tumor B",C:"Tumor C",D:"Tumor D",other:"Another line",mixed:"More than one",none:"No call","":"Sources conflict"};
-const SOURCES=[["costa_2026","Costa 2026"],["wilder_2026","Wilder 2026"],["lineorigin","LineOrigin"]];
+const SOURCES=[["costa_2026","Costa 2026"],["wilder_2026","Wilder 2026"],["lineorigin","LineOrigin"],["rodrigues_2026","Rodrigues 2026"]];
 const AGREE={"agree":"Sources agree","partly agree":"Sources partly agree","conflict":"Sources conflict","one source":"One source names it","no call":"No source names a tumor"};
 const $=id=>document.getElementById(id);
 let tumor=null,year=null,shown=50,opened=new Set(),picked=[];
@@ -141,7 +144,7 @@ function query(s){                                  // accept pasted links, "PMI
     return r=>want.some(w=>(" "+text.get(r)+" ").includes(w))}
   const words=clean(s).split(" ").filter(Boolean);
   return r=>words.every(w=>text.get(r).includes(w))}
-const text=new Map(ROWS.map(r=>[r,[r.study,r.gse,r.title,r.paper,r.pmid,r.wilder_2026_run,r.lineorigin_run].join(" ")]).map(([r,t])=>[r,clean(t)]));
+const text=new Map(ROWS.map(r=>[r,[r.study,r.gse,r.title,r.paper,r.pmid,r.wilder_2026_run,r.lineorigin_run,r.rodrigues_2026_run].join(" ")]).map(([r,t])=>[r,clean(t)]));
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
 function link(txt,href){const a=el("a","",txt);a.href=href;return a}
 function card(r){
@@ -156,7 +159,7 @@ function card(r){
   box.append(ids);
   const says=el("div","says");
   says.append(el("span","",AGREE[r.agreement]+"."));
-  for(const [k,n] of SOURCES)if(r[k])says.append(el("span","",n+": "+NAME[r[k]].toLowerCase().replace(/tumor (.)/,(m,x)=>"tumor "+x.toUpperCase())+(r[k+"_note"]?" ("+r[k+"_note"]+")":"")+(k==="wilder_2026"&&r.wilder_2026_sites?", "+r.wilder_2026_sites.replace("/"," of ")+" tumor A sites mutated":"")));
+  for(const [k,n] of SOURCES)if(r[k])says.append(el("span","",n+": "+NAME[r[k]].toLowerCase().replace(/tumor (.)/,(m,x)=>"tumor "+x.toUpperCase())+(r[k+"_note"]?" ("+r[k+"_note"]+")":"")+(k==="wilder_2026"&&r.wilder_2026_sites?", "+r.wilder_2026_sites.replace("/"," of ")+" tumor A sites mutated":"")+(k==="rodrigues_2026"&&r.rodrigues_2026_sites?", "+r.rodrigues_2026_sites.replace("/"," of ")+" of its marks seen":"")));
   box.append(says);
   const report=link("Report an error","https://github.com/MuizZer07/LineOrigin/issues/new?template=correction.yml&title="+encodeURIComponent("Correction: "+r.study)+"&study="+r.study);
   report.className="report";
@@ -205,9 +208,16 @@ function numbers(r){
   for(const x of e.r||[])line("td",["Costa 2026",x[0],x[1],x[2],x[3].replaceAll("_"," "),x[4],...x.slice(5)]);
   if(r.wilder_2026)line("td",["Wilder 2026",r.wilder_2026_run,"","",NAME[r.wilder_2026],"",r.wilder_2026_sites]);
   if(e.l)line("td",["LineOrigin",e.l[0],"","",NAME[r.lineorigin],"",e.l[1]]);
+  if(r.rodrigues_2026)line("td",["Rodrigues 2026",r.rodrigues_2026_run,"single cells","",NAME[r.rodrigues_2026],"",...SETS.map(k=>k===r.rodrigues_2026?r.rodrigues_2026_sites:"")]);
   w.append(t);d.append(w,el("p","soft","Each cell: mutated sites / readable sites. A site is a place in the genome where only that tumor or line is known to be mutated."));return d}
+function cells(r){                                 // what the single-cell source saw, in words
+  if(!r.rodrigues_2026_sites)return"Rodrigues 2026 read the run "+r.rodrigues_2026_run+" and saw no or too little tumor. Many single-cell samples are sorted for immune cells.";
+  const [x,n]=count(r.rodrigues_2026_sites);
+  return"Rodrigues 2026 saw "+x+" of the "+n+" readable marks of tumor "+r.rodrigues_2026+" in the run "+r.rodrigues_2026_run+". One read is enough for a mark to count here, because single-cell data hold few reads for each place."}
 function panel(r){
   const p=el("div","panel"),key=el("div","key"),c=changes(r.study);
+  if(r.rodrigues_2026)p.append(el("h3","","Single cells"),el("p","soft",cells(r)+" It uses the marks of Costa 2026, so the two are not independent."));
+  if(!points(r.study).length){p.append(numbers(r));return p}
   p.append(el("h3","","Whose mutations are in the data?"),el("p","soft","Each mark shows how many of a tumor's own mutations one analysis found. A tumor that is there gives a high share; the others stay near 0 %. A few per cent is background."));
   for(const [cls,n] of [["","one sample, Costa 2026"],["w","one sample, Wilder 2026"],["l","one sample, LineOrigin"]]){const s=el("span"),b=el("b");if(!cls)b.style.borderRadius="50%";if(cls==="w")b.style.transform="rotate(45deg) scale(.85)";if(cls==="l")b.style.clipPath="polygon(50% 0,100% 100%,0 100%)";s.append(b,n);key.append(s)}
   p.append(key,fingerprint(r.study));
@@ -222,14 +232,18 @@ function verdict(a,b){                              // [headline, explanation]
   if(t.includes("none")||t.includes(""))return["Cannot be said","No source names a tumor for at least one of the two studies."];
   if(t.includes("other")&&t.some(one))return["Different","One data set shows a tumor or line that is none of the four."];
   return["Cannot be said","Both data sets show something other than the four tumors. See the notes of the sources."]}
+const weak=r=>r.named_by==="rodrigues_2026"&&/^single cells; (few marks|mc38id)/.test(r.rodrigues_2026_note);        // the only call is one that the stricter rule does not confirm
 function compare(){
   const box=$("compare"),rows=picked.map(s=>ROWS.find(r=>r.study===s));box.hidden=!rows.length;if(!rows.length)return;
   const clear=el("button","","Clear");clear.onclick=()=>{picked=[];compare();draw();$("q").focus()};
   box.replaceChildren(el("h3","","Compare two studies"));
   if(rows.length===1){box.append(el("p","",(rows[0].paper||rows[0].title||rows[0].study)+": "+NAME[rows[0].tumor]+". Now choose Compare on a second study."),clear);return}
   const [head,why]=verdict(...rows),two=el("div","two");
-  box.append(el("p","verdict",head),el("p","",why));
-  for(const r of rows){const d=el("div");d.append(el("div","title",r.paper||r.title||r.study),el("p","soft",r.study+", "+NAME[r.tumor]+". "+AGREE[r.agreement]+"."),fingerprint(r.study));two.append(d)}
+  const unsure=rows.filter(weak);
+  const open=unsure.length&&/^(Same|Different)/.test(head);
+  box.append(el("p","verdict",open?head.replace(/^Same/,"Possibly the same").replace(/^Different/,"Possibly different"):head),el("p","",open?"This holds only if the weak call"+(unsure.length>1?"s are":" is")+" right.":why));
+  for(const r of unsure)box.append(el("p","","Read this with care: the call for "+r.study+" is weak. It rests on single cells, and "+(/not compared/.test(r.rodrigues_2026_note)?"it was not compared with the stricter rule of mc38id.":"the stricter rule of mc38id does not confirm it.")));
+  for(const r of rows){const d=el("div");d.append(el("div","title",r.paper||r.title||r.study),el("p","soft",r.study+", "+NAME[r.tumor]+". "+AGREE[r.agreement]+"."),points(r.study).length||!r.rodrigues_2026?fingerprint(r.study):el("p","","Single cells: "+cells(r)));two.append(d)}
   box.append(two,el("div","acts"));box.lastChild.append(clear,link("Link to this comparison","#"+picked.join("+")))}
 // ---------------------------------------------------------------- all studies
 const SVG="http://www.w3.org/2000/svg";

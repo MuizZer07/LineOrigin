@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LineOrigin: check your own MC38 sample</title>
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--ink:#1d2320;--soft:#5b655f;--line:#dcdfd9;--accent:#17594a;--a:#dcebf7;--b:#fbe3cf;--c:#cdefe7;--d:#ecdcf2;--x:#e9eae6;--ma:#257de0;--mb:#e0701c;--mc:#00a888;--md:#8a3fa0;--mx:#6f7a74;--track:#eceee9;--warn:#8a4b00}
+@media(prefers-color-scheme:dark){:root{--bg:#141816;--card:#1c211f;--ink:#e8ebe8;--soft:#a3ada7;--line:#333b37;--accent:#7fd0ba;--a:#1f4059;--b:#5c3a1b;--c:#0f5247;--d:#4b2a58;--x:#343b38;--ma:#338ced;--mb:#e07a2c;--mc:#00a888;--md:#c060b0;--mx:#8f9a94;--track:#2a312e;--warn:#f0b36a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 8px}h2{font-size:1.25rem;margin:36px 0 8px}h3{font-size:1rem;margin:24px 0 6px}
+p{max-width:68ch;margin:0 0 12px}a{color:var(--accent)}.soft{color:var(--soft)}[hidden]{display:none!important}
+#drop{border:2px dashed var(--soft);border-radius:12px;background:var(--card);padding:28px 20px;margin:20px 0 12px;text-align:center}
+#drop.over{border-color:var(--accent);border-style:solid}#drop p{margin:8px auto 0}
+button,.pick{display:inline-block;font:inherit;padding:10px 18px;border:1px solid var(--accent);border-radius:8px;background:var(--card);color:var(--accent);font-weight:600;cursor:pointer}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}input:focus-visible+.pick,:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+progress{width:100%;height:14px;accent-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.verdict{font-size:1.5rem;font-weight:700;line-height:1.25;margin:0 0 6px}.tag{padding:2px 12px;border-radius:8px;background:var(--x)}
+.A{background:var(--a)}.B{background:var(--b)}.C{background:var(--c)}.D{background:var(--d)}
+.warn{color:var(--warn);font-weight:600}
+.score{display:grid;grid-template-columns:minmax(70px,1fr) 52px;gap:10px;align-items:center}.track{position:relative;height:16px;background:var(--track);border-radius:4px}.track b{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0}.track i{position:absolute;top:-2px;bottom:-2px;left:50%;border-left:2px dashed var(--soft)}
+.wide{overflow-x:auto}table{border-collapse:collapse;font-size:.92rem;width:100%}th,td{text-align:left;padding:7px 14px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.present{font-weight:700}.present::before{content:"✓ "}.absent::before{content:"✕ "}.unknown{color:var(--soft)}.unknown::before{content:"? "}
+@media(max-width:560px){th,td{padding-right:8px;font-size:.84rem}.card{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../">← Look up a published study</a></p>
+<h1>Which tumor is your MC38 sample?</h1>
+<p>Choose the RNA sequencing files of one sample. You see which of the four MC38 tumors is in it, and whether targets such as Adpgk are there.</p>
+<p><b>Your files stay on this computer.</b> They are read inside your browser and are not uploaded. Nothing is installed.</p>
+<div id="drop">
+<input type="file" id="files" multiple disabled aria-describedby="hint"><label for="files" class="pick">Choose files</label>
+<p id="hint" class="soft">or drop them here. Bulk RNA-seq, .fastq or .fastq.gz. For paired reads, choose both files together.</p>
+<p><label><input type="checkbox" id="quick"> Quick look: only the first 2 million reads of each file</label></p>
+<p><label><input type="checkbox" id="single"> My files are single reads, not pairs</label></p>
+</div>
+<div id="busy" hidden><p id="state" role="status"></p><progress id="bar" max="1" value="0" aria-label="Reading"></progress><p style="margin-top:10px"><button id="stop">Cancel</button></p></div>
+<p id="error" class="warn" role="alert" hidden></p>
+<section id="result" class="card" aria-live="polite" hidden></section>
+<h2>How to read the answer</h2>
+<p><b>The tumor.</b> Each tumor has its own mutations. Our method looks for about 8,500 marks, found in our own alignments, and adds up the evidence of all reads. It also has marks for seven other mouse lines: MCA205, CT26, LLC, B16, Pan02, 4T1 and EMT6. LLC is called “possible” unless mc38id names it too. The second opinion comes from mc38id, which has its own marks and its own rule, and knows a few more lines. The page uses its standard rule. If the two contradict each other, the page says so and gives no name.</p>
+<p><b>The share</b> compares the mutant reads, per million positions read, with pure samples of that tumor. It is rough: it changes with the length of the reads, with the genes that are switched on and with the stock, and it is not a share of cells. In our mixtures it was close to the true share of reads for tumors B and D, about a quarter too low for C, and about half for A (a quarter too low where A was found at all).</p>
+<p><b>A target.</b> “Present” needs at least 2 read pairs with the mutation, and 10 % of 8 or more. Read pairs that show both letters, with and without the mutation, are left out and counted beside it; if they outnumber the pairs with the mutation, the answer is “cannot be told”. “Not found” is said only if one MC38 tumor is named, mc38id does not contradict it, the files were read whole, no read shows the mutation, and there are enough tumor reads to expect it. That last step assumes that the target gene shows its mutant copy as often as the other marks of the tumor do. Otherwise the answer is “cannot be told”.</p>
+<p><b>Present is not the same as effective.</b> A target in the cells does not mean that a vaccine or drug against it will work.</p>
+<h2>Limits</h2>
+<p>For research only. RNA shows only genes that are switched on: “not found” means not found in these reads, not that the DNA lacks it. “No MC38 tumor found” does not rule one out. With less than about 5 % of the reads a tumor can be missed, and one of our four test samples of tumor A was missed in mixtures up to 20 %. The answer can be “tumor B or MCA205”, as the two share many mutations. The other lines rest on few samples: with few reads they are often missed, and not every mark is proven to belong to one line alone. Hepa1-6 is not known to our method and often looks like LLC. <a href="https://github.com/MuizZer07/LineOrigin/blob/main/docs/checker/README.md">How the method was tested</a>. Single-cell data, DNA and other species were not tested. The answer describes the files, not the vial in your freezer. The page needs a recent browser.</p>
+<h2>Credit</h2>
+<p>The second opinion, the names of other cell lines, the mouse strain and the marks for the targets come from <a href="https://github.com/gustavolac/mc38id">mc38id</a> by Gustavo Gilson Lacerda Costa (commit f2fb1c7, <a href="panel/LICENSE">MIT</a>), and so do the letters A to D. If you use them, please cite:
+Costa GGL. <i>Public sequencing data labelled MC38 come from at least four unrelated mouse tumors.</i> Working paper, 2026. LineOrigin made the first answer (marks and rule) and the target report. The marks of tumor A include mutations of the two stocks sequenced by <a href="https://doi.org/10.3389/fimmu.2023.1102282">Schrörs 2023</a>. Files are unpacked with fflate (<a href="vendor/fflate-LICENSE">MIT</a>).</p>
+<p id="version" class="soft"></p>
+</main>
+<script type="module" src="page.js"></script>
+</body>
+</html>

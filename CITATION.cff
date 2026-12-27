@@ -7,9 +7,9 @@ authors:
     given-names: Muiz
     affiliation: "Department of Computer Science, Wayne State University, Detroit, MI, USA"
     website: "https://github.com/MuizZer07"
-version: "0.2.0"
+version: "0.3.0"
 doi: 10.5281/zenodo.25646136
-date-released: 2026-12-26
+date-released: 2026-12-27
 repository-code: "https://github.com/MuizZer07/LineOrigin"
 url: "https://muizzer07.github.io/LineOrigin/"
 license:
@@ -33,3 +33,12 @@ references:
     year: 2026
     doi: 10.5281/zenodo.25548103
     notes: "Preprint, Zenodo"
+  - type: article
+    title: "MC38 single-cell immunotherapy audit: reproducibility data and manuscript"
+    authors:
+      - family-names: Rodrigues
+        given-names: "Lucas Farias"
+        orcid: "https://orcid.org/0009-0006-5816-4771"
+    year: 2026
+    doi: 10.5281/zenodo.25575724
+    notes: "Version 1.1.0, Zenodo"

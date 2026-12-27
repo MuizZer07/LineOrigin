@@ -19,8 +19,20 @@ def test_a_wrong_count_stops_the_build(cell):
         e.pair(cell)
 
 
+def test_only_unconfirmed_single_cell_calls_are_weak():
+    if not shutil.which("node"):
+        pytest.skip("needs node")
+    rule = re.search(r"const weak=.*?;(?=  )", Path(__file__).with_name("page.html").read_text(encoding="utf-8")).group(0)
+    rows = json.dumps(stored("table.tsv"))
+    out = subprocess.run(["node", "-e", f"{rule}console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0)).filter(weak).map(r=>r.study)))"],
+                         input=rows, capture_output=True, text=True, check=True).stdout
+    assert json.loads(out) == ["PRJNA1200040", "PRJNA1261905", "PRJNA1391446", "PRJNA1468071", "PRJNA850409", "PRJNA850413"]
+
+
 def test_every_row_belongs_to_a_study_of_the_table():
-    studies = {r["study"] for r in stored("table.tsv")}
+    # every study has evidence rows, except exactly those that only the single-cell source read
+    studies = {r["study"] for r in stored("table.tsv") if r["costa_2026"] or r["wilder_2026"] or r["lineorigin"]}
+    assert all(r["rodrigues_2026"] for r in stored("table.tsv") if r["study"] not in studies)
     runs, changes = stored("evidence_runs.tsv"), stored("evidence_changes.tsv")
     assert {r["study"] for r in runs + changes} == studies
     assert len({r["run"] for r in runs}) == len(runs) and len({r["study"] for r in changes}) == len(changes)
