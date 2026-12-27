@@ -11,6 +11,7 @@ What it found, in plain words: [CHECKERS](../CHECKERS.md).
 | `results.tsv`, `results.json` | Counts and intervals for each checker, by cell line |
 | `calls.tsv` | One line for each sample and checker |
 | `extra_samples.tsv` | Answers on the controls and look-alikes |
+| `mc38_check_markers.tsv` | For MC38-Check: how many of each tumor's markers it found in each sample (`1/11`: one of eleven), and how often it counted them |
 | `mixtures.tsv` | Smallest share named in the mixtures |
 | `marks.tsv` | The marks of tumors B and C that LineOrigin looks for |
 | `select_samples.py`, `choose.py` | Order and choice of the samples |

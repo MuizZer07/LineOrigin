@@ -1,0 +1,101 @@
+group	study	run	answer	flag	markers_A	markers_B	markers_C	markers_D	hits_A	hits_B	hits_C	hits_D
+LLC	PRJDB38186	DRR807204	B	high_confidence	1/11	1/8	0/1	0/11	3	5	0	0
+LLC	PRJNA1238326	SRR32776235	B	moderate_confidence	1/11	1/8	0/1	1/11	4	3	0	3
+LLC	PRJNA1052294	SRR27203717	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	0	1	0	0
+LLC	PRJNA1194185	SRR31610692	A	moderate_confidence	1/11	0/8	0/1	0/11	3	0	0	0
+LLC	PRJNA1372162	SRR36259325	A	moderate_confidence	1/11	0/8	0/1	0/11	3	0	0	0
+LLC	PRJNA946309	SRR23908374	A	high_confidence	1/11	0/8	0/1	0/11	9	0	0	0
+LLC	PRJNA1470624	SRR38837648	A	moderate_confidence	1/11	0/8	0/1	0/11	2	1	0	0
+LLC	PRJNA701242	SRR13676432	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	0	0	0	0
+LLC	PRJNA1232101	SRR32575891	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	0	0	0	0
+LLC	PRJNA1091193	SRR28428287	A	high_confidence	1/11	0/8	0/1	0/11	23	1	0	1
+LLC	PRJNA1179308	SRR31145887	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	0	1	0	0
+LLC	PRJNA1035105	SRR26653620	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	1	0	0	0
+LLC	PRJNA1492596	SRR39550427	B	moderate_confidence	1/11	1/8	0/1	0/11	4	2	0	1
+LLC	PRJNA786566	SRR17150673	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	1	0	0	0
+LLC	PRJDB45220	DRR1234756	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	0	0	0	0
+LLC	PRJNA1230548	SRR32543236	A	high_confidence	1/11	0/8	0/1	0/11	12	1	0	0
+LLC	PRJNA391687	SRR5749704	A	moderate_confidence	1/11	0/8	0/1	0/11	3	0	0	0
+LLC	PRJNA1097255	SRR28579147	A	moderate_confidence	1/11	0/8	0/1	0/11	4	1	0	0
+LLC	PRJNA401728	SRR6009996	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	0	0	0	1
+LLC	PRJNA1405651	SRR36897807	D	moderate_confidence	0/11	0/8	0/1	1/11	1	1	0	3
+B16	PRJNA1112319	SRR29092212	B	moderate_confidence	0/11	1/8	0/1	0/11	1	3	0	0
+B16	PRJNA1147737	SRR30224808	B	moderate_confidence	0/11	1/8	0/1	0/11	1	2	0	0
+B16	PRJNA554659	SRR9685614	A	high_confidence	1/11	0/8	0/1	0/11	6	1	0	0
+B16	PRJNA613336	SRR11347420	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	0	0	0	0
+B16	PRJNA1371954	SRR36253993	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	0	0	0	0
+B16	PRJNA1077951	SRR28006385	A	high_confidence	6/11	1/8	0/1	0/11	79	3	0	0
+B16	PRJNA631532	SRR11746754	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	1	0	0	0
+B16	PRJNA1152985	SRR30454650	A	moderate_confidence	1/11	0/8	0/1	0/11	3	0	0	0
+B16	PRJNA886433	SRR21782609	A	high_confidence	1/11	0/8	0/1	0/11	5	0	0	1
+B16	PRJNA1478955	SRR39179012	A	high_confidence	1/11	0/8	0/1	0/11	19	0	0	0
+4T1	PRJNA1129487	SRR29639593	B	moderate_confidence	1/11	1/8	0/1	0/11	8	2	0	0
+4T1	PRJNA1034552	SRR26627798	B	moderate_confidence	1/11	1/8	0/1	0/11	6	4	0	0
+4T1	PRJNA901151	SRR22269949	A	high_confidence	1/11	0/8	0/1	0/11	6	0	0	0
+4T1	PRJNA1365018	SRR36037914	A	moderate_confidence	1/11	0/8	0/1	0/11	4	0	0	0
+4T1	PRJNA1011904	SRR25871300	B	moderate_confidence	0/11	1/8	0/1	0/11	1	2	0	0
+4T1	PRJNA1103830	SRR28785733	B	moderate_confidence	1/11	1/8	0/1	0/11	11	3	0	0
+4T1	PRJNA905350	SRR22407594	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	1	1	0	0
+4T1	PRJNA1053299	SRR27223089	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	0	0	0	0
+4T1	PRJNA504830	SRR8179277	A	high_confidence	1/11	0/8	0/1	0/11	8	0	0	0
+4T1	PRJNA836939	SRR19159840	A	high_confidence	1/11	0/8	0/1	0/11	5	0	0	0
+Pan02	PRJNA1368828	SRR36180810	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	1	0	0	0
+Pan02	PRJNA1401817	SRR36790741	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	0	0	0	0
+Pan02	PRJNA1121207	SRR29317219	A	high_confidence	1/11	0/8	0/1	0/11	8	0	0	0
+Pan02	PRJNA852083	SRR19793636	A	moderate_confidence	1/11	0/8	0/1	0/11	2	0	0	0
+Pan02	PRJNA1226923	SRR32453878	A	high_confidence	1/11	0/8	0/1	0/11	16	1	0	0
+Pan02	PRJNA1073838	SRR27885917	A	high_confidence	1/11	0/8	0/1	0/11	32	0	0	0
+Pan02	PRJNA807315	SRR18038543	A	moderate_confidence	1/11	0/8	0/1	0/11	2	0	0	0
+Pan02	PRJNA1093055	SRR28491929	B	moderate_confidence	1/11	1/8	0/1	0/11	9	4	0	0
+Pan02	PRJDB43438	DRR1246583	A	moderate_confidence	1/11	0/8	0/1	0/11	3	0	0	0
+Pan02	PRJNA1332167	SRR35533819	A	high_confidence	1/11	0/8	0/1	0/11	14	0	0	0
+Hepa1-6	PRJNA782911	SRR18287794	B	moderate_confidence	0/11	1/8	0/1	0/11	0	2	0	0
+Hepa1-6	PRJNA939138	SRR23635647	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	0	1	0	1
+Hepa1-6	PRJNA796602	SRR17587972	A	high_confidence	1/11	0/8	0/1	0/11	13	1	0	0
+Hepa1-6	PRJNA1102298	SRR28743366	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	0	1	0	0
+Hepa1-6	PRJNA739730	SRR14872597	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	0	0	0	0
+Hepa1-6	PRJNA743328	SRR15030897	A	high_confidence	1/11	0/8	0/1	0/11	8	0	0	0
+Hepa1-6	PRJNA1310462	SRR35129235	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	0	1	0	0
+Hepa1-6	PRJNA1141173	SRR30015461	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	1	2	0	0
+Hepa1-6	PRJNA1271434	SRR33805276	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	1	1	0	0
+Hepa1-6	PRJNA1136401	SRR29841131	B	moderate_confidence	1/11	1/8	0/1	0/11	13	3	0	0
+EMT6	PRJNA1211535	SRR32023493	A	moderate_confidence	1/11	0/8	0/1	0/11	3	0	0	0
+EMT6	PRJNA814732	SRR18294360	B	moderate_confidence	0/11	1/8	0/1	0/11	0	2	0	0
+EMT6	PRJNA1164192	SRR30771521	A	high_confidence	1/11	0/8	0/1	0/11	46	0	0	0
+EMT6	PRJNA1195602	SRR31663775	A	high_confidence	1/11	0/8	0/1	0/11	15	0	0	0
+EMT6	PRJNA478198	SRR7441591	A	high_confidence	1/11	0/8	0/1	0/11	9	1	0	0
+EMT6	PRJNA1204203	SRR31850653	A	high_confidence	1/11	0/8	0/1	0/11	10	0	0	0
+EMT6	PRJNA1472799	SRR38913594	A	high_confidence	1/11	0/8	0/1	0/11	26	0	0	0
+EMT6	PRJNA896994	SRR22148700	B	moderate_confidence	1/11	1/8	0/1	0/11	13	2	0	0
+EMT6	PRJNA1237281	SRR32735411	B	moderate_confidence	1/11	1/8	0/1	0/11	18	2	0	1
+liver	PRJNA839389	SRR19270843	B	moderate_confidence	1/11	1/8	0/1	0/11	2	2	0	0
+liver	PRJNA638976	SRR12000279	A	moderate_confidence	1/11	0/8	0/1	0/11	4	0	0	0
+liver	PRJNA819274	SRR18461376	B	moderate_confidence	1/11	1/8	0/1	0/11	9	4	0	0
+liver	PRJNA1027791	SRR26377698	A	high_confidence	1/11	0/8	0/1	0/11	29	1	0	0
+liver	PRJNA1003945	SRR25591125	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	0	0	0	0
+spleen	PRJNA714781	SRR14056704	B	moderate_confidence	1/11	1/8	0/1	0/11	6	3	0	1
+spleen	PRJNA780589	SRR16952991	A	high_confidence	1/11	0/8	0/1	0/11	179	0	0	0
+spleen	PRJNA1072734	SRR27848406	A	high_confidence	1/11	0/8	0/1	0/11	25	1	0	0
+spleen	PRJNA203543	SRR862902	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	0	0	0	0
+spleen	PRJNA498574	SRR8105996	B	moderate_confidence	0/11	1/8	0/1	0/11	1	2	0	0
+colon	PRJNA1312247	SRR35181368	A	high_confidence	1/11	0/8	0/1	0/11	10	1	0	1
+colon	PRJNA1167759	SRR30856026	B	moderate_confidence	0/11	1/8	0/1	0/11	1	2	0	0
+colon	PRJNA1404442	SRR36907113	B	moderate_confidence	1/11	1/8	0/1	0/11	5	2	0	1
+colon	PRJNA1282470	SRR34216925	B	moderate_confidence	0/11	1/8	0/1	0/11	1	2	0	0
+colon	PRJNA1522188	SRR40486987	B	moderate_confidence	0/11	1/8	0/1	0/11	0	3	0	0
+skin	PRJNA1050328	SRR27155155	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	1	1	0	1
+skin	PRJNA683062	SRR13209576	B	moderate_confidence	0/11	1/8	0/1	0/11	0	2	0	1
+skin	PRJNA990356	SRR25133971	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	1	1	0	0
+skin	PRJNA1336191	SRR35667337	A	high_confidence	1/11	0/8	0/1	0/11	11	1	0	1
+skin	PRJNA911614	SRR22704867	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	1	0	0	0
+control: MC38 tumor A	PRJNA1434342	SRR37568556	A	high_confidence	8/11	1/8	0/1	0/11	293	3	0	0
+control: MC38 tumor B	PRJNA1335378	SRR35645991	B	high_confidence	0/11	6/8	0/1	0/11	1	303	0	0
+control: MC38 tumor C	PRJNA1157863	SRR30576342	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	1	1	0	0
+control: MC38 tumor D	PRJNA698537	SRR13594945	D	high_confidence	0/11	0/8	0/1	11/11	1	2	0	998
+look-alike: CT26	PRJNA1026544	SRR26337594	Unassigned	low_marker_signal	0/11	0/8	0/1	0/11	1	0	0	0
+look-alike: CT26	PRJNA1063267	SRR27585748	A	moderate_confidence	1/11	0/8	0/1	0/11	4	0	0	0
+look-alike: MCA205	PRJNA1150178	SRR30315327	B	high_confidence	1/11	3/8	0/1	0/11	7	119	0	0
+look-alike: MCA205	PRJNA761355	SRR15738869	B	high_confidence	1/11	3/8	0/1	0/11	7	46	0	0
+look-alike: MCA205	PRJNA738675	SRR14878095	B	high_confidence	0/11	3/8	0/1	1/11	1	42	0	2
+look-alike: MCA205	PRJNA893858	SRR22135545	B	high_confidence	1/11	4/8	0/1	0/11	4	90	0	0
+look-alike: MCA205	PRJNA727297	SRR14421589	B	high_confidence	0/11	2/8	0/1	0/11	1	6	0	0

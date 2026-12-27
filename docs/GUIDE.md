@@ -1,7 +1,7 @@
 # Guide: how to use LineOrigin and read its pictures
 
-You need no biology software and no sequencing files. Everything below works on the [page](https://muizzer07.github.io/LineOrigin/) itself.
-Prefer to watch? The [demo video](https://youtu.be/0ZatgDrz3jE) shows all of it in 1:48.
+You need no biology software and no sequencing files. Looking up and comparing studies works on the [page](https://muizzer07.github.io/LineOrigin/) itself.
+Prefer to watch? The [demo video](https://youtu.be/0ZatgDrz3jE) shows that in 1:48. New in 0.2, and not in the video: [if you test your own reads](#if-you-test-your-own-reads).
 
 ## The idea in one minute
 **MC38** is the name of a mouse tumor that many laboratories use to study cancer treatments. Public data with that name come from **at least four different tumors**.
@@ -55,6 +55,28 @@ Each row is one tumor. Each mark is one analysis of one sample. Its place shows 
 Each bar is one well-known mutation. Its length is the share of reads that carry it. "4 of 20 reads" is weaker evidence than "40 of 200". "Not read" means that no read covered
 the place. About half of the reads is common for a real mutation, because a cell usually has a second, normal copy of the gene.
 
+## If you test your own reads
+The lookup covers published studies. For your own sequencing data you need a checker, a tool that reads the data and names the tumor. LineOrigin does not offer one. The public ones run on a computer's command line, so
+you may want to ask a colleague in bioinformatics or your sequencing service. We tested two public programs (mc38id and MC38-Check), the written rule of Wilder 2026, and a limited version of our own method, on bulk RNA samples labelled as **something else**, and counted how often each still said "MC38". The [full test](CHECKERS.md) has the numbers, the limits and a table of which checker answers which question.
+
+**How to read its results**
+| Word | Meaning |
+|---|---|
+| False call | The sample is labelled as another tumor line or normal tissue, and the checker names an MC38 tumor. The label can be wrong too: we found one such sample |
+| Correct | It gives a verdict and names no MC38 tumor, as the label suggests |
+| No answer | By its own rule it cannot tell, for example with too few reads. Always look at this beside the false calls: a checker that never answers makes no false calls |
+| 95 % interval | How far the true rate could be from the counted one. 0 of 26 still allows up to 13 %, and 0 of 16 up to 21 % |
+| Turned away by the strain check | LineOrigin only: the sample is not from the mouse strain C57BL/6, so it gives no verdict |
+| Smallest share named | In a mixture, the lowest share of MC38 reads that we tried (1, 2, 5, 10, 20 or 50 %) at which the right tumor was named in all three tries, and at every higher share |
+
+**Before you trust an answer about your own sample**
+1. **Look at how many markers (mutations) the answer is based on**, not only at the name. In our test, 62 of the 63 false calls of MC38-Check were based on one marker; the three MC38 samples that it named correctly had 6 to 11 ([marker counts](check_0_2/mc38_check_markers.tsv)).
+2. **Kras G12C alone does not mean tumor B.** Lewis lung carcinoma (LLC) and MCA205 carry it too, and MCA205 shares about 500 mutations with tumor B.
+3. **Tumor tissue holds normal cells.** With little tumor in the sample, no checker may find it. "None found" is not "not MC38".
+4. **If it matters, use a second checker, and look at which mutations it uses.** Two checkers that read the same mutation can be wrong together.
+
+We did not test whether a checker names the *right* MC38 tumor: too few samples are known from another source. DNA and single-cell data were not tested either.
+
 ## What the answers mean
 | Answer | Meaning |
 |---|---|
@@ -80,13 +102,17 @@ the place. About half of the reads is common for a real mutation, because a cell
 **I found an error.** Choose *Report an error* on the study. It opens a form on GitHub.
 
 ## The files
-All are plain tables with tabs between the columns. They open in any spreadsheet program.
+All are plain tables with tabs between the columns. You can import them into any spreadsheet program.
 
 | File | One row for each |
 |---|---|
 | [table.tsv](table.tsv) | study: who says what, and whether they agree |
 | [evidence_runs.tsv](evidence_runs.tsv) | sequenced sample read by Costa 2026: the marks |
 | [evidence_changes.tsv](evidence_changes.tsv) | study read by Wilder 2026: the bars |
+| [check_0_2/calls.tsv](check_0_2/calls.tsv) | sample and checker in the test of the checkers: how its answer was counted |
+| [check_0_2/results.tsv](check_0_2/results.tsv) | group of samples and checker: the counts |
+
+All other files of that test: [list](check_0_2/README.md).
 
 In a spreadsheet, import the evidence tables as **text**. Otherwise a count such as `3/12` may turn into a date.
 
@@ -114,6 +140,16 @@ In a spreadsheet, import the evidence tables as **text**. Otherwise a count such
 
 ### evidence_changes.tsv
 `study`, `run`, then one column for each mutation: reads with it / all reads at that place.
+
+### check_0_2/calls.tsv
+| Column | Content |
+|---|---|
+| `group` | What the sample is labelled as: a tumor line or a normal tissue |
+| `study`, `run` | Study (PRJ…) and sample (SRR…, DRR…) |
+| `checker` | The checker, or a mode of it |
+| `outcome` | `false call`, `correct`, `no answer`, or `turned away by the strain check` (LineOrigin only). `failed` was possible too, but no run failed. In [results.tsv](check_0_2/results.tsv) the last is a column of its own, `strain check` |
+| `note` | The checker's own answer or the reason, where there is one |
+| `label` | `contradicted` if the sample's data speak against its label |
 
 ## Where the numbers come from
 Costa 2026 and Wilder 2026 published them; we show them unchanged. The full citations are in the [references](../REFERENCES.md), and our own analysis is in the

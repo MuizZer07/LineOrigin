@@ -27,7 +27,9 @@ including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 
 ## What LineOrigin gives you
 - **Start from a paper, not from raw data.** Type a study number, a paper title or a PubMed ID. Nothing to install, no sequencing files needed.
 - **See the evidence.** Every study opens into pictures of the numbers behind its call, sample by sample.
-- **Compare two papers.** Do their data show the same tumor? One click, with a link that you can share.
+- **Compare two papers.** Do their data show the same tumor? Choose *Compare* on both, and share the link.
+- **Know your checker** (new in 0.2). Testing your own reads instead? We tested four ways to check for MC38 on samples labelled as something else: how often each still says "MC38", and
+  [which one answers which question](docs/CHECKERS.md).
 - **Every source keeps its own voice.** Each study shows what Costa 2026 [1], Wilder 2026 [2] and our own analysis say, and whether they agree. We do not merge
   them into one verdict without showing it.
 - **"We don't know" is an answer.** 119 of the 405 studies have no call, and the page says so.
@@ -46,16 +48,16 @@ including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 
 ![Studies per year of deposit by tumor; in 2026 there were 30 of tumor A and 32 of tumor B](docs/figures/tumors_by_year.png)
 
 ## Can you trust an MC38 checker?
-**New in 0.2.** If you check your own reads, how often does a tool say "MC38" when the sample is something else? We gave three public checkers 89 samples labelled as other mouse tumors or normal
-tissue, and our own slower method 26 of them. This is not a ranking: the samples are few, we chose them, and one method is ours.
+**New in 0.2.** If you check your own reads, how often does a tool say "MC38" when the sample is labelled as something else? We gave 89 bulk RNA samples of other mouse tumors or normal
+tissue to two public programs (mc38id, MC38-Check) and to Wilder's written rule, and 26 of them to a limited version of our own, slower method. This is not a ranking: the samples are few, we chose them, and one method is ours.
 
 ![False calls: mc38id 1 of 89, Wilder's rule 14 of 89 or 1 with extra marks, MC38-Check 63 of 89 with its default setting, LineOrigin 0 of 26 with 10 left unanswered](docs/figures/false_calls.png)
 
 - **Lewis lung carcinoma carries the same Kras G12C as tumor B.** Kras alone is not enough to name the tumor.
-- **One marker is not enough.** 62 of the 63 false calls of MC38-Check rest on a single one.
-- **"0 of 26" is weak evidence for us:** LineOrigin gave a verdict on only 16 of its 26 samples.
+- **One marker is not enough.** 62 of the 63 false calls of MC38-Check rest on a single one ([marker counts](docs/check_0_2/mc38_check_markers.tsv)).
+- **"0 of 26" is weak evidence for us:** LineOrigin gave a verdict on only 16 of its 26 samples. On the same 26, mc38id had 0 too.
 
-[Which checker answers your question, how little MC38 each can find, and every single answer](docs/CHECKERS.md)
+**[See the whole test](docs/CHECKERS.md):** which checker answers which question, samples with only a little MC38, and every answer.
 
 ## What it cannot tell you
 - What is in your freezer. A call describes the deposited data that were read, not a laboratory's stock, and never a laboratory's mistake.

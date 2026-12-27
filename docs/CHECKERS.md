@@ -28,7 +28,7 @@ This is not a ranking. The samples are few, we chose them, and one of the four m
 | Wilder's rule as written [2] | 89 | 14 | 8.9 to 25.0 % | 36 | 39 |
 | Wilder's rule with the extra marks | 89 | 1 | 0.0 to 6.1 % | 49 | 39 |
 | MC38-Check, default setting [5] | 89 | 63 | 60.2 to 79.9 % | 26 | 0 |
-| LineOrigin | 26 | 0 | 0.0 to 13.2 % | 16 | 10 |
+| LineOrigin, limited version | 26 | 0 | 0.0 to 13.2 % | 16 | 10: 9 turned away by its strain check, 1 with too few readable sites |
 
 On the same 26 samples that LineOrigin got: mc38id 0 false calls, MC38-Check 21, Wilder's rule 5, or 0 with the extra marks.
 "No answer" means that a method says by its own rule that it cannot tell. By cell line: [results.tsv](check_0_2/results.tsv). Every single answer: [calls.tsv](check_0_2/calls.tsv).
@@ -36,7 +36,7 @@ On the same 26 samples that LineOrigin got: mc38id 0 false calls, MC38-Check 21,
 **The samples:** one per study. Other mouse tumor lines: Lewis lung carcinoma 20; B16, 4T1, Pan02 and Hepa1-6 10 each; EMT6 9. Normal C57BL/6 mouse tissue: liver, spleen, colon and skin, 5 each.
 
 ## What to know about each
-**MC38-Check.** It names a tumor as soon as one of its markers, a sequence of 27 letters, is counted twice. In 62 of the 63 calls the named tumor had exactly one marker. Its author tested it on about 60,000 to 150,000 reads
+**MC38-Check.** It names a tumor as soon as one of its markers, a sequence of 27 letters, is counted twice. In 62 of the 63 calls the named tumor had exactly one marker ([marker counts](check_0_2/mc38_check_markers.tsv)). Its author tested it on about 60,000 to 150,000 reads
 per sample; we used the program's default of 1,000,000, and more reads give a single marker more chances to appear. We do not know which marker is behind these calls. We did not test it at the lower depth.
 It needs a small wrapper to run on macOS, which changes neither its counting nor its rule. In samples that are MC38 it named tumors A, B and D rightly and missed C, for which it has only one marker. When given all 30 million reads of these samples it answered "Mixed/Contaminated" for all four.
 
