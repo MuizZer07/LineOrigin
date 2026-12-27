@@ -39,7 +39,7 @@ python3 build_table.py --check   # compares the stored files with a fresh build
 | `tumor_a_sites.tsv` | The 804 sites that define tumor A (GRCm39) |
 | `studies.tsv`, `make_studies.py` | GEO numbers and titles, and the script that fetches them |
 | `evidence.py`, `evidence_runs.tsv`, `evidence_changes.tsv` | The numbers behind the pictures, unchanged from Costa 2026 and Wilder 2026 |
-| `checker/`, `test_checker.py` | The checker page, its marks, and [how it was tested](checker/README.md) |
+| `checker/`, `test_checker.py`, `test_checker_cells.py` | The checker page, its marks, and [how it was tested](checker/README.md) |
 | `CHECKERS.md`, `check_0_2/` | The test of other checkers (0.2) |
 | `CONJECTURE.md` | The conjecture and the grant behind this topic |
 | `GUIDE.md` | How to read the page, and what every column means |

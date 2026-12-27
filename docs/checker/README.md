@@ -3,7 +3,7 @@
 The page reads RNA sequencing files inside your browser and says which MC38 tumor they show. The files are not uploaded.
 It gives two answers: ours, from our own marks and rule, and that of [mc38id](https://github.com/gustavolac/mc38id) (Costa 2026) by its standard rule.
 
-## The test
+## The test on bulk RNA
 Marks and rule were fixed first. Then 56 public samples, not used to build them, were read once: the first million read pairs of each (or single reads), with random smaller parts and with mixtures of tumors A to D in spleen or colon.
 mc38id ran on the same reads, with its extra mode for few reads. Every answer: [test_answers.tsv](test_answers.tsv).
 
@@ -28,6 +28,27 @@ mc38id ran on the same reads, with its extra mode for few reads. Every answer: [
 - **Not all samples were new to us.** 30 of the 56 (other lines and tissues; none of A to D, MCA205 or CT26) were in our [earlier test of checkers](../check_0_2/README.md), whose answers we knew.
 - **Labels.** Which tumor a test sample shows comes from published classifications, Costa's among them.
 - **What was tested is our own answer.** The page's code gives the same answer and numbers as the tested program. How the two answers are shown together, which files count as pairs, when a target is "not found", and that it is not "present" if more read pairs show both letters than the mutation alone, was decided after the test: checked on made-up cases, and in Chrome on a few files. For the 56 whole samples only the combined name was looked at, not the targets.
+
+## Single cells
+Choose "Single cells" on the page and give it all files of one sample. It then does what our test did: of each spot it reads the last read with at least 45 letters (the gene read), it stops after 2 million spots, and it uses this rule on top of the one above:
+- A name counts only if its signal reaches 1 % of that in a pure bulk sample, and a tenth of that of the strongest line in the sample. What falls out is shown as a faint sign.
+- With fewer than 25 readable marks of tumors A to D, or fewer than 5 of any of them, the answer is "cannot be told".
+- A name that only mc38id gives is no answer, and a contradiction between the two gives no name.
+
+| Public single-cell samples | First test: rule for bulk RNA | Second test: this rule, new samples |
+|---|---|---|
+| MC38, same tumor as an earlier call | 23 of 26 | 28 of 29, one could not be read |
+| MC38, wrong or extra name | 3 | 0 |
+| Others called MC38 | 1 of 41 | 0 of 46 that could be read |
+
+The rule was made after the first test and on its samples, and fixed before the second one, whose claims were all met. What to know:
+- **The second test does not show that the new rule is better.** On its samples the old rule did as well. The case for the new rule is the first test.
+- **"Same as an earlier call" is agreement, not proof.** 0 of 46 allows a true rate of up to 7.7 % (exact 95 % interval).
+- **Not tested:** tumor D, mixtures, tumor B against MCA205, and more than 2 million reads of a sample in the second test. Most samples were made with 10x kits. Of the MC38 samples, one was of tumor C.
+- **Not supported:** kits that read probes instead of the RNA itself (such as 10x Flex), as a probe cannot show a mutation, and spatial data.
+- **No targets.** They were not tested on single cells, and copies of one molecule would count as several reads.
+- **mc38id** is shown by its standard rule, which often says "cannot tell" on single cells. Its mode for few reads, which decides "firm" in the lookup, is not on the page.
+- **Is the page what was tested?** On all 235 stored samples of our single-cell work its rule gives the same answer as the tested program. Four samples with different file layouts, read from their files in Chrome, gave the same numbers as in the test.
 
 ## Material of others
 Marker panel, target sites and standard rule of mc38id: Gustavo Gilson Lacerda Costa, commit f2fb1c7, [MIT](panel/LICENSE). Unpacking: fflate, [MIT](vendor/fflate-LICENSE). Marks of tumor A include mutations published by [Schrörs 2023](https://doi.org/10.3389/fimmu.2023.1102282).

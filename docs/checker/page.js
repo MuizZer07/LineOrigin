@@ -41,7 +41,7 @@ function check(list) {
   $("error").hidden = $("result").hidden = true;
   if (new Set(files.map(f => f.name + "/" + f.size + "/" + f.lastModified)).size < files.length) return fail("The same file was chosen twice.");
   stopped = false; $("busy").hidden = false; $("bar").value = 0; $("state").textContent = "Reading…";
-  worker.postMessage({ files, single: $("single").checked, limit: $("quick").checked ? QUICK : undefined });
+  worker.postMessage({ files, cells: $("cells").checked, single: $("single").checked, limit: $("quick").checked ? QUICK : undefined });
 }
 
 const list = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a.at(-1);
@@ -62,31 +62,54 @@ function verdict({ answer: a, mine, call }) {
   return ["Tumor " + t, `These reads carry the marks of MC38 tumor ${t}, ${share(t)}.` + also, t];
 }
 
+/** The same for single cells. Its texts say only what the test on single cells showed. */
+function cellVerdict({ answer: a, mine, call }) {
+  const strong = t => { const f = mine.lists[t].share; return f >= 0.8 ? "about as strong as in a pure bulk sample" : `roughly ${Math.max(1, Math.round(100 * f))} % as strong as in a pure bulk sample`; };
+  const t = a.names[0], also = a.maybe.length ? " Possibly also " + nameOf("LLC") + ". " + LLC : "", d = a.names.includes("D") ? " Tumor D was not part of the test on single cells." : "";
+  const faint = a.traces.length ? ` There are faint signs of ${list(a.traces.map(nameOf))}, too weak to be named: such signs gave wrong names in our first test.` : "";
+  if (a.kind === "not read") return ["Cannot be told", `Only ${number(a.readable)} mark${a.readable === 1 ? "" : "s"} of the four tumors can be read here. That is too few to say anything. It is usual for kits that read probes instead of the RNA itself, and for files that do not hold gene reads.`];
+  if (a.kind === "unknown") return ["Cannot be told", (a.traces.length ? "No tumor is clear enough to be named." + faint : "Our marks do not name anything.") + (call.calls.length ? ` mc38id alone names ${theirs(call)}: take that as a hint only.` : "")];
+  if (a.kind === "none") return ["No MC38 tumor seen", "No pattern of MC38 marks passed our rule in these reads. That does not rule a tumor out: samples sorted for immune cells often hold too few tumor cells. If you have an unsorted sample of the same tumor, try that."];
+  if (a.kind === "disagree") return ["The two methods disagree", "Please do not rely on either answer. Look at the numbers below, and try another sample of the same tumor if you can."];
+  if (a.kind === "possible") return ["Possibly " + nameOf("LLC"), LLC + " None of the four MC38 tumors was named." + faint];
+  if (a.kind === "line") return ["Not MC38: " + nameOf(t), `These reads carry the marks of this cell line, ${strong(t)}.` + (t === "MCA205" ? " MCA205 shares many mutations with tumor B. Telling the two apart was not tested on single cells." : "") + also + faint];
+  if (a.kind === "mixture") return ["More than one: " + list(a.names.map(nameOf)), a.names.map(x => `${nameOf(x).replace(/^t/, "T")}: marks ${strong(x)}.`).join(" ") + " Mixtures were not tested on single cells." + d + also + faint];
+  if (a.kind === "pair") return ["Tumor B or MCA205", `These two share many mutations, and the marks that tell them apart did not decide. The shared marks are ${strong(t)}.` + also + faint];
+  return ["Tumor " + t, `These reads carry the marks of MC38 tumor ${t}, ${strong(t)}.` + (t === "B" ? " Tumor B shares many mutations with MCA205, and telling the two apart was not tested on single cells." : "") + d + also + faint, t];
+}
+
 function show(r) {
-  const [title, text, t] = verdict(r), box = $("result"), st = r.call.st, second = { agrees: "The second opinion agrees", fits: "The second opinion fits, but one of the two cannot tell tumor B from MCA205", names: "Only the second opinion names something", silent: "The second opinion cannot say", nothing: "The second opinion finds nothing", unaware: "The second opinion does not know this line", partly: "The second opinion agrees in part", differs: "The second opinion differs" }[r.answer.second];
-  const partial = r.files.some(f => f.partial), kids = [el("p", "verdict", el("span", "tag " + (t ?? ""), title)), el("p", "", text), el("p", r.answer.second === "differs" ? "warn" : "", `${r.answer.maybe.length && r.answer.second === "agrees" ? `The second opinion agrees on ${list(r.answer.names.map(nameOf))}, not on LLC` : second}: mc38id says ${theirs(r.call)}.`)];
-  if (partial) kids.push(el("p", "warn", "Quick look: only the first part of your files was read. Read them whole before you rely on this. “Not found” is never said for a target in a quick look."));
+  const [title, text, t] = r.cells ? cellVerdict(r) : verdict(r), box = $("result"), st = r.call.st, second = { agrees: "The second opinion agrees", fits: "The second opinion fits, but one of the two cannot tell tumor B from MCA205", names: "Only the second opinion names something", silent: "The second opinion cannot say", nothing: "The second opinion finds nothing", unaware: "The second opinion does not know this line", partly: "The second opinion agrees in part", differs: "The second opinion differs" }[r.answer.second];
+  const partial = r.files.some(f => f.partial), kids = [el("p", "verdict", el("span", "tag " + (t ?? ""), title)), el("p", "", text), el("p", r.answer.second === "differs" ? "warn" : "", `${r.answer.maybe.length && r.answer.second === "agrees" ? `The second opinion agrees on ${list(r.answer.names.map(nameOf))}, not on LLC` : second ?? "The second opinion"}: mc38id says ${theirs(r.call)}.`)];
+  if (r.looksLikeCells) kids.push(el("p", "warn", "These look like single-cell files: one file has short reads, as cell barcodes have. Choose “Single cells” above and read them again. The rule for bulk RNA gave wrong names on single cells."));
+  if (partial && !r.cells) kids.push(el("p", "warn", "Quick look: only the first part of your files was read. Read them whole before you rely on this. “Not found” is never said for a target in a quick look."));
   if (r.call.traces.length) kids.push(el("p", "warn", "mc38id also sees traces of " + r.call.traces.map(x => { const [lab, n] = x.split(":"); return `${nameOf(lab)} (${n.replace("/", " of ")} marks)`; }).join(", ") + ". Too few to name it."));
   if (r.answer.kind === "tumor" && studies[t]) kids.push(el("p", "", `${number(studies[t])} study records in our table show tumor ${t}. `, Object.assign(el("a", "", "Open the lookup"), { href: "../" })));
   const cells = (tag, a) => { const tr = el("tr"); a.forEach(x => { const c = el(tag, "", x); if (tag === "th") c.scope = "col"; tr.append(c); }); return tr; }, rows = el("tbody");
   const CLS = { A: "A_T", B: "Bp", C: "C", D: "Q", MCA205: "Mp", "B/MCA205": "BM", CT26: "CT26", "4T1": "X910", LLC: "line_LL2", B16: "line_B16F10", Pan02: "line_PAN02" };
-  for (const l of new Set(["A", "B", "C", "D", "MCA205", ...r.mine.called])) {
+  for (const l of new Set(["A", "B", "C", "D", "MCA205", ...r.mine.called, ...(r.mine.traces ?? [])])) {
     const m = r.mine.lists[l], [n, d] = st[CLS[l]] ?? [0, 0], bar = el("b"); bar.style.cssText = `width:${Math.min(100, Math.max(0, m.score) / needed(l) * 50)}%;background:var(--m${/^[A-D]$/.test(l) ? l.toLowerCase() : "x"})`;
-    rows.append(cells("td", [l === "B/MCA205" ? "Shared by B and MCA205" : nameOf(l).replace(/^t/, "T"), el("div", "score", el("div", "track", bar, el("i")), el("span", "", number(Math.round(Math.max(0, m.score))))), String(needed(l)), `${number(m.mutant)} of ${number(m.readable)}`, CLS[l] ? n ? `${number(d)} of ${number(n)}` : "none readable" : "not known to it"]));
+    rows.append(cells("td", [l === "B/MCA205" ? "Shared by B and MCA205" : nameOf(l).replace(/^t/, "T") + (r.mine.traces?.includes(l) ? " (faint)" : ""), el("div", "score", el("div", "track", bar, el("i")), el("span", "", number(Math.round(Math.max(0, m.score))))), String(needed(l)), `${number(m.mutant)} of ${number(m.readable)}`, CLS[l] ? n ? `${number(d)} of ${number(n)}` : "none readable" : "not known to it"]));
   }
   kids.push(el("h3", "", "What the tumor answer rests on"), el("div", "wide", el("table", "", el("thead", "", cells("th", ["", "Our score", "Needed", "Our marks, mutated", "mc38id marks, mutated"])), rows)));
-  kids.push(el("p", "soft", "The dashed line is the score needed; long bars are cut off. Marks must also lie in at least 4 places. For B and MCA205 the table counts only the marks that tell the two apart, and one must be clearly ahead of the other. Our marks count from the first read, those of mc38id from 8 reads. The page uses the standard rule of mc38id, not its separate mode for few reads."));
+  kids.push(el("p", "soft", "The dashed line is the score needed; long bars are cut off. Marks must also lie in at least 4 places. For B and MCA205 the table counts only the marks that tell the two apart, and one must be clearly ahead of the other. Our marks count from the first read, those of mc38id from 8 reads. The page uses the standard rule of mc38id, not its separate mode for few reads." + (r.cells ? " For single cells a name also needs at least 1 % of the strength in a pure bulk sample and a tenth of that of the strongest line. The lookup used mc38id’s mode for few reads, so its “firm” calls can be “cannot tell” here." : "")));
   const body = el("tbody"), head = el("tr"); for (const h of ["Target", "Known in", "In your reads", "Read pairs with it"]) { const th = el("th", "", h); th.scope = "col"; head.append(th); }
   for (const x of r.targets) {
     const say = { present: "present", absent: "not found", unknown: "cannot be told" }[x.answer], cell = el("td", "", el("span", x.answer, say)); if (x.reason) cell.append(el("br"), el("span", "soft", x.reason));
     body.append(el("tr", "", el("td", "", el("b", "", x.name), el("br"), el("span", "soft", x.why)), el("td", "", "tumor " + x.tumor), cell, el("td", "", `${number(x.alt)} of ${number(x.all)}`, ...(x.both ? [el("br"), el("span", "soft", `left out, as they show both letters: ${number(x.both)}`)] : []))));
   }
-  kids.push(el("h3", "", "Is your target there?"), el("div", "wide", el("table", "", el("thead", "", head), body)), el("p", "soft", "Present is not the same as effective. “Known in” does not mean every stock: neoantigens differ between stocks of tumor A."));
+  if (!r.cells) kids.push(el("h3", "", "Is your target there?"), el("div", "wide", el("table", "", el("thead", "", head), body)), el("p", "soft", "Present is not the same as effective. “Known in” does not mean every stock: neoantigens differ between stocks of tumor A."));
+  else kids.push(el("p", "soft", "Targets such as Adpgk are not shown for single cells. They were not tested there, and copies of one molecule would count as several reads."));
   if (r.call.strain !== "-") kids.push(el("p", "soft", `Mouse strain that fits best: ${r.call.strain.replaceAll("_", " ")} (${(100 * r.call.concordance).toFixed(1)} % of the inherited marks).`));
-  kids.push(el("p", "soft", "Read: " + r.files.map(f => `${f.name} (${number(f.reads)} reads${f.partial ? ", not the whole file" : ""}${r.files.filter(g => g.group === f.group).length > 1 ? ", one of a pair" : ""})`).join(", ") + (r.files.length > 1 && new Set(r.files.map(f => f.group)).size === r.files.length ? ". Each file counts by itself, no pairs of files." : "")));
+  if (r.cells) {
+    const why = { index: "index reads", short: "too short for gene reads", "other read": "not the gene read", enough: "not needed" };
+    kids.push(el("p", "soft", "Read: " + r.files.map(f => `${f.name} (${number(f.reads)} reads${f.partial ? ", the first part of the file" : ""})`).join(", ") + ". The page stops after 2 million reads, as in the test." + (r.skipped.length ? " Left out: " + r.skipped.map(f => `${f.name} (${why[f.why]})`).join(", ") + "." : "")));
+  } else kids.push(el("p", "soft", "Read: " + r.files.map(f => `${f.name} (${number(f.reads)} reads${f.partial ? ", not the whole file" : ""}${r.files.filter(g => g.group === f.group).length > 1 ? ", one of a pair" : ""})`).join(", ") + (r.files.length > 1 && new Set(r.files.map(f => f.group)).size === r.files.length ? ". Each file counts by itself, no pairs of files." : "")));
   box.replaceChildren(...kids); box.hidden = false; box.scrollIntoView({ block: "start" });
 }
 
+const kind = () => { const c = $("cells").checked; $("bulkhint").hidden = $("bulkonly").hidden = c; $("cellhint").hidden = !c; $("result").hidden = $("error").hidden = true; };
+$("cells").onchange = $("bulk").onchange = kind; kind();
 $("files").onchange = e => check(e.target.files);
 $("stop").onclick = () => { if (!worker) { early = null; return fail("Stopped. Nothing was checked."); } stopped = true; worker.postMessage({ cancel: true }); $("state").textContent = "Stopping…"; };
 const drop = $("drop");

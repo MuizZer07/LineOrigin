@@ -1,9 +1,24 @@
 // Reads the files on the visitor's computer. The page fetches the panel and hands it over; this worker sends nothing anywhere.
 import { Panel, Counter, countFile, report, pairFiles, firstLine } from "./core.js";
+import { CellCounter, SPOTS, peek, geneFiles, looksLikeCells, cellReport } from "./cells.js";
 
 async function* chunks(file) {
   const r = file.stream().getReader();
   try { for (;;) { const { done, value } = await r.read(); if (cancelled) throw new Cancelled(); if (done) return; yield value; } } finally { r.cancel().catch(() => {}); }
+}
+
+/** Single cells: only the files with the gene reads, and 2 million spots in all, as in the test. */
+async function cells(list) {
+  const heads = await Promise.all(list.map(async f => ({ name: f.name, ...peek(new Uint8Array(await f.slice(0, 262144).arrayBuffer())) }))), { read, skipped } = geneFiles(heads);
+  const counter = new CellCounter(panel), files = [], total = read.reduce((s, i) => s + list[i].size, 0); let before = 0, told = 0;
+  for (const i of read) {
+    const left = SPOTS - counter.reads; if (left <= 0) { skipped.push({ file: i, why: "enough" }); continue; }
+    const progress = b => { const now = Date.now(); if (now - told > 150) { told = now; postMessage({ progress: Math.min(1, Math.max(counter.reads / SPOTS, (before + b) / total)), reads: counter.reads }); } };
+    try { files.push({ name: list[i].name, ...await countFile(counter, chunks(list[i]), { limit: left, progress, group: i }) }); }
+    catch (e) { if (!(e instanceof Cancelled)) e.message = `${list[i].name}: ${e.message}`; throw e; }
+    before += list[i].size;
+  }
+  postMessage({ result: { ...cellReport(counter), files, skipped: skipped.map(x => ({ name: list[x.file].name, why: x.why })) } });
 }
 
 let panel = null, cancelled = false;
@@ -13,8 +28,9 @@ onmessage = async ({ data }) => {
   if (data.cancel) { cancelled = true; return; }
   cancelled = false;
   try {
+    if (data.cells) return await cells(data.files);
     const counter = new Counter(panel), total = data.files.reduce((s, f) => s + f.size, 0), files = [];
-    const heads = await Promise.all(data.files.map(async f => ({ name: f.name, header: firstLine(new Uint8Array(await f.slice(0, 262144).arrayBuffer())) }))), group = pairFiles(heads, data.single);
+    const heads = await Promise.all(data.files.map(async f => { const b = new Uint8Array(await f.slice(0, 262144).arrayBuffer()); return { name: f.name, header: firstLine(b), length: peek(b).length }; })), group = pairFiles(heads, data.single);
     let before = 0, told = 0;
     for (const [i, file] of data.files.entries()) {
       try {
@@ -23,6 +39,6 @@ onmessage = async ({ data }) => {
       } catch (e) { if (!(e instanceof Cancelled)) e.message = `${file.name}: ${e.message}`; throw e; }
       before += file.size;
     }
-    postMessage({ result: { ...report(counter, { partial: files.some(f => f.partial) }), files } });
+    postMessage({ result: { ...report(counter, { partial: files.some(f => f.partial) }), files, looksLikeCells: looksLikeCells(heads) } });
   } catch (e) { postMessage(e instanceof Cancelled ? { cancelled: true } : { error: e.message }); }
 };
