@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LineOrigin: how to check a sample, step by step</title>
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--ink:#1d2320;--soft:#5b655f;--line:#dcdfd9;--accent:#17594a;--a:#dcebf7;--b:#fbe3cf;--c:#cdefe7;--d:#ecdcf2;--x:#e9eae6;--ma:#257de0;--mb:#e0701c;--mc:#00a888;--md:#8a3fa0;--mx:#6f7a74;--track:#eceee9;--warn:#8a4b00}
+@media(prefers-color-scheme:dark){:root{--bg:#141816;--card:#1c211f;--ink:#e8ebe8;--soft:#a3ada7;--line:#333b37;--accent:#7fd0ba;--a:#1f4059;--b:#5c3a1b;--c:#0f5247;--d:#4b2a58;--x:#343b38;--ma:#338ced;--mb:#e07a2c;--mc:#00a888;--md:#c060b0;--mx:#8f9a94;--track:#2a312e;--warn:#f0b36a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 8px}h2{font-size:1.25rem;margin:36px 0 8px}h3{font-size:1rem;margin:24px 0 6px}
+p{max-width:68ch;margin:0 0 12px}a{color:var(--accent)}.soft{color:var(--soft)}[hidden]{display:none!important}
+fieldset{border:0;padding:0;margin:20px 0 0}legend{font-weight:600;padding:0;margin-bottom:6px}fieldset label{margin-right:22px}
+#drop{border:2px dashed var(--soft);border-radius:12px;background:var(--card);padding:28px 20px;margin:20px 0 12px;text-align:center}
+#drop.over{border-color:var(--accent);border-style:solid}#drop p{margin:8px auto 0}
+button:disabled{opacity:.5;cursor:default}button,.pick{display:inline-block;font:inherit;padding:10px 18px;border:1px solid var(--accent);border-radius:8px;background:var(--card);color:var(--accent);font-weight:600;cursor:pointer}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}input:focus-visible+.pick,:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+progress{width:100%;height:14px;accent-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+#examples button{padding:7px 14px;margin:0 6px 6px 0}#tour{margin-bottom:12px;border-color:var(--accent)}#tour li{margin-bottom:6px}
+.verdict{font-size:1.5rem;font-weight:700;line-height:1.25;margin:0 0 6px}.tag{padding:2px 12px;border-radius:8px;background:var(--x)}
+.A{background:var(--a)}.B{background:var(--b)}.C{background:var(--c)}.D{background:var(--d)}
+.warn{color:var(--warn);font-weight:600}
+.score{display:grid;grid-template-columns:minmax(70px,1fr) 52px;gap:10px;align-items:center}.track{position:relative;height:16px;background:var(--track);border-radius:4px}.track b{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0}.track i{position:absolute;top:-2px;bottom:-2px;left:50%;border-left:2px dashed var(--soft)}
+.wide{overflow-x:auto}table{border-collapse:collapse;font-size:.92rem;width:100%}th,td{text-align:left;padding:7px 14px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.present{font-weight:700}.present::before{content:"✓ "}.absent::before{content:"✕ "}.unknown{color:var(--soft)}.unknown::before{content:"? "}
+@media(max-width:560px){th,td{padding-right:8px;font-size:.84rem}.card{padding:14px}}
+figure{margin:14px 0 22px}img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px}figcaption{color:var(--soft);font-size:.92rem}ol>li{margin-bottom:8px}ul{max-width:68ch}
+</style>
+</head>
+<body>
+<main>
+<p><a href="./">← Check your sample</a></p>
+<h1>Check a sample, step by step</h1>
+<p>Two short exercises with real public reads: one bulk RNA sample and one single-cell sample. Each takes about two minutes. Afterwards you can do the same with your own files.</p>
+<p><b>In a hurry?</b> On the <a href="./">checker page</a>, press one of the two example buttons. The page loads the files by itself and explains the answer.</p>
+<h2 id="bulk">1. A bulk RNA sample</h2>
+<ol>
+<li>Download <a href="examples/example_bulk_R1.fastq.gz" download>read 1</a> and <a href="examples/example_bulk_R2.fastq.gz" download>read 2</a> (13 MB together). Leave them packed.</li>
+<li>Open the <a href="./">checker page</a>. “Bulk RNA” is already chosen.</li>
+<li>Press “Choose files” and mark <b>both files together</b>, or drop both onto the box. They belong to the same read pairs, and the page counts each pair once.</li>
+<li>Wait a few seconds. The files are read on your computer and not uploaded.</li>
+</ol>
+<figure><img src="examples/choose_bulk.png" width="1350" height="723" alt="The checker page with Bulk RNA chosen, the button Choose files, and the two example buttons"></figure>
+<h3>What the answer says</h3>
+<figure><img src="examples/bulk_answer.png" width="1350" height="1942" loading="lazy" alt="The answer for the bulk example: tumor A, the second opinion agrees, a table of marks, and a table of targets"></figure>
+<ul>
+<li><b>Tumor A</b> is the answer of our own marks. The sentence below compares their strength with a pure sample.</li>
+<li><b>The second opinion</b> comes from mc38id, another program with its own marks. It agrees. If the two contradicted each other, the page would name no tumor.</li>
+<li><b>The first table</b> shows how far each tumor gets. The dashed line is what is needed. Only tumor A passes it.</li>
+<li><b>The targets.</b> Adpgk R304M is present: 4 of 9 read pairs show it. Rpl18 Q125R is not found in 209 read pairs, although it is known in tumor A: stocks of one tumor differ. “Cannot be told” means that too few reads cover the place. It is not a “no”.</li>
+</ul>
+<h2 id="cells">2. A single-cell sample</h2>
+<ol>
+<li>Download <a href="examples/example_cells_S1_L001_R1_001.fastq.gz" download>read 1</a> and <a href="examples/example_cells_S1_L001_R2_001.fastq.gz" download>read 2</a> (9 MB together). They are named as 10x files usually are.</li>
+<li>On the <a href="./">checker page</a>, choose <b>“Single cells”</b> first. A stricter rule holds there.</li>
+<li>Choose both files together. With your own data, give it all files of one sample, index files and all lanes too: the page sorts them out.</li>
+</ol>
+<figure><img src="examples/choose_cells.png" width="1350" height="663" loading="lazy" alt="The checker page with Single cells chosen and a note on which files to give"></figure>
+<h3>What the answer says</h3>
+<figure><img src="examples/cells_answer.png" width="1350" height="1240" loading="lazy" alt="The answer for the single-cell example: tumor C, the second opinion cannot say, and a table of marks"></figure>
+<ul>
+<li><b>Tumor C:</b> 33 of its 62 readable marks are mutated, and almost none of the others.</li>
+<li><b>mc38id cannot tell.</b> That is usual for single cells, because its standard rule needs 8 reads at a place. It is not a contradiction, but you have only one opinion then.</li>
+<li><b>No targets.</b> They were not tested on single cells.</li>
+<li><b>The last line</b> says which file was read. Read 1 holds only cell barcodes and was left out.</li>
+</ul>
+<h2>3. Now your own files</h2>
+<ul>
+<li>Use the FASTQ files (.fastq or .fastq.gz) of <b>one</b> sample. BAM files and tables of counts do not work.</li>
+<li>Try this too: give the page only read 1 of the single-cell example. It says that the gene reads are missing. A wrong file should give a message, not a wrong answer.</li>
+<li>“No MC38 tumor found” does not rule one out, above all with few tumor cells.</li>
+<li>Before you rely on an answer, read <a href="https://github.com/MuizZer07/LineOrigin/blob/main/docs/checker/README.md">how the page was tested and what failed</a>.</li>
+</ul>
+<h2>Where the example reads come from</h2>
+<p>Bulk RNA: run SRR30043282 of <a href="../#PRJNA1142004">PRJNA1142004</a>. The files hold the read pairs of the first 2 million that touch a mark or target of the page, and one in 100 of the others: 144,900 pairs. So they are small, and rich in marks; the names and targets are the same as with all 2 million.
+Single cells: run SRR19654320 of <a href="../#PRJNA849218">PRJNA849218</a>, the first 200,000 spots with nothing left out. In both, the read names are replaced by numbers and the quality letters by a constant. <a href="examples/make.mjs">The script that made them</a>. If you use these reads in your work, cite the studies.</p>
+</main>
+</body>
+</html>

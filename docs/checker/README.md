@@ -50,6 +50,13 @@ The rule was made after the first test and on its samples, and fixed before the 
 - **mc38id** is shown by its standard rule, which often says "cannot tell" on single cells. Its mode for few reads, which decides "firm" in the lookup, is not on the page.
 - **Is the page what was tested?** On all 235 stored samples of our single-cell work its rule gives the same answer as the tested program. Four samples with different file layouts, read from their files in Chrome, gave the same numbers as in the test.
 
+## The example files and the tutorial
+The two example buttons and the [tutorial](tutorial.html) use real public reads, made smaller by [this script](examples/make.mjs). They show how the page works; they are no further test of it.
+- **Bulk RNA:** run SRR30043282 of PRJNA1142004. Of the first 2 million read pairs the files hold every pair that touches a mark or target of the page, and one in 100 of the others. So they are far richer in marks than a normal file.
+- **Single cells:** run SRR19654320 of PRJNA849218, the first 200,000 spots, with nothing left out.
+- Read names are replaced by numbers and the quality letters by a constant. If you use these reads in your work, cite the studies.
+
 ## Material of others
 Marker panel, target sites and standard rule of mc38id: Gustavo Gilson Lacerda Costa, commit f2fb1c7, [MIT](panel/LICENSE). Unpacking: fflate, [MIT](vendor/fflate-LICENSE). Marks of tumor A include mutations published by [Schrörs 2023](https://doi.org/10.3389/fimmu.2023.1102282).
 Our marks: [lineorigin_marks.tsv](panel/lineorigin_marks.tsv).
+Reads of the examples: the public studies PRJNA1142004 and PRJNA849218, by their depositors.

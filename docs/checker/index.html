@@ -16,10 +16,11 @@ p{max-width:68ch;margin:0 0 12px}a{color:var(--accent)}.soft{color:var(--soft)}[
 fieldset{border:0;padding:0;margin:20px 0 0}legend{font-weight:600;padding:0;margin-bottom:6px}fieldset label{margin-right:22px}
 #drop{border:2px dashed var(--soft);border-radius:12px;background:var(--card);padding:28px 20px;margin:20px 0 12px;text-align:center}
 #drop.over{border-color:var(--accent);border-style:solid}#drop p{margin:8px auto 0}
-button,.pick{display:inline-block;font:inherit;padding:10px 18px;border:1px solid var(--accent);border-radius:8px;background:var(--card);color:var(--accent);font-weight:600;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}button,.pick{display:inline-block;font:inherit;padding:10px 18px;border:1px solid var(--accent);border-radius:8px;background:var(--card);color:var(--accent);font-weight:600;cursor:pointer}
 input[type=file]{position:absolute;width:1px;height:1px;opacity:0}input:focus-visible+.pick,:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 progress{width:100%;height:14px;accent-color:var(--accent)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+#examples button{padding:7px 14px;margin:0 6px 6px 0}#tour{margin-bottom:12px;border-color:var(--accent)}#tour li{margin-bottom:6px}
 .verdict{font-size:1.5rem;font-weight:700;line-height:1.25;margin:0 0 6px}.tag{padding:2px 12px;border-radius:8px;background:var(--x)}
 .A{background:var(--a)}.B{background:var(--b)}.C{background:var(--c)}.D{background:var(--d)}
 .warn{color:var(--warn);font-weight:600}
@@ -48,8 +49,12 @@ progress{width:100%;height:14px;accent-color:var(--accent)}
 <p><label><input type="checkbox" id="single"> My files are unpaired reads, not pairs</label></p>
 </div>
 </div>
+<div id="examples"><p><b>No files at hand?</b> Try the page with real public reads:</p>
+<p><button id="try-bulk" disabled>Bulk RNA example (13 MB)</button> <button id="try-cells" disabled>Single-cell example (9 MB)</button></p>
+<p class="soft">New here? The <a href="tutorial.html">step-by-step tutorial</a> uses the same files. To practise choosing files, download them: bulk <a href="examples/example_bulk_R1.fastq.gz" download>read 1</a> and <a href="examples/example_bulk_R2.fastq.gz" download>read 2</a>; single cells <a href="examples/example_cells_S1_L001_R1_001.fastq.gz" download>read 1</a> and <a href="examples/example_cells_S1_L001_R2_001.fastq.gz" download>read 2</a>.</p></div>
 <div id="busy" hidden><p id="state" role="status"></p><progress id="bar" max="1" value="0" aria-label="Reading"></progress><p style="margin-top:10px"><button id="stop">Cancel</button></p></div>
 <p id="error" class="warn" role="alert" hidden></p>
+<section id="tour" class="card" hidden></section>
 <section id="result" class="card" aria-live="polite" hidden></section>
 <h2>How to read the answer</h2>
 <p><b>The tumor.</b> Each tumor has its own mutations. Our method looks for about 8,500 marks, found in our own alignments, and adds up the evidence of all reads. It also has marks for seven other mouse lines: MCA205, CT26, LLC, B16, Pan02, 4T1 and EMT6. LLC is called “possible” unless mc38id names it too. The second opinion comes from mc38id, which has its own marks and its own rule, and knows a few more lines. The page uses its standard rule. If the two contradict each other, the page says so and gives no name.</p>

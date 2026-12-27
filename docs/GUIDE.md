@@ -75,6 +75,8 @@ The lookup covers published studies. For your own sequencing data you need a che
 **New in 0.3: the [checker page](https://muizzer07.github.io/LineOrigin/checker/).** Choose the FASTQ files of one sample, bulk RNA or single cells. They are read in your browser and not uploaded. You get our answer, that of mc38id beside it, and for bulk RNA whether known targets such as Adpgk are there.
 Read [how it was tested and what failed](checker/README.md) before you rely on it: it cannot rule a tumor out, it says only "possibly" for Lewis lung carcinoma, and DNA was not tested.
 
+**Try it with our example files first.** The page has a bulk RNA and a single-cell sample made from public reads. The [tutorial](https://muizzer07.github.io/LineOrigin/checker/tutorial.html) goes through both and says what each part of the answer means.
+
 **For single-cell data choose "Single cells" at the top of the page** and give it all files of one sample. The page finds the file with the gene reads and reads the first 2 million of them, as in our test. A stricter rule holds there: a faint sign is shown as such, but it is no name. Known targets are not shown. Read 1 alone is not enough, and kits that read probes instead of the RNA (such as 10x Flex) cannot be answered. [The test on single cells](checker/README.md#single-cells).
 
 **The test of 0.2** was made before that, with other tools. The public ones run on a computer's command line. We tested two public programs (mc38id and MC38-Check), the written rule of Wilder 2026, and a limited version of our own method, on bulk RNA samples labelled as **something else**, and counted how often each still said "MC38". The [full test](CHECKERS.md) has the numbers, the limits and a table of which checker answers which question.

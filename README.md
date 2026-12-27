@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **[Look up a study](https://muizzer07.github.io/LineOrigin/)** | Which tumor is in the data of a paper? 515 public studies, with the evidence and who says so |
-| **[Check your own sample](https://muizzer07.github.io/LineOrigin/checker/)** | Drop your RNA sequencing files. The answer is worked out in your browser; the files are not uploaded |
+| **[Check your own sample](https://muizzer07.github.io/LineOrigin/checker/)** | Drop your RNA sequencing files. The answer is worked out in your browser; the files are not uploaded. No files at hand? Two examples are on the page, with a [step-by-step tutorial](https://muizzer07.github.io/LineOrigin/checker/tutorial.html) |
 
 Free, no account, nothing to install.
 
@@ -52,6 +52,7 @@ including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 
 
 *One million reads of a public tumor B sample. Below this, the page lists eight known targets.*
 
+- **Try it first.** The page has a bulk RNA and a single-cell example with real public reads, and a [tutorial](https://muizzer07.github.io/LineOrigin/checker/tutorial.html) that explains each answer.
 - **For bulk RNA sequencing and single cells** (FASTQ files; you choose which). DNA, spatial data and kits that read probes instead of the RNA are not supported.
 - **Two answers.** Ours, from about 8,500 marks found in our own alignments, and beside it that of [mc38id](https://github.com/gustavolac/mc38id) [1]. If they contradict each other, no tumor is named.
 - **Tested once on 56 public samples, by rules fixed before.** All 17 MC38 samples were named rightly, and none of the 39 others was called MC38. With few reads we named the right tumor more often than mc38id with its extra rule for few reads (94 % against 86 %), and with little tumor in the sample too (79 % against 55 %).

@@ -1,6 +1,6 @@
 # Lookup: which tumor was a study's MC38?
 
-Online: [the lookup](https://muizzer07.github.io/LineOrigin/) · [the checker for your own sample](https://muizzer07.github.io/LineOrigin/checker/) and [its test](checker/README.md).
+Online: [the lookup](https://muizzer07.github.io/LineOrigin/) · [the checker for your own sample](https://muizzer07.github.io/LineOrigin/checker/) with [examples and a tutorial](https://muizzer07.github.io/LineOrigin/checker/tutorial.html), and [its test](checker/README.md).
 
 Open [index.html](index.html) in a browser; it needs no server. The same data as a table: [table.tsv](table.tsv), one row per study (BioProject).
 
@@ -39,7 +39,7 @@ python3 build_table.py --check   # compares the stored files with a fresh build
 | `tumor_a_sites.tsv` | The 804 sites that define tumor A (GRCm39) |
 | `studies.tsv`, `make_studies.py` | GEO numbers and titles, and the script that fetches them |
 | `evidence.py`, `evidence_runs.tsv`, `evidence_changes.tsv` | The numbers behind the pictures, unchanged from Costa 2026 and Wilder 2026 |
-| `checker/`, `test_checker.py`, `test_checker_cells.py` | The checker page, its marks, and [how it was tested](checker/README.md) |
+| `checker/`, `test_checker.py`, `test_checker_cells.py` | The checker page, its marks, its example files and tutorial, and [how it was tested](checker/README.md) |
 | `CHECKERS.md`, `check_0_2/` | The test of other checkers (0.2) |
 | `CONJECTURE.md` | The conjecture and the grant behind this topic |
 | `GUIDE.md` | How to read the page, and what every column means |

@@ -1,12 +1,22 @@
 import { needed } from "./core.js";
-// The page around worker.js. It loads the panel once; after that nothing is requested, and the files are never sent.
+// The page around worker.js. It loads the panel once; after that nothing is requested, unless you choose an example, and the files are never sent.
 const $ = id => document.getElementById(id), QUICK = 2e6;
 const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; };
 const LINES = { LLC: "Lewis lung carcinoma (LLC)", LL2: "Lewis lung carcinoma (LLC)", B16: "B16-F10 melanoma", B16F10: "B16-F10 melanoma", Pan02: "Pan02 pancreatic cells", PAN02: "Pan02 pancreatic cells", EMT6: "EMT6 breast carcinoma", EL4: "EL4 lymphoma", ID8: "ID8 ovarian cells", TC1: "TC-1 lung cells", TRAMPC2: "TRAMP-C2 prostate cells",
   CT26: "CT26 colon carcinoma", "4T1": "4T1 breast carcinoma", MCA205: "MCA205 fibrosarcoma", "B/MCA205": "tumor B or MCA205", "B/MCA205-shared": "tumor B or MCA205", "unconfirmed-E": "an unconfirmed fifth group" };
 const number = n => n.toLocaleString("en-US"), nameOf = x => { const t = /^(?:MC38-)?([A-D])$/.exec(x)?.[1]; return t ? "tumor " + t : LINES[x] ?? x; };
 const LLC = "Our marks for LLC are not enough by themselves: in our test they also named Hepa1-6 liver cells (294 of 400 times with few reads) and one 4T1 sample.";
-let worker, studies = {}, texts, stopped = false, early = null, broken = false;
+/** The example files, and what to look at in their answer. The answers are fixed by test_checker_cells.py. */
+const EXAMPLES = {
+  bulk: { files: ["example_bulk_R1.fastq.gz", "example_bulk_R2.fastq.gz"], title: "Example: bulk RNA of an MC38 tumor", run: "SRR30043282", study: "PRJNA1142004",
+    made: "To keep the files small, they hold only the read pairs of the first 2 million that touch a mark or target of this page, and one in 100 of the others. In your own files most reads touch no mark.",
+    steps: ["The headline names the tumor: A. The line below says how strong its marks are.", "The second opinion, mc38id, has its own marks and its own rule. Here it agrees.", "In the first table only the bar of tumor A passes the dashed line. The other tumors stay near 0.",
+      "The targets: the Adpgk mutation is in these reads. That of Rpl18 is not found, although about 200 read pairs cover the place: stocks of tumor A differ. For others the page says “cannot be told”, as too few reads cover them."] },
+  cells: { files: ["example_cells_S1_L001_R1_001.fastq.gz", "example_cells_S1_L001_R2_001.fastq.gz"], title: "Example: single cells of an MC38 tumor", run: "SRR19654320", study: "PRJNA849218",
+    made: "The files hold the first 200,000 spots of the sample, with nothing left out. Your own files hold many more; the page stops after 2 million.",
+    steps: ["The headline names the tumor: C, the rarer one with Kras G13R.", "The second opinion, mc38id, cannot tell. That is usual here: its standard rule needs 8 reads at a place, and single-cell reads are spread thin. It is not a contradiction.", "In the table tumor C has 33 of 62 marks mutated, the others almost none.",
+      "At the end the page says which file it read. Read 1 holds only cell barcodes, so it was left out."] } };
+let example = null, worker, studies = {}, texts, stopped = false, early = null, broken = false;
 
 async function load() {
   const get = async f => { const r = await fetch(f); if (!r.ok) throw new Error(f); return r.text(); };
@@ -27,18 +37,34 @@ function start() {
   if (early) { const files = early; early = null; $("busy").hidden = true; check(files); }
 }
 function told(d) {
-  if (d.ready) { $("files").disabled = false; document.body.dataset.ready = "yes"; return; }
+  if (d.ready) { $("files").disabled = $("try-bulk").disabled = $("try-cells").disabled = false; document.body.dataset.ready = "yes"; return; }
   if (d.progress !== undefined) { if (stopped) return; $("bar").value = d.progress; $("state").textContent = `Reading: ${Math.round(100 * d.progress)} %, ${number(d.reads)} reads so far`; return; }
   $("busy").hidden = true; $("files").value = "";
   if (d.cancelled || stopped) return fail("Stopped. Nothing was checked.");
-  if (d.error) fail(d.error); else show(d.result);
+  if (d.error) fail(d.error); else { show(d.result); tour(); }
 }
-function fail(m) { $("busy").hidden = true; $("error").textContent = m; $("error").hidden = false; }
+function fail(m) { $("tour").hidden = true; $("busy").hidden = true; $("error").textContent = m; $("error").hidden = false; }
 
-function check(list) {
+/** Fetches the example files from this site and reads them as if you had chosen them. */
+async function tryExample(name) {
+  if (broken || !$("busy").hidden) return;
+  $(name).click(); $("tour").hidden = $("result").hidden = $("error").hidden = true; $("busy").hidden = false; $("bar").removeAttribute("value"); $("state").textContent = "Loading the example files…"; stopped = false;
+  const get = async f => { const r = await fetch("examples/" + f); if (!r.ok) throw new Error(f); return new File([await r.blob()], f, { lastModified: 0 }); };
+  let files; try { files = await Promise.all(EXAMPLES[name].files.map(get)); } catch { return fail("The example files could not be loaded. Please try again."); }
+  if (stopped) return fail("Stopped. Nothing was checked.");
+  $("busy").hidden = true; check(files, name);
+}
+function tour() {
+  const x = EXAMPLES[example]; $("tour").hidden = !x; if (!x) return;
+  const steps = el("ol"); for (const s of x.steps) steps.append(el("li", "", s));
+  $("tour").replaceChildren(el("h3", "", x.title), steps, el("p", "soft", x.made + " The reads are public: run " + x.run + " of ", Object.assign(el("a", "", x.study), { href: "../#" + x.study }), "."));
+  $("tour").firstChild.style.marginTop = 0; $("tour").scrollIntoView({ block: "start" });
+}
+
+function check(list, name = null) {
   const files = [...list]; if (!files.length || broken || !$("busy").hidden) return;
   if (!worker) { early = files; $("error").hidden = $("result").hidden = true; $("busy").hidden = false; $("bar").value = 0; $("state").textContent = "The page is still loading. It starts with your files by itself."; return; }
-  $("error").hidden = $("result").hidden = true;
+  example = name; $("error").hidden = $("result").hidden = $("tour").hidden = true;
   if (new Set(files.map(f => f.name + "/" + f.size + "/" + f.lastModified)).size < files.length) return fail("The same file was chosen twice.");
   stopped = false; $("busy").hidden = false; $("bar").value = 0; $("state").textContent = "Reading…";
   worker.postMessage({ files, cells: $("cells").checked, single: $("single").checked, limit: $("quick").checked ? QUICK : undefined });
@@ -108,9 +134,10 @@ function show(r) {
   box.replaceChildren(...kids); box.hidden = false; box.scrollIntoView({ block: "start" });
 }
 
-const kind = () => { const c = $("cells").checked; $("bulkhint").hidden = $("bulkonly").hidden = c; $("cellhint").hidden = !c; $("result").hidden = $("error").hidden = true; };
+const kind = () => { const c = $("cells").checked; $("bulkhint").hidden = $("bulkonly").hidden = c; $("cellhint").hidden = !c; $("result").hidden = $("tour").hidden = $("error").hidden = true; };
 $("cells").onchange = $("bulk").onchange = kind; kind();
 $("files").onchange = e => check(e.target.files);
+$("try-bulk").onclick = () => tryExample("bulk"); $("try-cells").onclick = () => tryExample("cells");
 $("stop").onclick = () => { if (!worker) { early = null; return fail("Stopped. Nothing was checked."); } stopped = true; worker.postMessage({ cancel: true }); $("state").textContent = "Stopping…"; };
 const drop = $("drop");
 addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });

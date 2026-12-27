@@ -102,3 +102,23 @@ def test_short_reads_are_counted_as_spots_but_not_looked_into(tmp_path):
     got = node("""const P = "%s/panel/", p = new Panel(...["sites", "kmers", "strains", "lineorigin_marks"].map(f => fs.readFileSync(P + f + ".tsv", "utf8"))), n = new c.CellCounter(p);
         await countFile(n, fs.createReadStream("%s")); const r = c.cellReport(n); console.log(JSON.stringify([n.reads, n.places, r.mine.lists.A.mutant, r.targets, r.cells]))""" % (HERE, tmp_path / "f"))
     assert got[0] == len(reads) and got[1] == 21 * len(marks) and 0 < got[2] <= len(marks) and got[3:] == [[], True]
+
+
+def example(kind):
+    """The answer to an example of the page, read as the page reads it."""
+    return node("""const D = "%s/", X = D + "examples/", p = new Panel(...["sites", "kmers", "strains", "lineorigin_marks"].map(f => fs.readFileSync(D + "panel/" + f + ".tsv", "utf8"))), all = fs.readdirSync(X).filter(f => f.startsWith("example_%s"));
+        const { Counter, report } = await import(D + "core.js"), heads = all.map(name => ({ name, ...c.peek(new Uint8Array(fs.readFileSync(X + name).subarray(0, 262144))) })), cells = %s, read = cells ? c.geneFiles(heads).read : [0, 1], n = new (cells ? c.CellCounter : Counter)(p);
+        for (const i of read) await countFile(n, fs.createReadStream(X + all[i]), { group: 1 }); const r = cells ? c.cellReport(n) : report(n);
+        console.log(JSON.stringify({ names: r.answer.names, second: r.answer.second, read: read.map(i => all[i]), marks: Object.fromEntries("ABCD".split("").map(t => [t, [r.mine.lists[t].mutant, r.mine.lists[t].readable]])), share: r.mine.lists[r.answer.names[0]].share, targets: Object.fromEntries(r.targets.map(t => [t.name, [t.answer, t.alt, t.all]])) }))""" % (HERE, kind, str(kind == "cells").lower()))
+
+
+def test_the_bulk_example_shows_what_the_tutorial_says():
+    r = example("bulk")
+    assert (r["names"], r["second"]) == (["A"], "agrees") and r["share"] >= 0.8
+    assert r["targets"]["Adpgk R304M"] == ["present", 4, 9] and r["targets"]["Rpl18 Q125R"] == ["absent", 0, 209]
+
+
+def test_the_single_cell_example_shows_what_the_tutorial_says():
+    r = example("cells")
+    assert (r["names"], r["second"], r["read"]) == (["C"], "silent", ["example_cells_S1_L001_R2_001.fastq.gz"])
+    assert r["marks"]["C"] == [33, 62] and all(r["marks"][t][0] <= 2 for t in "ABD")
