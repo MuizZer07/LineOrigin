@@ -1,6 +1,6 @@
 # Guide: how to use LineOrigin and read its pictures
 
-You need no biology software and no sequencing files. Looking up and comparing studies works on the [page](https://muizzer07.github.io/LineOrigin/) itself.
+You need no biology software. Looking up and comparing studies works on the [page](https://muizzer07.github.io/LineOrigin/) itself, without any files. If you have sequencing files of your own, the [checker page](https://muizzer07.github.io/LineOrigin/checker/) reads them in your browser.
 Prefer to watch? The [demo video](https://youtu.be/0ZatgDrz3jE) shows that in 1:48. Not in the video: [if you test your own reads](#if-you-test-your-own-reads).
 
 ## The idea in one minute
@@ -80,7 +80,7 @@ Read [how it was tested and what failed](checker/README.md) before you rely on i
 3. **Tumor tissue holds normal cells.** With little tumor in the sample, no checker may find it. "None found" is not "not MC38".
 4. **If it matters, use a second checker, and look at which mutations it uses.** Two checkers that read the same mutation can be wrong together.
 
-We did not test whether a checker names the *right* MC38 tumor: too few samples are known from another source. DNA and single-cell data were not tested either.
+The test of 0.2 did not ask whether a checker names the *right* MC38 tumor. The [test of our checker page](checker/README.md) did, for that page and mc38id. DNA and single-cell data were tested in neither.
 
 ## What the answers mean
 | Answer | Meaning |

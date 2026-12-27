@@ -1,16 +1,22 @@
 # LineOrigin
 
-**Is your cell line the OG?** Look up a public study and see which tumor its data show, and who says so. First line: **MC38**, a standard
-mouse model in cancer immunotherapy. (We cannot tell you which tumor is the original. We can tell you when two are not the same.)
+**Is your cell line the OG?** MC38 is a standard mouse tumor in cancer immunotherapy, but public data with that name come from at least four different tumors. LineOrigin tells you which one, in a paper or in your own sample.
+
+| | |
+|---|---|
+| **[Look up a study](https://muizzer07.github.io/LineOrigin/)** | Which tumor is in the data of a paper? 448 public studies, with the evidence and who says so |
+| **[Check your own sample](https://muizzer07.github.io/LineOrigin/checker/)** | Drop your RNA sequencing files. The answer is worked out in your browser; the files are not uploaded |
+
+Free, no account, nothing to install.
 
 
-**[Open the lookup](https://muizzer07.github.io/LineOrigin/)** · [Guide](docs/GUIDE.md) · [The checkers, tested](docs/CHECKERS.md) · [The conjecture and the grant](docs/CONJECTURE.md) · [Table](docs/table.tsv) · [Methods](METHODS.md) · [References](REFERENCES.md)
-
-**Watch the demo (1:48):** look up a study, see the evidence, compare two papers.
-
-[![Demo video: comparing two studies on the LineOrigin page. Opens YouTube](docs/figures/demo_video.png)](https://youtu.be/0ZatgDrz3jE)
+[Guide](docs/GUIDE.md) · [How the checker was tested](docs/checker/README.md) · [Other checkers, tested](docs/CHECKERS.md) · [The conjecture and the grant](docs/CONJECTURE.md) · [Table](docs/table.tsv) · [Methods](METHODS.md) · [References](REFERENCES.md)
 
 ![The lookup page after a search for one study: tumor C, and all three sources agree](docs/figures/page_search.png)
+
+**Watch the demo of the lookup (1:48):** search a study, see the evidence, compare two papers.
+
+[![Demo video: comparing two studies on the LineOrigin page. Opens YouTube](docs/figures/demo_video.png)](https://youtu.be/0ZatgDrz3jE)
 
 ## The problem
 Papers treat MC38 as one tumor. The public sequencing data say otherwise: samples with that name come from at least four tumors that share almost no
@@ -24,22 +30,34 @@ including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 
 
 ![Number of public MC38 studies by tumor: A 183, B 101, C 10, D 2, another line 7, more than one 4, no call 141](docs/figures/studies_by_tumor.png)
 
-## What LineOrigin gives you
-- **Start from a paper, not from raw data.** Type a study number, a paper title or a PubMed ID. Nothing to install, no sequencing files needed.
-- **See the evidence.** Every study opens into pictures of the numbers behind its call, sample by sample.
-- **Compare two papers.** Do their data show the same tumor? Choose *Compare* on both, and share the link.
-- **Check your own sample** (new in 0.3, bulk RNA only). Drop RNA sequencing files on the [checker page](https://muizzer07.github.io/LineOrigin/checker/): which tumor, how strong, and is your target there? The files stay on your computer.
-  [How it was tested, and what failed](docs/checker/README.md).
-- **Know your checker** (0.2). We tested four ways to check for MC38 on samples labelled as something else: how often each still says "MC38", and
-  [which one answers which question](docs/CHECKERS.md).
-- **Every source keeps its own voice.** Each study shows what Costa 2026 [1], Wilder 2026 [2], Rodrigues 2026 [3] (single cells, new in 0.3) and our own analysis say, and whether they agree. We do not merge
-  them into one verdict without showing it.
-- **"We don't know" is an answer.** 141 of the 448 studies have no call, and the page says so.
-- **You can check it.** One command rebuilds the table from fixed versions of the sources. The counts behind our own calls are
-  [included](docs/README.md); the code that read the sequencing data is not yet.
-- **You can correct it.** Every study has a "Report an error" link.
+## When it helps
+| You are... | LineOrigin tells you | Go to |
+|---|---|---|
+| reading two MC38 papers that disagree | whether their data show the same tumor, with a link to share | [Lookup](https://muizzer07.github.io/LineOrigin/), *Compare* |
+| choosing public MC38 data to reuse | which tumor each study shows, and which studies have no answer | [Table](docs/table.tsv) |
+| planning a vaccine or drug experiment | whether targets such as Adpgk, Rpl18 or Kras G12C are seen in your reads | [Checker](https://muizzer07.github.io/LineOrigin/checker/) |
+| sequencing your own MC38 | which of the four tumors it is, with a second opinion beside our answer | [Checker](https://muizzer07.github.io/LineOrigin/checker/) |
+| reviewing or writing a paper | a link to the evidence for one study that you can cite | [Guide](docs/GUIDE.md) |
+| choosing a checker program | how often four of them named MC38 where the label says otherwise | [The test](docs/CHECKERS.md) |
 
-## How far can you trust it?
+## The lookup
+- **Start from a paper, not from raw data.** Type a study number, a paper title or a PubMed ID.
+- **Every source keeps its own voice.** Costa 2026 [1], Wilder 2026 [2], Rodrigues 2026 [3] (single cells) and our own analysis stand side by side, and you see whether they agree.
+- **See the evidence.** Most studies open into pictures of the numbers behind the call, sample by sample; single-cell studies into the counts of marks.
+- **"We don't know" is an answer.** 141 of the 448 studies have no call, and the page says so. Weak calls are marked.
+- **You can check it, and correct it.** One command rebuilds the table from fixed versions of the sources, and every study has a "Report an error" link.
+
+## The checker for your own sample
+![A result of the checker: tumor B, the second opinion agrees, and a table of the marks found for each tumor](docs/figures/checker.png)
+
+*One million reads of a public tumor B sample. Below this, the page lists eight known targets.*
+
+- **For bulk RNA sequencing** (FASTQ files). Single-cell data and DNA were not tested.
+- **Two answers.** Ours, from about 8,500 marks found in our own alignments, and beside it that of [mc38id](https://github.com/gustavolac/mc38id) [1]. If they contradict each other, no tumor is named.
+- **Tested once on 56 public samples, by rules fixed before.** All 17 MC38 samples were named rightly, and none of the 39 others was called MC38. With few reads we named the right tumor more often than mc38id with its extra rule for few reads (94 % against 86 %), and with little tumor in the sample too (79 % against 55 %).
+- **What failed:** two samples of other lines got a wrong name, and the share of tumor A comes out at about half. "No MC38 tumor found" does not rule one out. [The whole test](docs/checker/README.md).
+
+## How far can you trust the lookup?
 - Where both Costa 2026 and Wilder 2026 name one of the four tumors, they agree in all 79 studies.
 - We analysed 31 stocks with a different method and could name the tumor in 26. For 16 of them we fixed the rule of comparison before we looked: all 16 agree.
   With 16 stocks, a disagreement rate of up to 21 % is still possible ([Methods](METHODS.md)).
@@ -50,9 +68,9 @@ including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 
 
 ![Studies per year of deposit by tumor; in 2026 there were 35 of tumor A and 37 of tumor B](docs/figures/tumors_by_year.png)
 
-## Can you trust an MC38 checker?
-**New in 0.2.** If you check your own reads, how often does a tool say "MC38" when the sample is labelled as something else? We gave 89 bulk RNA samples of other mouse tumors or normal
-tissue to two public programs (mc38id, MC38-Check) and to Wilder's written rule, and 26 of them to a limited version of our own, slower method. This is not a ranking: the samples are few, we chose them, and one method is ours.
+## Can you trust other MC38 checkers?
+This is a test of other programs, made in 0.2, before our checker page existed. How often does a tool say "MC38" when the sample is labelled as something else? We gave 89 bulk RNA samples of other mouse tumors or normal
+tissue to two public programs (mc38id, MC38-Check) and to Wilder's written rule, and 26 of them to a limited version of our earlier, slower method (not the checker page). This is not a ranking: the samples are few, we chose them, and one method is ours.
 
 ![False calls: mc38id 1 of 89, Wilder's rule 14 of 89 or 1 with extra marks, MC38-Check 63 of 89 with its default setting, LineOrigin 0 of 26 with 10 left unanswered](docs/figures/false_calls.png)
 
@@ -67,14 +85,18 @@ tissue to two public programs (mc38id, MC38-Check) and to Wilder's written rule,
 - Which tumor is the original MC38, or that two tumors have different origins. "Share almost no mutations" is what the data show.
 - The tumor from the supplier's name. Costa 2026 found tumors A, B and D in studies that name the same supplier.
 - Whether B is a colon tumor. It shares about 500 mutations with data deposited as MCA205, a fibrosarcoma line [1].
-- Whether a paper's conclusion changes. That is not tested here.
+- Whether a paper's conclusion changes, or whether a drug will work. That is not tested here.
 - Tumor D rests on two studies. Costa 2026, Wilder 2026, Rodrigues 2026 and LineOrigin are not peer reviewed.
 
 ## Rebuild the table
+The counts behind our own calls are [included](docs/README.md); the code that read those sequencing data is not yet.
 ```bash
 cd docs
 python3 build_table.py --check      # Python 3.9 or later, no packages; downloads the source files once
 ```
+
+## What comes next
+More single-cell studies, then studies with DNA data. A search of the European archive found about 88 single-cell studies that mention MC38 and are not in the table yet; how many of them can be answered is not known.
 
 ## Cite
 **If LineOrigin helped you, please cite LineOrigin**, also when the call itself comes from Costa 2026, Wilder 2026 or Rodrigues 2026. Then cite the source of the call too, [1], [2] or [3].

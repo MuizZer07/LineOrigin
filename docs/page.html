@@ -59,7 +59,8 @@ ol{padding-left:22px;max-width:78ch}ol li{all:revert;margin-bottom:8px}
 <h1>Which tumor is in a public MC38 dataset?</h1>
 <p>Public data labelled MC38, a mouse cancer model, come from at least four tumors that share almost no mutations. Look up a study to see which
 one its data show, and who says so.</p>
-<p>A call describes deposited data. It does not tell you what is in your freezer. <a href="#video">Watch the demo (1:48)</a> · <a href="#checkers">Testing your own data? How good the checkers are</a> · <a href="#limits">Limits</a> · <a href="https://github.com/MuizZer07/LineOrigin/blob/main/docs/GUIDE.md">How to read this page</a> · <a href="https://github.com/MuizZer07/LineOrigin/blob/main/docs/CONJECTURE.md">The conjecture and the grant</a></p>
+<p><b>Have your own sequencing files?</b> <a href="checker/">Check your sample</a>: it runs in your browser, and nothing is uploaded.</p>
+<p>A call describes deposited data. It does not tell you what is in your freezer. <a href="#video">Watch the demo (1:48)</a> · <a href="#checkers">How good the checkers are</a> · <a href="#limits">Limits</a> · <a href="https://github.com/MuizZer07/LineOrigin/blob/main/docs/GUIDE.md">How to read this page</a> · <a href="https://github.com/MuizZer07/LineOrigin/blob/main/docs/CONJECTURE.md">The conjecture and the grant</a></p>
 <label for="q">Study number, paper title or PubMed ID</label>
 <input id="q" type="search" placeholder="GSE262868, PRJNA1094412, checkpoint…" autocomplete="off">
 <div class="filters" id="tumors" role="group" aria-label="Tumor"></div>
@@ -75,14 +76,14 @@ one its data show, and who says so.</p>
 </div>
 <p class="soft">The same numbers as tables: <a href="table.tsv">one row per study</a>, <a href="evidence_runs.tsv">one row per sample</a>, <a href="evidence_changes.tsv">named changes</a>.</p>
 <h2 id="checkers">Checking your own data? Know your checker</h2>
-<p><a href="checker/"><b>Check your own RNA sequencing files</b></a> here in the browser (new in 0.3). They are not uploaded. You get our answer and that of mc38id side by side.</p>
-<p>How far can you trust a checker? Before that, in 0.2, we gave four checkers public bulk RNA samples that are labelled as something else, and counted how often each still named an MC38 tumor. This is not a ranking: the samples are few, we chose them, and one method is ours.</p>
+<p><a href="checker/"><b>Check your own RNA sequencing files</b></a> here in the browser (new in 0.3). They are not uploaded. You get our answer and that of mc38id side by side. In a test on 56 public samples, by rules fixed before, all 17 MC38 samples were named rightly and none of the 39 others was called MC38. Four of six claims were met: <a href="https://github.com/MuizZer07/LineOrigin/blob/main/docs/checker/README.md">what failed, and all numbers</a>. For bulk RNA only.</p>
+<p>How far can you trust the other checkers? Before that, in 0.2, we gave four checkers public bulk RNA samples that are labelled as something else, and counted how often each still named an MC38 tumor. This is not a ranking: the samples are few, we chose them, and one method is ours.</p>
 <div class="wide"><table><thead><tr><th>Checker</th><th>Called MC38</th><th>No verdict</th><th>Good to know</th></tr></thead><tbody>
 <tr><td>mc38id</td><td>1 of 89</td><td>3</td><td>That one sample does not fit its own label</td></tr>
 <tr><td>Wilder’s rule, as written</td><td>14 of 89</td><td>39</td><td>13 are Lewis lung carcinoma, which shares Kras G12C with tumor B</td></tr>
 <tr><td>Wilder’s rule, plus two more tumor B mutations</td><td>1 of 89</td><td>39</td><td>The same sample as for mc38id</td></tr>
 <tr><td>MC38-Check, default setting</td><td>63 of 89</td><td>0</td><td>62 of the 63 are based on one marker; its author tested it on fewer reads</td></tr>
-<tr><td>LineOrigin (ours, limited version)</td><td>0 of 26</td><td>10</td><td>9 turned away by its mouse strain check, 1 unclear; does not test for tumor D</td></tr>
+<tr><td>LineOrigin (our earlier method, limited version; not the page above)</td><td>0 of 26</td><td>10</td><td>9 turned away by its mouse strain check, 1 unclear; does not test for tumor D</td></tr>
 </tbody></table></div>
 <p style="margin-top:12px"><a href="https://github.com/MuizZer07/LineOrigin/blob/main/docs/CHECKERS.md">The whole test</a>: which checker answers which question, mixtures, limits, and every single answer.</p>
 <h2 id="video">Watch the demo</h2>

@@ -10,11 +10,14 @@ Several public tools read sequencing data and say which MC38 tumor is in them. W
 
 This is not a ranking. The samples are few, we chose them, and one of the four methods is ours.
 
+> **Since 0.3 there is a [checker page](https://muizzer07.github.io/LineOrigin/checker/)** that runs in your browser. It uses new marks and a new rule, is **not** the "LineOrigin" of this test, and has [its own test](checker/README.md).
+
 ![False calls, correct answers and missing answers of four MC38 checkers](figures/false_calls.png)
 
 ## Which one answers your question?
 | You want to know | What the test says |
 |---|---|
+| Which MC38 tumor is in my sample? | Not asked here. Our [later test](checker/README.md) did, for our checker page and mc38id (with its extra rule for few reads): 17 and 16 of 17 samples right |
 | Is there an MC38 tumor in my RNA data at all? | mc38id gave the fewest false names here and answered in 86 of 89 samples |
 | My sample is Lewis lung carcinoma, or may contain it | Kras G12C alone does not mean tumor B. Use Wilder's extra marks, or mc38id, which named no MC38 tumor in any of 20 LLC samples |
 | How little MC38 can be found in a mixture? | See the table of shares below. LineOrigin was not part of that test |
@@ -69,7 +72,7 @@ The shares are of reads, not of cells, and rest on one sample per tumor. mc38id 
 - **Labels can be wrong.** "Not MC38" is what the archive says.
 - **We tested our own method beside those of others.** The authors of the other three did not see this result before it was published. If something is unfair or wrong, please
   [open an issue](https://github.com/MuizZer07/LineOrigin/issues); we will correct it here.
-- **Not tested:** whether a checker names the *right* MC38 tumor. There are too few samples whose tumor is known from another source.
+- **Not tested here:** whether a checker names the *right* MC38 tumor. Our [later test](checker/README.md) looks at that for two of them.
 - The rates describe this mix of samples, in which Lewis lung carcinoma is counted double, not public archives.
 - One sample was downloaded by mistake before the plan was frozen; no checker ran on it then. An outage of the archive cost 52 attempts on 44 samples; all finished later, within the three attempts that the plan allows.
 - Plan, scripts and text were written with Claude (Anthropic) under human direction. Not peer reviewed.
