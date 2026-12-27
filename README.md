@@ -52,7 +52,7 @@ including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 
 
 *One million reads of a public tumor B sample. Below this, the page lists eight known targets.*
 
-- **For bulk RNA sequencing** (FASTQ files). Single-cell data and DNA were not tested.
+- **For bulk RNA sequencing** (FASTQ files). **Do not use it for single-cell data yet:** it did not pass our test on 67 public single-cell samples. It named the right tumor in 23 of 26 MC38 samples, but gave a wrong or an extra name in the other 3, and called 1 of 41 other samples MC38. DNA was not tested.
 - **Two answers.** Ours, from about 8,500 marks found in our own alignments, and beside it that of [mc38id](https://github.com/gustavolac/mc38id) [1]. If they contradict each other, no tumor is named.
 - **Tested once on 56 public samples, by rules fixed before.** All 17 MC38 samples were named rightly, and none of the 39 others was called MC38. With few reads we named the right tumor more often than mc38id with its extra rule for few reads (94 % against 86 %), and with little tumor in the sample too (79 % against 55 %).
 - **What failed:** two samples of other lines got a wrong name, and the share of tumor A comes out at about half. "No MC38 tumor found" does not rule one out. [The whole test](docs/checker/README.md).

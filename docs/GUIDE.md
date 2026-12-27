@@ -60,7 +60,7 @@ the place. About half of the reads is common for a real mutation, because a cell
 The lookup covers published studies. For your own sequencing data you need a checker, a tool that reads the data and names the tumor.
 
 **New in 0.3: the [checker page](https://muizzer07.github.io/LineOrigin/checker/).** Choose the FASTQ files of one bulk RNA sample. They are read in your browser and not uploaded. You get our answer, that of mc38id beside it, and whether known targets such as Adpgk are there.
-Read [how it was tested and what failed](checker/README.md) before you rely on it: it cannot rule a tumor out, it says only "possibly" for Lewis lung carcinoma, and single cells and DNA were not tested.
+Read [how it was tested and what failed](checker/README.md) before you rely on it: it cannot rule a tumor out, it says only "possibly" for Lewis lung carcinoma, and DNA was not tested. **Do not use it for single-cell data yet:** in a test on 67 public single-cell samples 3 of 26 MC38 samples got a wrong or an extra name, and 1 of 41 others was called MC38.
 
 **The test of 0.2** was made before that, with other tools. The public ones run on a computer's command line. We tested two public programs (mc38id and MC38-Check), the written rule of Wilder 2026, and a limited version of our own method, on bulk RNA samples labelled as **something else**, and counted how often each still said "MC38". The [full test](CHECKERS.md) has the numbers, the limits and a table of which checker answers which question.
 
@@ -80,7 +80,7 @@ Read [how it was tested and what failed](checker/README.md) before you rely on i
 3. **Tumor tissue holds normal cells.** With little tumor in the sample, no checker may find it. "None found" is not "not MC38".
 4. **If it matters, use a second checker, and look at which mutations it uses.** Two checkers that read the same mutation can be wrong together.
 
-The test of 0.2 did not ask whether a checker names the *right* MC38 tumor. The [test of our checker page](checker/README.md) did, for that page and mc38id. DNA and single-cell data were tested in neither.
+The test of 0.2 did not ask whether a checker names the *right* MC38 tumor. The [test of our checker page](checker/README.md) did, for that page and mc38id. Neither test covers DNA or single-cell data; the checker page failed a later test on single cells (above).
 
 ## What the answers mean
 | Answer | Meaning |
