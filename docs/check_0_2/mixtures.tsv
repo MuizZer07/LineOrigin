@@ -1,0 +1,25 @@
+background	tumor	checker	smallest share named	blends with a wrong name
+spleen	A	mc38id	5%	0
+spleen	A	Wilder's rule	5%	0
+spleen	A	MC38-Check	not scored: names MC38 in the pure background	
+spleen	B	mc38id	5%	0
+spleen	B	Wilder's rule	5%	0
+spleen	B	MC38-Check	not scored: names MC38 in the pure background	
+spleen	C	mc38id	5%	0
+spleen	C	Wilder's rule	none	0
+spleen	C	MC38-Check	not scored: names MC38 in the pure background	
+spleen	D	mc38id	2%	0
+spleen	D	Wilder's rule	20%	0
+spleen	D	MC38-Check	not scored: names MC38 in the pure background	
+B16	A	mc38id	5%	0
+B16	A	Wilder's rule	2%	0
+B16	A	MC38-Check	not scored: names MC38 in the pure background	
+B16	B	mc38id	5%	0
+B16	B	Wilder's rule	10%	0
+B16	B	MC38-Check	not scored: names MC38 in the pure background	
+B16	C	mc38id	2%	0
+B16	C	Wilder's rule	50%	0
+B16	C	MC38-Check	not scored: names MC38 in the pure background	
+B16	D	mc38id	2%	0
+B16	D	Wilder's rule	20%	0
+B16	D	MC38-Check	not scored: names MC38 in the pure background	

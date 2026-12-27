@@ -1,0 +1,264 @@
+group	rank	need	study	run	reads	label	strain	sample_title	study_title	gb
+LLC	1	20	PRJDB38186	DRR807204	54684981	LLC	missing	LLC (SAMC2974854)	Personalized neoantigen vaccine enhances the therapeutic efficacy of bevacizumab and anti PD-1 antibody in advanced non-small cell lung cancer (PRJCA018707)	2.06
+LLC	2	20	PRJNA1238326	SRR32776235	23427732	LLC cell line		LLC cell line, serum-starved, 24h, rep4	Microwave-Induced Tumor-Derived Microparticles Treat Lung Adenocarcinoma by Inducing Immunogenic Cell Death via HMGB1 Shuttling [RNA-Seq]	2.11
+LLC	3	20	PRJNA1052294	SRR27203717	58445828	LL2/Luc2		LL2_NRF2KO.1 [N1D8.1]	KEAP1-mutant lung cancers weaken anti-tumor immunity and promote an M2-like macrophage phenotype.	0.78
+LLC	4	20	PRJNA1194185	SRR31610692	32395174	LLC LeptoM		LLC LeptoM, CXCR2 pos, R1	CXCL1 Mediate Leptomeningeal Metastasis Growth and Correlates with Resistance to Proton Craniospinal Irradiation	1.47
+LLC	5	20	PRJNA1372162	SRR36259325	31357084	LL/2 (LLC1)		LLC tumor, KO-PAK2EC, 3	Inhibition of PAK2 in endothelial cells suppresses tumor angiogenesis and promotes immune sensitization through CXCL10	0.93
+LLC	6	20	PRJNA946309	SRR23908374	28916867	Lewis Lung Carcinoma		LLC JAG2KO3	Jagged2 targeting in lung cancer activates anti-tumor immunity via Notch-induced functional reprogramming of tumor-associated macrophages	2.13
+LLC	7	20	PRJNA1470624	SRR38837648	64471935	Lewis Lung Carcinoma		LLC Ago2 knock-out cells, biol. rep. 4	Ago2 loss restores sensitivity to immune checkpoint inhibitors in immunorefractory lung cancer [RNA-seq vitro]	1.37
+LLC	8	20	PRJNA701242	SRR13676432	21747727	LLC		LLC_WT_NT_rep1	Plasma Membrane Integrity Signaling	0.69
+LLC	9	20	PRJNA1232101	SRR32575891	75578510	LLC-AR+		WT_IR_rep3	Radiation-induced amphiregulin drives tumor metastasis	1.39
+LLC	10	20	PRJNA1091193	SRR28428287	29217749	LLC		Blank-01	Bortezomib increases immunotherapy efficacy through enhancement of STING and IFN-? signaling in lung adenocarcinoma	2.18
+LLC	11	20	PRJNA1179308	SRR31145887	24891811	Lewis lung carcinoma		LLC CMTM4 KO 3	Modulation of tumor drug sensitivity and inflammatory signaling through CMTM4	2.6
+LLC	12	20	PRJNA1035105	SRR26653620	26485524	LLC1		Relapsed LLC1, rep3	Clinical and molecular features of acquired resistance to immunotherapy in non-small cell lung cancer	0.77
+LLC	13	20	PRJNA1492596	SRR39550427	23458773	LL2		LL2 cells treated with PBS for 24 h, control biological replicate 2	A Lactic Acid-Chac1 Axis Regulates Ferroptosis-Associated Cell Death and Tumor Progression	2.09
+LLC	14	20	PRJNA786566	SRR17150673	51627146	LLC1 cells		T24_TCP3	MEK inhibition overcomes chemoimmunotherapy resistance by inducing CXCL10 in cancer cells [LLC1]	0.46
+LLC	15	20	PRJNA853731	SRR21972902	22943932	LLC 46		LLC 46 D5 MRTX-1257	EVALUATION OF KRASG12C INHIBITOR RESPONSES IN NOVEL MURINE KRASG12C LUNG CANCER CELL LINE MODELS	2.23
+LLC	16	20	PRJDB45220	DRR1234756	23681925	LLC	C57BL/6J	WT1 (SAMC7472637)	PCGF1-Mediated Bivalent Promoter Remodeling Enables NK Cell Immune Evasion in Non-Small Cell Lung Cancer (PRJCA062005)	1.91
+LLC	17	20	PRJNA1230548	SRR32543236	88158763	LL/2	C57BL/6	Anti-PD-1 without Bif.BEVs Repeat 4	Bif.BEVs for anti-PD-1 therapy in lung cancer	1.46
+LLC	18	20	PRJNA896914	SRR22141976	23891106	LLC		Model organism or animal sample from Mus musculus	mouse metagenome Raw sequence reads	2.09
+LLC	19	20	PRJNA391687	SRR5749704	39373120	Lewis Lung carcinoma (LLC)	C57BL/6	LLC_InVitro_1	Transcriptional signatures associated with in vivo growth of lung cancer cells	2.03
+LLC	20	20	PRJNA1097255	SRR28579147	25084911	LLC1-sgLkb1		LLC1-sgLkb1, RI, 3	SFRP2+ CAFs Hinder Abscopal Effect from Combined Radiotherapy and Immunotherapy by Forming a Hostile Perivascular Niche [II]	2.2
+LLC	21	20	PRJNA474560	SRR7262464	21573761	LLC	C57B/6	Mac SV5	Transcriptome analysis of immune cells and tumor cells from ITGB8 transfected Lewis Lung Carcinoma tumors from mice treated with isotope control (SV5) or anti-beta8 (C6D4)	1.22
+LLC	22	20	PRJNA717720	SRR14078102	46841485	LLC1 Lung cancer cell line		coculture_LLC1_1	Prrx1 is a Master Transcription Factor of myofibroblastic Cancer-Associated Fibroblasts [Murine_co-culture_RNA_seq]	1.4
+LLC	23	20	PRJNA401728	SRR6009996	36218640	LLC1		LLC1	Analysis of mRNA Expression in Lewis Lung Carcinoma (LLC1) Cells and MLE 12 cells	1.16
+LLC	24	20	PRJNA1405651	SRR36897807	42552117	LLC cells		LLC cells transfected with mimics control_3	miR-291a-3psuppresseslungcancerproliferation,invasion,andmigrationbytargeting relevantgenes.	1.95
+LLC	25	20	PRJNA1106833	SRR28866311	22932932	LLC1 cells		LLC1 cells, EV3	Immunogenic cell death inducer cEmsy boosted cancer immunotherapy in lung adenocarcinoma	1.97
+LLC	26	20	PRJNA783445	SRR17036905	21502305	lewis lung carcinoma	C57BL	NT	Mus musculus Raw sequence reads	2.07
+LLC	27	20	PRJNA825561	SRR18717885	36940136	Lewis Lung Carcinoma Cell Line (LLC1)	C57BL/6	LLC-ADAM2-OVA_3_treated	In vivo CRISPR screens reveals SerpinB9 and Adam2 as regulators of immune therapy in lung cancer	1.54
+LLC	28	20	PRJDB17724	DRR539810	15159828	LLC		Sample4	Intratumoral Hippo heterogeneity confers symbiotic communications to resist ferroptosis	2.18
+LLC	29	20	PRJNA893542	SRR22020012	46712056	LLC1		SCC2_3	In vivo growth of subclones derived from Lewis lung carcinoma is determined by the tumor microenvironment not intrinsic proliferative ability	0.82
+LLC	30	20	PRJNA1162927	SRR30728538	38482498	LLC LeptoM		RXRTKO_RA-R3	Transcriptomic profiling of LLC LeptoM vector control, Nr1h2/3 DKO and RXRa/b/g TKO upon stimulation with 1µM 9 cis-retinoic acid (RA) in vitro	1.46
+LLC	31	20	PRJNA1249077	SRR33094717	38969400	LLC		LLC, Dot1l_sgRNA#2_rep2, RNA-seq	Dual function of DOT1L suppresses tumor intrinsic immunogenicity in Hepatocellular carcinoma [RNA-seq]	2.14
+LLC	32	20	PRJNA999384	SRR25443303	26034799	Lewis Lung Cancer		T_363_S41, Poly I:C, anti-PD-1 and anti-C5aR1	Effects of the C5aR1 blockade, Poly I:C and anti/PD1 combined treatment in the gene expression in LLC tumors	0.94
+LLC	33	20	PRJNA1201200	SRR31796791	21422760	Lewis lung carcinoma (LLC)		LLC cells, control, rep3	RNA-seq analysis of Calreticulin(Calr) knockout LLC cells identified ER stress response	2.18
+LLC	34	20	PRJNA910173	SRR22577650	24089031	LLC		Sample 6	High dose isoleucine stabilizes nuclear PTEN to suppress the proliferation of lung cancer	2.16
+LLC	35	20	PRJNA1148643	SRR30256657	18552301	LL/2		LL2_shNTRK_3	Targeting NTRK1 Enhances Immune Checkpoint Inhibitor Efficacy in NTRK1 Wild-type Non-Small Cell Lung Cancer	2.18
+LLC	36	20	PRJNA383546	SRR5457921	187612861	LLC1	C57BL/6	LLC1 cell line RNA-seq	Extra deep sequencing of GL261 and LLC1 murine cell lines for the purpose of fusion detection	2.63
+LLC	37	20	PRJNA1055148	SRR27307362	20242935	LL/2-Luc2	C57BL6j	MT2-5	Timp2 loss-of-function mutation and rTIMP2 treatment in murine lung cancer models: alteration of myeloid response and suppression of tumorigenesis	1.71
+LLC	38	20	PRJNA1466226	SRR38610421	325662694	Lewis Lung Carcinoma		LLC Ago2 knock-out tumor, biol. rep. 4	Ago2 loss restores sensitivity to immune checkpoint inhibitors in immunorefractory lung cancer [RNA-seq vivo]	1.61
+LLC	39	20	PRJNA1147282	SRR30215976	22313162	LLC		LLC cells, low3	Intratumoural microbiome-derived lipopolysaccharides contributes to non-small-cell lung cancer progression via activating TLR4-mTOR-NF-?B-IL-6 axis	2.19
+LLC	40	20	PRJNA1225676	SRR32397410	21873489	Lewis lung carcinoma (LLC)		LLC cells, PBS, 48 hours, rep 3	Inhalable liposomal delivery of osimertinib and DNA for treating primary and metastatic lung cancer	1.85
+LLC	41	20	PRJNA1162534	SRR30715954	50297484	LLC LeptoM		LLC LeptoM, Floating, R3	Transcriptomic profiling of freshly isolated mouse lung cancer LLC- and mouse breast cancer 4T1- derived leptomeningeal metastatic cancer cells from different anatomical locations [RNA-Seq]	1.04
+LLC	42	20	PRJNA888760	SRR21848054	22863496	LLC		LLC cells, BAY-876 (36h), rep3	Glut1 inhibitor BAY-876 and TNF treated LLC cells	2.17
+LLC	43	20	PRJNA745163	SRR15085158	23092955	LLC		LLC sgCtrl rep1	A customized synthetic gene circuit selectively engages an immune-related transcriptional program in p53-negative LLC cells	2.16
+B16	1	10	PRJNA1112319	SRR29092212	21268407	B16 Mouse melanoma	B16	siRNA MCUb	Role of mitochondrial calcium signaling in pigmentation.	2.09
+B16	2	10	PRJNA1147737	SRR30224808	29735089	B16		B16_NT_EpiJAK_rep3_RNA	Targeting Interferon-Driven Inflammatory Memory Prevents Epigenetic Evolution of Cancer Immunotherapy Resistance [9]	0.88
+B16	3	10	PRJNA554659	SRR9685614	20331578	B16-F1		WT B16-F1 Replicate #1	RNA-seq Analysis of Differential Gene Expression in Wild-type Versus FOXC2-deficient B16-F1 Melanomas	2.76
+B16	4	10	PRJNA613336	SRR11347420	50780330	B16-F1	C57BL/6	Model organism or animal sample from Mus musculus	Effect of treatment of Melanoma with SAM, Anti-PD-1 antibody and combination	1.16
+B16	5	10	PRJNA1371954	SRR36253993	20570505	B16 cells		B16 cells, shAD4-2, Replicate 3	Stress-induced ADGRL4 orchestrates tumor dormancy and relapse via Gas-YAP1 signaling and angiogenesis	1.96
+B16	6	10	PRJNA1077951	SRR28006385	43144281	B16-OVA		B16_gNC_2	The tumor intrinsic role of the m6A reader YTHDF2 in regulating immune evasion [bulk RNA-seq]	1.28
+B16	7	10	PRJNA631532	SRR11746754	16653456	B16-F1		B16-F1-1	RNA sequencing analysis of B16-F1, B16-F1R2 and B16-F1R2L	0.47
+B16	8	10	PRJNA1152985	SRR30454650	24545129	B16		Tumor cell sample from Mus musculus	Mus musculus Raw sequence reads	2.09
+B16	9	10	PRJNA886433	SRR21782609	38088167	B16		B16 cells, Blebbistatin treated, Parallel experiment 3	Promotion of Melanoma Cells' Proliferation by Cyclic Strain-ing through Regulatory Morphogenesis	3.37
+B16	10	10	PRJNA1478955	SRR39179012	27205648	B16_OVA		Mouse_24_aPD1_aCTLA4_m_inflix	Effect of combining certolizumab or infliximab to anti-PD-1 and anti-CTLA-4 to treat B16-Ova melanoma in vivo	1.56
+B16	11	10	PRJNA912648	SRR22750356	27260939	B16		B16_CX5461_rep3	Prospective isolation according to melanin pigment content of melanoma cells with heterogeneous potentials for disease propagation	1.3
+B16	12	10	PRJNA955121	SRR24189457	45545551	B16F0		B16F0_50DI_R2	Volumetric Swelling on Mus musculus Transcriptome	1.23
+B16	13	10	PRJNA1130440	SRR29665348	17954930	B16F1		B16-Ats1KO tumor 3, day 21	Effect of genetic modification of extracellular matrix-related genes on B16F1 melanoma progression	1.43
+B16	14	10	PRJNA934560	SRR23401144	97538809	B16		aOX40 treated B16 tumor, rep3	T cell immunotherapies trigger neutrophil activation to eliminate tumor antigen escape variants [bulk RNA-seq]	1.05
+B16	15	10	PRJNA847914	SRR19616440	30547958	B16N		B16N O1C44	Suppression of Ca2+ Signaling Enhances Melanoma Progression	0.39
+B16	16	10	PRJNA1496858	SRR39683581	21392710	B16		IL15_2	An engineered oncolytic parapoxvirus induces immunogenic tumor cell death and displays antitumor efficacy by enhancing T cell responses	2.03
+B16	17	10	PRJNA1348751	SRR35983990	22593092	B16 melanoma cell line	C57BL/6	WH-RNA-622-27-0901-0057-Ctrl1	Mus musculus Transcriptome or Gene expression	1.87
+B16	18	10	PRJNA955120	SRR24170405	37500445	B16F0		B16F0_4PEG_R2	Volumetric Compression on Mus musculus Transcriptome	1.23
+B16	19	10	PRJNA992210	SRR25181159	24530698	B16		B16_TdgTrp53_DKO2 stranded RNA-Seq	Synthetic essentiality of thymine DNA glycosylase in p53-deficient cancer [strand specific RNA-seq]	2.07
+B16	20	10	PRJNA868575	SRR21011680	26974679	B16		B16MT3	The effect of MIDRSMT on mouse melanoma B16 cell line.	1.58
+B16	21	10	PRJNA828250	SRR18825276	16969189	B16		B16 melanoma cells, IFNγR1KO 12	JAK inhibition selectively suppresses melanoma lacking IFN-? pathway	2.16
+B16	22	10	PRJNA1234189	SRR32636675	30225264	B16mhgp100		Vec22	Bulk RNA-seq analysis of molecular characteristics induced by Cr1l over-expression in B16mhgp100 subcutaneous implanted tumors	1.85
+B16	23	10	PRJNA478383	SRR7448392	57608284	B16F0	C57BL/6	Model organism or animal sample from Mus musculus	RNA sequencing of B16F0 syngeneic mouse tumor tissue with and without drug over time	2.13
+B16	24	10	PRJNA1369468	SRR36188492	18121970	B16-OVA	C57BL/6	Model organism or animal sample from Mus musculus	Dietary intervention through bacterial-derived butyrate elicits anti-tumor activity and increases anti-PD-1 response.	2.19
+B16	25	10	PRJNA1268430	SRR33724457	23513532	B16 melanoma cell line		STCO_5-3_S41	TGF-beta and IL-12 conversely orchestrate formation of CD103+ CD8 tumor-resident memory T cells to regulate response to therapeutic cancer vaccine [RNA-Seq]	1.65
+B16	26	10	PRJNA992087	SRR25179806	25837250	B16		B16_TdgTrp53Mavs_TKO2 RNA-Seq	Synthetic essentiality of thymine DNA glycosylase in p53-deficient cancer [RNA-seq]	2.17
+B16	27	10	PRJNA701459	SRR13691958	36127283	B16		Day_13_CD4_SuperP53_1	Increased expression of p53 with APR-246 (eprenetapopt) reprograms tumor-associated macrophages to promote the efficacy of immune checkpoint blockade	1.5
+B16	28	10	PRJNA1214537	SRR32106232	88699611	B16/F1		Model organism or animal sample from Mus musculus	Examination the impact of probiotic bacteria on the effectiveness of immunotherapy for melanoma.	1.57
+B16	29	10	PRJNA1193994	SRR31596380	39370721	B16		B16,RI,4	SFRP2+ CAFs Hinder Abscopal Effect from Combined Radiotherapy and Immunotherapy by Forming a Hostile Perivascular Niche [B16]	2.17
+B16	30	10	PRJNA258535	SRR1554465	69173227	B16		B16 epithelial bulk rep1	From mouse to humans: detecting preventing vaccination targets associated to melanoma cancer stem cells. Gene-level analysis: B16	1.42
+4T1	1	10	PRJNA1129487	SRR29639593	21539700	4T1		ADVTa1-3	Thymosin a1 reverses oncolytic adenovirus-induced M2 polarization of macrophages to improve antitumor immunity and therapeutic efficacy	1.8
+4T1	2	10	PRJNA1034552	SRR26627798	61848895	4T1 cell		4T1-LM-3	RGCC-mediated PLK1 activity drives breast cancer lung metastasis by phosphorylating AMPKa2 to activate oxidative phosphorylation and fatty acid oxidation	1.57
+4T1	3	10	PRJNA639217	SRR12009467	80398333	4T1 mouse bone marrow dendritic cells		BMDCs from female BALB/c mouse	Mus musculus isolate:BMDC Raw sequence reads	2.05
+4T1	4	10	PRJNA901151	SRR22269949	20749658	4T1		4T1 cells, Wee1 siRNA 3#	A nanounit strategy enhance Wee1 targeting potential by promoting ferroptosis sensitivity [I]	1.98
+4T1	5	10	PRJNA1365018	SRR36037914	44219618	4T1		4T1, Dox treated, bio rep 4	Intrinsic RB activation induces tumoral and stromal anti-tumor responses that limit triple-negative breast cancer [RNA-Seq]	2.18
+4T1	6	10	PRJNA1011904	SRR25871300	19389872	4T1		4T1, ShTAZ 3	TAZ facilitates breast tumor growth by promoting an immune-suppressive tumor microenvironment [in-vivo and in-vitro]	0.71
+4T1	7	10	PRJNA1103830	SRR28785733	79612772	4T1		day07_6GyIndo_05	Adjuvant COX inhibition augments STING signaling and cytolytic T cell infiltration in irradiated murine 4T1 TNBC tumors	1.4
+4T1	8	10	PRJNA905350	SRR22407594	73770115	4T1		no027	The rDNA antisense transcript PAPAS promotes lactogenic differentiation of mammary epithelial cells and suppresses breast cancer	0.79
+4T1	9	10	PRJNA1053299	SRR27223089	89412354	4T1		9_Nat10_KO_c43_3_S9	NAT10 promotes cancer metastasis by modulating p300/CBP activity through chromatin-associated tRNA [RNA-seq]	0.68
+4T1	10	10	PRJNA504830	SRR8179277	23226078	4T1 cells		WT rep1	Gene expression profiling of control and Carmil3-deficient 4T1 cells	2.34
+4T1	11	10	PRJNA836939	SRR19159840	21809517	4T1		4T1 Myosin 1e WT Pool 3	Transcriptomic Profiling of Myosin 1e WT and KO 4T1 Cell Pools	1.04
+4T1	12	10	PRJNA1234181	SRR32636574	21108657	4T1		NPs@GEM/DLV+NIR3	Controlled pyroptosis of engineered macrophages enables in situ biphasic antitumor via the release of oncolytic bacteria and inflammatory signals	1.86
+4T1	13	10	PRJNA1378833	SRR36395498	33734459	4T1		NSG3GFP	A Glucocorticoid-Fas axis controls immune evasion during metastatic seeding [RNAseq_4T1-GFP]	2.46
+4T1	14	10	PRJNA647117	SRR12263082	20221275	4T1		4T1_Ctrl1	RNA-seq after CD95 gene knockout in 4T1 cells	2.28
+4T1	15	10	PRJNA1286157	SRR34370263	24609354	4T1	BALB/c	Model organism or animal sample from Mus musculus	RNAseq of 4T1 cells after nanoparticle-mediated photodynamic therapy	2.17
+4T1	16	10	PRJNA178237	SRR606313	15802408	4T1	BALB/cfC3H	Vector 1 RNA-Seq	Differential expression in Wn5a and vector transduced 4T1 cells. [RNA-Seq]	1.46
+4T1	17	10	PRJNA1257810	SRR33397409	36207240	4T1		4T1-Bortezmib+AMD3100 bio rep 3	Augment proteasome inhibitor efficacy activates CD8+ T cell-mediated antitumor immunity in breast cancer	2.13
+4T1	18	10	PRJNA1066759	SRR27646836	31112468	4T1		4T1 tumor cells, uniSTING mRNA, Preparation 2	Universal STING Mimic Boosts Antitumour Immunity via Preferential Activation of Tumour Control Signalling Pathways	1.74
+4T1	19	10	PRJNA864795	SRR20731563	22781949	4T1		4T1-KO-3	Inhibiting tumor cell-intrinsic UBA6 by inosine augments tumor immunogenicity	2.21
+4T1	20	10	PRJNA263393	SRR1608406	15590945	4T1		shRNA 66708 Replicate A_1	shRNA off target analysis via RNAseq	1.01
+4T1	21	10	PRJNA1467599	SRR38681831	31807583	4T1		TNBC 4T1-Tumor s.q. xenografted in mice, HumCD276-Dm1/IMQ trt group, sample 2	Transcriptomic Profiling of CD276-Targeted Antibody–Drug Conjugates Reveals Conserved Programs of Cytotoxicity and Immune Activation [RNA-Seq]	2.01
+4T1	22	10	PRJNA1063716	SRR27500427	25873318	4T1		shYap-2-rep3	Hippo signaling-controlled MHC-I antigen processing and presentation pathway potentiates antitumor immunity	1.74
+4T1	23	10	PRJNA1139250	SRR29935906	23662990	4T1-537		MT-PHEN-4	Complex I Inhibition combined with TLR Activation in the Breast Tumor Microenvironment Educates Cytotoxic Neutrophils [bulk RNA-seq]	0.76
+4T1	24	10	PRJDB45476	DRR1266028	23424891	4T1	missing	4T1_Control-1 (SAMC7671331)	Transcriptomic profiling of ITGB2-knockdown breast cancer cells (4T1) with or without radiotherapy (PRJCA063349)	2.88
+4T1	25	10	PRJNA704690	SRR13797116	22517750	4T1		4T1_P1	Quantitative Analysis of the Transcriptomes of Tyro3- overexpressed and knocked out cell lines	2.07
+4T1	26	10	PRJNA725264	SRR14327719	23490427	4T1		RNA-Seq_Scr-LNA_1	Nucleolin HITS-CLIP, RNA-Seq and Ribo-Seq upon inhibition of 5'-tRFCys	1.22
+4T1	27	10	PRJNA993232	SRR25223200	39385806	4T1		4T1 shHSF1 Rep3	HSF1 excludes CD8+ T cells from breast tumors via suppression of CCL5 [4T1]	1.27
+4T1	28	10	PRJNA1469464	SRR38799405	36712693	4T1		sgArg3-3	Expression changes associated with CPT1A or ARG2 loss in breast cancer cells	2.16
+4T1	29	10	PRJNA1079687	SRR28065649	20252689	4T1 cell lines		4T1 cell lines, control_3, low adherence culture	Hypoxia stimulates CTC-platelet cluster formation to promote breast cancer metastasis	1.69
+4T1	30	10	PRJNA647186	SRR12264735	46662318	4T1		NSG_4T1-Par	CD95 suppresses immune infiltration in a model of triple negative breast cancer	1.49
+Pan02	1	10	PRJNA1368828	SRR36180810	17744567	Panc02		CRFR1-KO-2	Mast cell CRFR1 contributes to pancreatic cancer pain via MAPK/SPHK1 signaling	1.47
+Pan02	2	10	PRJNA1401817	SRR36790741	26100546	Panc02		RNA-seq of Panc02 cells H2O2-treated (test0	Oxidative Stress-Induced Immunogenic Cell Death Enhances Whole-Cell Vaccine Efficacy in a Syngeneic Pancreatic Cancer Model	1.96
+Pan02	3	10	PRJNA1121207	SRR29317219	38616541	Panc02		3D KO_rep3	Cancer-intrinsic Cxcl5 orchestrates global metabolic reprogramming of three dimensional cancers by upregulating Hif1a and Myc expression	1.46
+Pan02	4	10	PRJNA852083	SRR19793636	18062750	Pan02	C57BL/6	Pan02 whole tumor, TGFb-vaccine, mouse 3 [Tumor_27]	Changes in gene expression in Pan02 tumors after TGFb-derived peptide vaccination	0.91
+Pan02	5	10	PRJNA1226923	SRR32453878	30356814	PANC02		PANC02 cell, shSrebf1-3	Lipid metabolism reprograming by SREBP1-PCSK9 targeting sensitizes pancreatic cancer to immunochemotherapy	1.71
+Pan02	6	10	PRJNA1073838	SRR27885917	24228569	Panc02		WT-HFD5, Wild type group	Annexin-A1-mediated regulation of the efferocytosis in tumor-associated macrophage promotes anti-tumor immune response by activating the cGAS/STING pathway in pancreatic cancer	1.7
+Pan02	7	10	PRJNA807315	SRR18038543	58487771	Panc02	C57BL/6J	Panc02_sgCda_4	Nucleotide metabolism in cancer cells fuels a UDP-driven macrophage cross-talk promoting immunosuppression and immunotherapy resistance [RNAseq_Panc02_sgNT_sgCda_invitro]	0.35
+Pan02	8	10	PRJNA1093055	SRR28491929	22387923	Panc02		Panc02 cell, treated with TNFa-3	Targeting plasticity in the pyrimidine synthesis pathway potentiates macrophage-mediated phagocytosis in pancreatic cancer models	2.29
+Pan02	9	10	PRJDB43438	DRR1246583	26047117	Panc02	missing	Panc02 (SAMC3735205)	Targeting MSLN enhances neoantigen vaccine-induced antitumor immune response in preclinical orthotopic pancreatic cancer mouse models (PRJCA026114)	2.12
+Pan02	10	10	PRJNA1332167	SRR35533819	25565514	Pan02	Pan02 cells	PLGA/ES-Cu-2	Engineered bacterial cytoplasmic membranes synergistic delivery of copper complexes induces cuproptosis in pancreatic carcinoma and enhances anti-tumor immunotherapy	2.08
+Pan02	11	10	PRJNA1043702	SRR26906085	38103729	Panc02		Panc02, CRISPR 1G2 rep3	The effect of depletion of VPAC2 on gene expression in Panc02 Pancreatic Ductal Adenocarcinoma cell line	1.72
+Pan02	12	10	PRJNA1096817	SRR28572583	29097359	Pan02		Tumor_36, TGFb_vacc	Gene expression in Pan02 tumors from mice that were either untreated, treated with a TGFb vaccine, with an anti-IL-6R blocking antibody or the combination of the TGFb vaccine and an anti-IL-6R blocking antibody	0.96
+Pan02	13	10	PRJNA865285	SRR20751608	37278459	Panc02		KO SEN 4	The efficacy of chemotherapy is limited by intratumoral senescent cells that persist through the upregulation of PD-L2	0.65
+Pan02	14	10	PRJNA875646	SRR21386348	21745619	Pan02	C57BL/6	Pan02 whole tumor, Arg2-derived peptide vaccine, mouse 3 [Tumor_7]	Arg2-derived peptide vaccine-induced changes in gene expression in Pan02 tumors	0.91
+Pan02	15	10	PRJNA1288487	SRR34428797	31229224	Pan02		WT cell 3	RNA-Seq of AhR knockout and wildtype Pan02 cells	1.26
+Hepa1-6	1	10	PRJNA782911	SRR18287794	32635591	Hepa 1-6		H_Hepal_6_3: Hepa 1-6_3	mRNA-seq analysis of mouse hepatocellular carcinoma cell lines	1.98
+Hepa1-6	2	10	PRJNA939138	SRR23635647	33727082	Hepa 1-6		Mock treated Pcsk9 treated Hepa 1-6 Pcsk9tdTomato cells, replicate 3	Durable and efficient gene silencing in vivo by hit-and-run epigenome editing [RNA-seq]	2.08
+Hepa1-6	3	10	PRJNA796602	SRR17587972	34131755	Hepa1-6 cells	C57BL/6	Hepa1-6 cells, 50T_50a_5_16	Next Generation Sequencing Facilitates Quantitative Analysis of Hepa1-6 cells treated with 50 µM TMAO and 50ng/ml TNF-a Transcriptomes	2.15
+Hepa1-6	4	10	PRJNA1102298	SRR28743366	31326603	Hepa1-6		WT3	MATR3 Promotes Liver Cancer Progression by Suppressing DHX58–Mediated Type I Interferon Response	2.1
+Hepa1-6	5	10	PRJNA739730	SRR14872597	35906339	hepa1-6		si_5-4 days – 1	mRNA-seq data for DDX3 knockdown in murine hepatocytes in vivo and in vitro	0.49
+Hepa1-6	6	10	PRJNA743328	SRR15030897	41364969	Hepa1-6		C rep1	Next Generation Sequencing samples from mouse liver tumor	2.0
+Hepa1-6	7	10	PRJNA1310462	SRR35129235	21503723	HepA 1-6		EV3_M	Chimeric Antigen Receptor-Macrophage Extracellular Vesicles Reprogram Immune Microenvironment for Cancer Therapy.	1.13
+Hepa1-6	8	10	PRJNA1141173	SRR30015461	39610110	Hepa1-6 cells		Hepa1-6 cells P-Por-Os+US-3	Synergistic Ultrasound-Activable Artificial Enzyme and Precision Gene Therapy to Suppress Redox Homeostasis and Malignant Phenotypes for Controllably Combacting Hepatocellular Carcinoma	2.13
+Hepa1-6	9	10	PRJNA1271434	SRR33805276	23662202	Hepa 1-6		Hepa 1-6 cell, WT3	G9a Epigenetically Suppresses CXCL10 Expression and Inhibits Anti-tumor Immunity in Hepatocellular Carcinoma	2.14
+Hepa1-6	10	10	PRJNA1136401	SRR29841131	45550366	Hepa1-6 cell		WT + anti-PD1 plus anti-CTLA4 (5)	Investigate the role of B cell in response to anti-PD1 + anti-CTLA in hepatocellular carcinoma	1.53
+Hepa1-6	11	10	PRJNA344980	SRR4309628	33244325	Hepa1-6		Control rep1	Dietary interventions modulate global non-coding RNA expression: a role for microRNA-chromatin-mRNA crosstalk [Chd1KD_mRNA]	2.01
+Hepa1-6	12	10	PRJNA970660	SRR24476314	22360593	Hepa1-6		Hepa1-6 cells, IK_5	Differences in gene expression of liver cancer cells after co-culture with activated CD8+ T cells in vitro	2.03
+Hepa1-6	13	10	PRJNA1228118	SRR32484779	25090147	Hepa1-6		Hepa1-6, sgNcor1-2-rep3	Noncanonical role of NCOR1 as a facilitator of DNA mismatch repair and its deficiency sensitizes cancers to immune checkpoint blockade therapy	2.15
+Hepa1-6	14	10	PRJNA704277	SRR13768436	34716347	HepA1-6		Control 1	PHAROH lncRNA regulates c-Myc translation in hepatocellular carcinoma via sequestering TIAR	0.61
+Hepa1-6	15	10	PRJNA1051652	SRR27190516	39306755	Hepa1-6		Hepa1-6 cells: siERRa+siHCFC1 (96h, 200nM) rep3	Identification of a chromatin-bound ERRa interactome network in mouse liver [RNA-Seq]	1.72
+Hepa1-6	16	10	PRJNA1162866	SRR30725124	22168390	Hepa 1-6		Hepa 1-6 cell, Sms-OE-2, rep 3	Spermine Synthase Engages in Macrophages M2 polarization to Sabotage Antitumor Immunity in Hepatocellular Carcinoma (Hepa 1-6 cell)	1.94
+Hepa1-6	17	10	PRJNA1438049	SRR37642799	24543407	Hepa1-6		Hepa1-6, Eef1d exon 5 KO clone #3, RNA-seq, replicate 2	The ER Anchoring and Abundance of the EEF1B Complex is Affected by Tissue Specific Alternative EEF1D Spicing	2.52
+Hepa1-6	18	10	PRJNA1077248	SRR27987376	33458833	Hepa 1-6		Hepa1-6 cells, sgYthdf1 Replicate 3	USP5 stabilizes YTHDF1 to control cancer immune surveillance through mTORC1-mediated phosphorylation	2.22
+Hepa1-6	19	10	PRJNA1176550	SRR31093922	24240866	hepa1-6		hepa1-6-soat1-ko-3	SOAT1 knockout enhances sensitivity of liver cancer cells to T cell-based immunotherapy [RNA-seq]	2.01
+Hepa1-6	20	10	PRJNA1273879	SRR33927661	25405954	Hepa1-6		Mouse cell, cellSp_713_EE_3, rep 3	mRNA-Engineered CRISPR-Cas Epigenetic Editors Enable Durable and Efficient Gene Silencing in Vivo [RNA-seq]	1.87
+Hepa1-6	21	10	PRJNA992494	SRR25194761	29705400	Hepa1-6		crRaf1_crPkm2_rep3	Rapid CRISPR/Cas12a-based dual-crRNA library screening in high fidelity reveals novel genetic interactions during hepatocarcinogenesis [RNA-Seq]	2.06
+Hepa1-6	22	10	PRJNA981190	SRR24871115	21723831	hepa1-6		ad-egfp4	Hepatic Dyrk1b regulates whole body glucose homeostasis	2.01
+Hepa1-6	23	10	PRJNA1164291	SRR30774551	21774162	Hepa1-6		RNAseq, Hepa16, dTAG-NEG, pos, rep3	KANSL3 directs transcriptional programs essential for hepatic metabolism and differentiation [RNA-seq]	0.97
+Hepa1-6	24	10	PRJNA1082794	SRR29079122	24021403	hepa1-6		hepa16_shcontrol	Individual RNA-seq for different prostate cancer cells and Lucap35CR PDX treated by SR8278,JQ1,AZD5153,ENZ or by FOXA1 and NR1D1 gene knockdown or NR1D1 overexpression.	2.56
+Hepa1-6	25	10	PRJNA1068985	SRR27723466	24198797	Hepa1-6		Hp16_shSet-2	Expression changes in Setdb1-knockdown with shRNA in Hepa1-6 cells, a mouse hepatocellular carcinoma line	3.46
+Hepa1-6	26	10	PRJNA1005918	SRR25654858	20180625	Hepa 1-6		Mock treated Pcsk9 treated Hepa 1-6 Pcsk9tdTomato cells, replicate 2	Durable and efficient gene silencing in vivo by hit-and-run epigenome editing [RNAseq_2]	1.61
+Hepa1-6	27	10	PRJNA1046448	SRR26984731	17326516	Hepa1-6		KO2	ACVR2A attenuation impacts lactate production and hyperglycolytic conditions attracting regulatory T cells in hepatocellular carcinoma	3.68
+Hepa1-6	28	10	PRJNA994488	SRR25259939	35741147	hepa1-6		hapa1-6 cell Raf_knockdown by HieffNGS kit repeat2	high efficiency and multiplexable Strand specificity RNA sequencing by Double Adapter Directional Capture	1.62
+Hepa1-6	29	10	PRJNA734029	SRR14695310	23121349	Hepa1-6		Cont_Veh	Molecular mechanism of hyperprogression induced by CCND1/FGF3/FGF4/FGF19 co-amplification	2.02
+Hepa1-6	30	10	PRJNA554562	SRR9680605	39029910	Hepa1-6		Hepa1-6 Luc 1	Crebl2 regulates cell metabolism in muscle and liver cells (Hepa RNA-seq)	0.57
+EMT6	1	10	PRJNA1211535	SRR32023493	25914672	EMT6 cells		EMT6 cells, shISG20, 1% O2 (biol rep 3)	Effect of depletion of ISG20 on gene expression in EMT6 mouse breast cancer cells with RNA-Seq.	0.93
+EMT6	2	10	PRJNA954395	SRR24134724	26323481	EMT6		JQPD_C2_3L_L	Combination therapies to improve the efficacy of immunotherapy in triple-negative breast cancer [RNA-seq]	1.23
+EMT6	3	10	PRJNA814732	SRR18294360	15251089	EMT6.5		EMT6.5 monocultured	PHGDH heterogeneity potentiates cancer cell dissemination and metastasis	0.56
+EMT6	4	10	PRJNA1164192	SRR30771521	27189160	EMT6		G1-tumor-8h-6-1	Oral ENPP1 inhibitor designed using generative AI as next generation STING modulator for solid tumors	2.12
+EMT6	5	10	PRJNA1195602	SRR31663775	21864333	EMT6		EMT6_KO_3	Effect of depletion NEDD4 on gene expression on 4T1 and EMT6 tumor cells	2.14
+EMT6	6	10	PRJNA478198	SRR7441591	37354367	EMT6	BALB/c	Model organism or animal sample from Mus musculus	RNA sequencing of EMT6 syngeneic mouse tumor tissue with and without drug over time	2.49
+EMT6	7	10	PRJNA1204203	SRR31850653	20910022	EMT6	BALB/c	EMT6-666-B_R1	MTAP deficiency confers resistance to cytosolic nucleic acid sensing and STING agonists	1.89
+EMT6	8	10	PRJNA1472799	SRR38913594	22419901	EMT6	BALB/c	EMT6_OVM18_3	Bulk RNA-seq of RM1 and EMT6 tumor models treated with PBS, OVM, or OVM18	3.82
+EMT6	9	10	PRJNA896994	SRR22148700	34447117	EMT6		EMT6, PFKFB4-KO, biol rep 3	Effects of PFKFB4 deletion on transcriptional reprogramming in breast cancer cells	0.73
+EMT6	10	10	PRJNA1237281	SRR32735411	28631947	EMT6		EMT6 primary tumor 3	Tractable mouse TNBC models capture the heterogeneous tumor immune microenvironment and adaptation to PD-L1 blockade	2.05
+liver	1	5	PRJNA839389	SRR19270843	24608545	Liver	C57BL/6	Prj161-L3-54	Dioxin-elicited decrease in cobalamin redirects hepatic propionyl-CoA metabolism to the ß–oxidation-like pathway resulting in acrylyl-CoA conjugate accumulation	2.1
+liver	2	5	PRJNA638976	SRR12000279	30746378	Liver	C57BL/6J	CCl4_C57BL_6J	The Genetic Architecture of CCl4-induced Liver Fibrosis in Mice	1.72
+liver	3	5	PRJNA175044	SRR567654	228873212	liver	C57BL/6J	liver, E10.5	RNA-Seq profiling unveils a non-canonical Wnt signalling signature in pancreas versus liver fate decision	1.22
+liver	4	5	PRJNA819274	SRR18461376	38521417	liver	C57BL/6	N1014M-4 [lncRNA-seq]	Long non-coding RNA profiling of Simple steatosis and Non-alcoholic steatohepatitis in the liver of mice	2.03
+liver	5	5	PRJNA1027791	SRR26377698	17584328	liver	C57BL/6J	Insulin-resistant mouse liver 3, HFD-12w group	Hepatic tissue expression profiles of insulin-sensitive obese mice, insulin-resistant mice and control mice	1.66
+liver	6	5	PRJNA1003945	SRR25591125	31069008	liver	C57BL/6NJ	Model organism or animal sample from Mus musculus	AAV-mediated hepatic expression of SLC30A10 and the Thr95Ile variant attenuates manganese excess and other phenotypes in Slc30a10-deficient mice	0.43
+liver	7	5	PRJNA664278	SRR12686589	27990949	liver	C57BL/6J	Model organism or animal sample from Mus musculus	The effect of maternal protein restriction diet on liver enhancer activity in the early life of male mice offspring	1.63
+liver	8	5	PRJNA157199	SRR449382	15836013	Liver	C57BL/6	RNASeq_Mouse_Liver_Rep2_ZT6	Nascent-Seq Reveals Novel Features of Mouse Circadian Transcriptional Regulation [RNA-Seq]	0.66
+liver	9	5	PRJNA524823	SRR8995991	21028260	Liver	C57BL/6	LPS 25mg//kg -3	The Wnt pathway inhibitor, LGK974 has suppressive effects for LPS-induced endotoxemia	0.66
+liver	10	5	PRJNA484896	SRR7652734	18426569	liver	C57BL/6	Liver-Control rep1	Transcriptome profiling reveal the effect of Sutent in the mice adipose tissues and livers	2.37
+liver	11	5	PRJNA371563	SRR5234778	32488422	Liver	C57BL/6	ELPDC_1-1	RNAseq of liver dendritic cells targeted with empty liposomes or curcumin liposomes	1.42
+liver	12	5	PRJNA1046086	SRR26969955	23138715	Liver	C57BL/6J	WT6-1	Hepatic oxylipin profiles in mouse models of Wilson disease: new insights into early hepatic manifestations.	2.09
+liver	13	5	PRJNA687670	SRR13302081	16617085	Liver	C57BL/6J	FXR_KO_HFD_XN_Rep_1	Xanthohumol ameliorates diet-induced liver dysfunction via farnesoid X receptor-dependent and independent signaling	0.72
+liver	14	5	PRJNA809741	SRR18117726	47742319	Liver	C57BL/6	RNA-seq Liver Refed Foxk1KO6	Next-generation sequencing reveals the regulatory mechanism of transcription factor Foxk1 in the liver (RNA-seq)	0.74
+liver	15	5	PRJNA914313	SRR22829736	26339654	Liver	C57BL/6J	Liver AAV8-H1-shRNA Gpnmb 3	Effect of Activin A and Gpnmb on gene expression in NAFLD/NASH liver in C57BL/6J mice and gene expression change in C57BL/6J mice fed on sugar water-NAFLD/NASH diet compared with standard chow diet	1.69
+spleen	1	5	PRJNA714781	SRR14056704	17844916	Spleen	C57BL/6J	Model organism or animal sample from Mus musculus	Mus musculus strain:C57BL/6J Transcriptome or Gene expression	1.59
+spleen	2	5	PRJNA780589	SRR16952991	42020027	Spleen	C57BL/6	IMQSPL1	D-mannose suppressed ?d T cells and alleviated murine psoriasis.	2.15
+spleen	3	5	PRJDB14609	DRR414666	34516159	Spleen	C57BL/6	EM_HBZ_4to6m_9	Gene expression profiling of CD4+ T cell subset from CARD11(E626K)CD4-Cre, HBZ Tg, and the compound mice.	0.64
+spleen	4	5	PRJNA639133	SRR12004833	31532648	Spleen	C57BL/6	RNA_pMIG_P14_Cl13_D7_StemLike_1	BACH2 Establishes the Transcriptional and Epigenetic Programs of Stem-Like CD8 T cells	0.49
+spleen	5	5	PRJNA787083	SRR17166891	28935210	Spleen, lymph node	C57BL/6J	Stimulated Het rep3	ATF7ip targets transposable elements for H3K9me3 deposition to modify CD8+ T cell effector and memory responses	2.12
+spleen	6	5	PRJNA980208	SRR24833258	21832920	Spleen	C57BL/6	Spleen_PMN-MDSC_BCG2_Day3	BCG vaccination reprograms the function of myeloid cells and aggravates necrotizing enterocolitis in neonates	1.67
+spleen	7	5	PRJNA785161	SRR17085074	129517478	spleen	C57BL/6	Spleen control [SP_CTR]	Gene expression in secondary lymphoid organ stromal cell populations of Cxcr4WHIM/+ mice [SLO]	0.0
+spleen	8	5	PRJNA880517	SRR21562313	21605579	spleen	C57BL/6	WT4_F_Td2	Impaired dynamic X-chromosome inactivation maintenance in T lymphocytes is a feature of spontaneous lupus in female mice that is exacerbated in female-biased disease models	0.69
+spleen	9	5	PRJNA806034	SRR17988549	46790950	Spleen	C57BL/6	Spleen_Megakaryocyte plus sepsis_3	RNA-sequencing of bone marrow and splenic megakaryocytes during homeostasis and sepsis	0.67
+spleen	10	5	PRJNA987680	SRR25031086	20826228	mouse spleen CD4+ T cells	C57BL/6	15wt-th17	Histone methyltransferase Setd2 mitigates T cell-mediated autoimmunity by targeting Lpcat4-mediated phospholipid remodeling [I]	2.23
+spleen	11	5	PRJNA311746	SRR3162904	38014051	Spleen	C57BL/6	RNASeq d5 invitro WT-Stim rep1	BACH2 regulates CD8+ T cell differentiation by controlling access of AP-1 factors to enhancers	1.15
+spleen	12	5	PRJNA815954	SRR18322376	102189035	Spleen	C57BL/6	Spleen Lane 2	TRANSITIONAL DENDRITIC CELLS ARE DISTINCT FROM CONVENTIONAL DC2 PRECURSORS AND MEDIATE PRO-INFLAMMATORY ANTIVIRAL RESPONSES	0.58
+spleen	13	5	PRJNA816977	SRR18355040	15709413	Spleen	C57BL/6J	WT CD3+CD28 Activated Replicate 1 [WT_CD3_CD28_1]	CD47 regulates the immunodynamics of CD8+ T cells	2.26
+spleen	14	5	PRJNA449062	SRR6955434	53982910	Spleen	C57BL/6	WT rep1	Clever-1 controls site-specific interactions between vasculature and lymphocytes in mouse and human spleen	0.44
+spleen	15	5	PRJNA852291	SRR19820426	31282077	spleen	C57BL/6	DNT cells, IL-33-3	IL-33 function on CD4-CD8- double negative T cells in vitro	2.07
+spleen	16	5	PRJNA413658	SRR6148725	25210535	spleen	C57BL/6	Naive CD4_2	Quantitative Transcriptome Analysis of T cells stimulated with STING ligands	0.55
+spleen	17	5	PRJNA780492	SRR16947386	26504898	spleen	C57BL/6	Wild_type_3 S15	RNA-sequencing of wild-type and IRF4-deficient splenic cDC2s	0.44
+spleen	18	5	PRJNA869093	SRR21026530	38474660	Spleen	C57BL/6J	Model organism or animal sample from Mus musculus	Deletion/inhibition of of PTPN1 and PTPN2 in mouse CD8 T cells	1.4
+spleen	19	5	PRJNA431601	SRR6511816	58117046	spleen	C57BL/6	M006	HOXA9 cooperates with activated JAK/STAT signaling to drive leukemia development	0.43
+spleen	20	5	PRJNA843316	SRR19435678	19588928	Spleen	C57BL/6	Heterozygous Rep 3	Regulation of erythropoiesis in the spleen by Desert Hedgehog (Dhh)	0.76
+spleen	21	5	PRJNA1072734	SRR27848406	15625003	Spleen	C57BL/6N	SP_D14_4xStress	Chronic Stress Alters Lipid Mediator Profiles Associated with Immune-Related Gene Expressions in Mouse Bone Marrow and Spleen	1.63
+spleen	22	5	PRJNA1526051	SRR40580135	24290794	spleen	C57BL/6J	Model organism or animal sample from Mus musculus	Transcriptomic profiling of primary mouse B cells stimulated with MVHB4 or Pam2CSK4	2.16
+spleen	23	5	PRJNA746961	SRR15150310	16351474	Spleen	C57BL6	MZ_B.IC.1	Transcriptomic analyis follicular and marginal zone B ells after in vivo Notch2 blockade.	0.67
+spleen	24	5	PRJNA298695	SRR2646827	40745694	Spleen	C57BL/6	TMRM Low	Mitochondrial Membrane Potential Identifies Cells with Enhanced Stemness for Cellular Therapy	0.68
+spleen	25	5	PRJNA859190	SRR20242197	21750868	spleen	C57BL/6J	KO2	H3K36 methyltransferase NSD1 is essential for normal B1 and B2 cell development and germinal center formation	1.92
+spleen	26	5	PRJNA203543	SRR862902	31728186	spleen	C57BL/6	Spleen	Somatic piRNAs in the adult mouse	0.45
+spleen	27	5	PRJNA694093	SRR13508025	45610438	spleen	C57BL/6	BO3_large	c-Myc drives age-related cell size increase and clonal expansion of B cells culminating in B cell lymphoma	1.32
+spleen	28	5	PRJNA497244	SRR8069697	29099926	Spleen	C57BL/6	EKO1	RNA-seq analysis of the effects of E4BP4 in Tfh cells	2.09
+spleen	29	5	PRJNA471054	SRR7153137	76114823	spleen and lymph nodes	C57BL/6	SPLN-Plus-2-2	Transcriptome analysis of IFN? producing and non-producing CD4 T cells during chronic intestinal inflammation.	1.53
+spleen	30	5	PRJNA889044	SRR21854421	45690178	Spleen	C57BL/6	bulkRNA_Th1_D7_Ifng(70)CTCFdel_F_KO3	Selective requirement of 3D genomic organization for the Mdm1-Il22-Ifng locus regulation in initial Th1 cell lineage specification and differentiation	0.4
+spleen	31	5	PRJNA498574	SRR8105996	37427603	Spleen	C57BL/6	WT5	Identification of a T cell lymphoma in plkcGAPDH transgénic mice (RNA-Seq)	1.27
+spleen	32	5	PRJNA414132	SRR6166600	28650923	Spleen <FMA:7196>	C57BL/6	Spl Tem 2	The white adipose tissue is a hub for memory T cells and promotes memory responses	1.44
+spleen	33	5	PRJNA780404	SRR16946378	54696787	spleen	C57BL/6	IL-15Tg WT 1	Xbp1s controls IL-15-mediated natural killer cell survival and function by regulating Pim2 and Tbet	0.74
+spleen	34	5	PRJNA827758	SRR18790345	33224957	Spleen	C57BL/6	Neonatal B cells_7h culture_anti-IgM stimulated_rep3	Next Generation Sequencing analysis of BCR-induced gene expression in adult and neonatal splenic B cells	2.02
+spleen	35	5	PRJNA299255	SRR2731551	18767438	spleen	C57BL/6N	wild-type, replicate 1	Activating Mutation in STAT5 Is Sufficient To Drive PTCL peripheral T-Cell Lymphoma (PTCL)	0.65
+spleen	36	5	PRJNA279169	SRR1924573	64808567	Spleen	C57BL/6	N rep1	Precocious Interleukin 21 expression in naïve mice defines a novel stage of T-follicular helper cell development	1.17
+spleen	37	5	PRJNA397010	SRR5892374	39719603	spleen	C57BL/6	M401S-DMSO	Cooperation between TLX1 and the NUP214-ABL1/STAT5 signaling in T-cell acute lymphoblastic leukemia	2.21
+spleen	38	5	PRJNA357369	SRR5110015	39535738	Spleen	C57BL/6	WT pTreg rep1	Gene expression profile of regulatory T cell (Treg) subsets from CD28-deficient mouse	0.7
+spleen	39	5	PRJNA636744	SRR11907302	21792040	spleen	C57BL/6	WT_1	Transcriptional profile of Smad4-deficient CTLs is similar to TRM	2.58
+spleen	40	5	PRJNA662098	SRR12604690	15001632	Spleen and Lymph node	C57BL/6	RNA-seq_Treg_DOHH_WT_1	Polyamine metabolism regulates the T cell epigenome through hypusination [RNA-seq]	0.7
+spleen	41	5	PRJNA395013	SRR5839735	22840956	Spleen	C57BL/6	Ly6chiF4/80lo subsets from Normal Spleen	Next Generation Sequencing Facilitates Quantitative Analysis of Splenic Macrophage Subpopulations identified by Ly6c and F4/80 Transcriptomes in mouse T cell acute lymphoblastic leukemia	0.47
+spleen	42	5	PRJNA561166	SRR10005675	95408747	spleen	C57BL/6	KR_TS_016: iLMP1 day 6	RNA-expression profiling of mouse B cells coexpressing LMP1 with EBNA3A, Rel or Ebf1 in vitro	1.32
+spleen	43	5	PRJNA747838	SRR15184016	44734219	spleen	C57BL/6	Model organism or animal sample from Mus musculus	RNA sequencing in TH17 cells and modified TH17 cells	1.42
+spleen	44	5	PRJNA1011893	SRR25871260	16774495	spleen	C57BL/6	WT_iso2	CD40L modulates CD4+ T cell polarization and activation through the binding of Receptor for Activated C Kinase 1	1.68
+spleen	45	5	PRJNA950973	SRR24036863	65343165	Spleen	C57BL/6	RNA Tfh10 Old Rep 2	An atlas of gene regulatory networks for T memory cells in youth and old age [RNA-seq]	0.85
+spleen	46	5	PRJNA1070442	SRR28111272	41648790	Spleen	C57BL/6J	WT, sample 16, RNA-seq	Mice with increased T cell responsiveness develop obesity	1.7
+spleen	47	5	PRJNA232803	SRR1068203	120681833	spleen	C57BL6	Sample from Mus musculus	Global splicing analysis of hnRNPLL regulated transcripts measured by RNA-seq in mouse T cells	1.51
+spleen	48	5	PRJNA309451	SRR3112404	25931734	spleen	C57BL/6	3077-SH-1_WT1_GC	HDAC3 modulates enhancer activity to regulate terminal B cell differentiation	0.72
+spleen	49	5	PRJNA685792	SRR13260227	40233825	spleen + LN	C57BL/6	DMSO rep1	RNAseq Analysis CD4+ T cells response to isoalloLCA treatment in vitro	0.65
+spleen	50	5	PRJNA802811	SRR17863365	404038737	bone marrow and spleen	C57BL/6	mouse_expt_arms_1_2_3_4_5_tcr	Combination therapy with nilotinib and PDL1 blockade reverses CD4 T cell dysfunction and prevents relapse in acute B cell leukemia	1.98
+spleen	51	5	PRJNA545234	SRR9141202	57260331	Spleen and Lymph Node	C57BL/6	RNA_Treg_Tfam_Ctrl_R1	Predominant Requirement of Mitochondrial Transcriptional Factor A in Tissue-resident Regulatory T cell Maintenance and Function	0.48
+spleen	52	5	PRJNA641573	SRR12080438	23867180	spleen and lymph nodes	C57BL/6	WT1	Expression data from WT and BFAR-deficient naïve CD4+ T cells stimulated in Th9 differentiation condition for 3 days	0.7
+spleen	53	5	PRJNA746283	SRR15123011	15038792	Spleen	C57BL/6	B.fo.IL7.Sp#3	ImmGen cytokines: Signatures of “common ?-chain” family cytokines	0.68
+spleen	54	5	PRJNA430875	SRR6497102	21059991	tumor stage -spleen	C57BL/6	Control_replicate1	Next Generation Sequencing Facilitates Quantitative Analysis of Ter cells Transcriptomes	2.46
+spleen	55	5	PRJNA515251	SRR8443638	26938852	spleen	C57BL/6	Lib_01_CXCR3_p	Effector differentiation potential determined at the level of human CD8+ naïve T cell subsets [RNA-Seq]	0.65
+spleen	56	5	PRJNA1046395	SRR26979490	24474875	Spleen	C57BL/6	CD8_GSK_rep3	RNA-seq analysis of gene expression regulated by LSD1 in CD8+ T cells	1.67
+spleen	57	5	PRJNA1225121	SRR32378607	30471041	Spleen	C57BL/6	OB12_B1S	A pathogenic CD4 T cell phenotype in experimental uveitis shares common features with other immune mediated inflammatory diseases	0.68
+spleen	58	5	PRJNA427451	SRR6417052	21347451	spleen	C57BL/6	Model organism or animal sample from Mus musculus	Role of SENP3 in Treg cell stability and function	1.24
+spleen	59	5	PRJNA531688	SRR8871525	20798890	Spleen	C57BL/6	Anti-IgM, T75m, rep1	High-temporal-resolution transcriptome analysis of the anti-IgM-stimulated mouse B cells	0.6
+spleen	60	5	PRJNA693506	SRR15102650	104635652	Spleen	C57BL/6	Mettl3f/f +OHT, RNA-seq	Mechanism of noncoding RNA associated N6-Methyladenosine recognition by an RNA processing complex during IgH DNA recombination	1.33
+colon	1	5	PRJNA589103	SRR10435362	28318078	colon	C57BL/6	GF_ColNeg_1	Expression analysis of colonic and small intestinal neurons in the germ-free (GF) and specifric pathogen-free (SFP) mice	0.63
+colon	2	5	PRJNA1312247	SRR35181368	21569008	colon muscularis	C57BL/6J	SM22-4	Activation of smooth muscle RSAD2-YTHDF1 axis causes inflammatory bowel disease via intercellular mitochondrial transfer	2.14
+colon	3	5	PRJNA1167759	SRR30856026	28584599	Colon	C57BL/6J	Colon_CONVR_6851_DC, REP24	Metabolic modeling reveals the aging-associated decline of host-microbiome metabolic interactions in mice	1.72
+colon	4	5	PRJNA535435	SRR8955152	22158242	Colon	C57BL/6	SFB colon-1	The intestine harbours functionally distinct tissue-resident and inflammatory Th17 cells	1.87
+colon	5	5	PRJNA589102	SRR10435390	18300386	colon	C57BL/6	Bern_ColNeg_1	Expression analysis of enteric neurons from the mice housed in different animal facilities (the Francis Crick institute and the University of Bern)	0.63
+colon	6	5	PRJNA1404442	SRR36907113	19805720	colon	C57BL/6	Model organism or animal sample from Mus musculus	Mus musculus Genome sequencing and assembly	3.09
+colon	7	5	PRJNA1282470	SRR34216925	21483001	Colon	C57BL/6	Model organism or animal sample from Mus musculus	Transcriptomics of mouse intestinal muscularis externa layers	2.08
+colon	8	5	PRJNA785111	SRR17083046	38158944	colon	C57BL/6J	RNA-seq of fibroblasts cultured from colon of PD-fed mice	Colonic fibroblasts RNA sequencing in the high fat diet-fed mice	1.4
+colon	9	5	PRJNA1522188	SRR40486987	27741407	colon	C57BL/6	Mouse colon RNA-seq sample RNA_TG-3 (CS-ZnCA@HA-LR)	Colonic transcriptomic responses to CS-ZnCA@HA-LR treatment in DSS-induced colitis	1.74
+colon	10	5	PRJNA759839	SRR15699755	21632840	Colon	C57BL/6J	DSS-WT-3	RNA sequencing of Rig-ifs/fs mice	2.0
+colon	11	5	PRJNA605019	SRR11028943	15162651	Distal Colon	C57BL/6J	Model organism or animal sample from Mus musculus	GOS-fed Mouse mRNA Sequencing	2.36
+colon	12	5	PRJNA292461	SRR2154100	56017196	colon	C57BL/6	BNa11_FPKM	RNA-seq analysis of acute Rb1 deletion in adult mouse tissues	0.32
+colon	13	5	PRJNA762535	SRR15858731	63852272	lamina propria from colon and cecum tissue	C57BL/6	Colonic LP macrophagessample 14	IL10RA signaling deficiency change the anti-inflammatory signature of Ccr2-independent resident macrophages	2.35
+colon	14	5	PRJNA705659	SRR13812596	26901787	colon	C57BL/6	MacDay8_1	Macrophages of embryonic origin function during early life to determine host iNKT cell levels at barrier surfaces I	0.61
+colon	15	5	PRJNA627586	SRR11594359	41810367	colon	C57BL/6	ZT6_DSS_replicate1	RNA Sequencing with mouse colons	2.53
+skin	1	5	PRJNA1050328	SRR27155155	56337464	Fore footpad skin	C57BL/6J	WT_FP_3	Characterization of age-associated gene expression changes in mouse sweat glands [FP_WT_TA]	1.35
+skin	2	5	PRJNA683062	SRR13209576	19836749	Skin	C57BL/6J	Skin_LTDR_rep1 [RNA-seq]	Stat1 activation, through systemic interferon signaling, and upregulation of innate immune system receptors drives inflammaging, that is ameliorated by dietary restriction intervention [RNA-seq]	0.64
+skin	3	5	PRJNA990356	SRR25133971	34949380	Back skin	C57BL/6	Delayed collagen production contributes to scarless healing of adult skin micro-wounds without myofibroblast formation	Delayed collagen production contributes to scarless healing of adult skin micro-wounds without myofibroblast formation	1.67
+skin	4	5	PRJNA1336191	SRR35667337	22951412	skin	C57BL/6	GAS6_3	Spatiotemporally Controlled Restoration of GAS6 Signaling via mRNA Therapy Promotes Scarless Healing in Preclinical Models	2.03
+skin	5	5	PRJNA911614	SRR22704867	35400963	skin - epidermis	C57BL/6J	WT7_RM11	ZFP750 regulates skin lipid metabolism and cutaneous barrier	0.89
+skin	6	5	PRJNA1250527	SRR33828299	159792395	skin	C57BL/6J	RNAseq of 24 months female Mus musculus skin	Aging gene signatures in rodent tissues	1.45
+skin	7	5	PRJNA599048	SRR10849721	31486002	Skin	C57BL/6	WT BuSc	Mechanical Instability of Adherens Junctions Overrides Intrinsic Quiescence of Hair Follicle Stem Cells	0.57
+skin	8	5	PRJNA684903	SRR13247792	24268937	Skin	C57BL/6	Skin KI 1	Autoinflammatory keratinization disease with hepatitis and autism reveals roles for JAK1 kinase hyperactivity in autoinflammation.	1.43
+skin	9	5	PRJNA888049	SRR21837162	39552304	Skin	C57BL/6	postnatal day14 keratinocyte_3	changes of global gene expression for early neonatal keratinocyte	1.28
+skin	10	5	PRJNA553650	SRR9664648	42069649	Epidermal and HF lysates from WT1 mouse skin	C57BL/6N	Model organism or animal sample from Mus musculus	A LIM domain binding protein 2, LDB2, is important for HF-SC maintenance and epidermal homeostasis	1.46
+skin	11	5	PRJNA742565	SRR14999949	25448530	skin	C57BL/6	Model organism or animal sample from Mus musculus	RNA-seq analysis of IMQ-indeuced psoriasis like skin inflammation mice after L-Theanine treatment in skin tissure	1.88
+skin	12	5	PRJNA812523	SRR18212878	27361532	Skin	C57BL/6	Pro-miR-148a_1_rep3	RNA-seq analysis after overexpression of miR-148a in keratinocytes	2.16
+skin	13	5	PRJNA889718	SRR21871232	16622113	Skin	C57BL/6J	AD, d10, Replicate 3	Fate restricted stromal fibroblasts and adipocytes demonstrate multi-modal responses to tissue injury	1.64
+skin	14	5	PRJNA753496	SRR15406528	27454831	skin fibroblast	C57BL/6	P9 mice fibroblasts control mRNA_rep1	Revealing regulatory transcription factors of aging in the kidney and kidney through multi-omics analysis	2.08
+skin	15	5	PRJNA1191149	SRR31521550	20665965	dorsal skin	C57BL/6N	Model organism or animal sample from Mus musculus	Human fibroblast growth factor 9 induces hair follicle cycle transition via TGF-b/BMP/Smad pathway	2.19

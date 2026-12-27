@@ -4,7 +4,7 @@
 mouse model in cancer immunotherapy. (We cannot tell you which tumor is the original. We can tell you when two are not the same.)
 
 
-**[Open the lookup](https://muizzer07.github.io/LineOrigin/)** · [Guide](docs/GUIDE.md) · [The conjecture and the grant](docs/CONJECTURE.md) · [Table](docs/table.tsv) · [Methods](METHODS.md) · [References](REFERENCES.md)
+**[Open the lookup](https://muizzer07.github.io/LineOrigin/)** · [Guide](docs/GUIDE.md) · [The checkers, tested](docs/CHECKERS.md) · [The conjecture and the grant](docs/CONJECTURE.md) · [Table](docs/table.tsv) · [Methods](METHODS.md) · [References](REFERENCES.md)
 
 **Watch the demo (1:48):** look up a study, see the evidence, compare two papers.
 
@@ -44,6 +44,18 @@ including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 
 ![Share of tumor A mutations carried by each of our 26 stocks: 79 to 91 % in tumor A stocks, under 4 % in tumor B and C stocks](docs/figures/marker_evidence.png)
 
 ![Studies per year of deposit by tumor; in 2026 there were 30 of tumor A and 32 of tumor B](docs/figures/tumors_by_year.png)
+
+## Can you trust an MC38 checker?
+**New in 0.2.** If you check your own reads, how often does a tool say "MC38" when the sample is something else? We gave three public checkers 89 samples labelled as other mouse tumors or normal
+tissue, and our own slower method 26 of them. This is not a ranking: the samples are few, we chose them, and one method is ours.
+
+![False calls: mc38id 1 of 89, Wilder's rule 14 of 89 or 1 with extra marks, MC38-Check 63 of 89 with its default setting, LineOrigin 0 of 26 with 10 left unanswered](docs/figures/false_calls.png)
+
+- **Lewis lung carcinoma carries the same Kras G12C as tumor B.** Kras alone is not enough to name the tumor.
+- **One marker is not enough.** 62 of the 63 false calls of MC38-Check rest on a single one.
+- **"0 of 26" is weak evidence for us:** LineOrigin gave a verdict on only 16 of its 26 samples.
+
+[Which checker answers your question, how little MC38 each can find, and every single answer](docs/CHECKERS.md)
 
 ## What it cannot tell you
 - What is in your freezer. A call describes the deposited data that were read, not a laboratory's stock, and never a laboratory's mistake.

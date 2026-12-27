@@ -1,0 +1,12 @@
+set	name	study	run	mc38id	mc38id, low-depth mode	MC38-Check	MC38-Check, all reads	Wilder's rule	LineOrigin
+control	A	PRJNA1434342	SRR37568556	MC38-A	MC38-A	A, high_confidence	Mixed/Contaminated	published MC38	A
+control	B	PRJNA1335378	SRR35645991	MC38-B	MC38-B	B, high_confidence	Mixed/Contaminated	KRAS G12C tumor	B
+control	C	PRJNA1157863	SRR30576342	MC38-C	MC38-C	Unassigned, low_marker_signal	Mixed/Contaminated	KRAS G13R tumor	C
+control	D	PRJNA698537	SRR13594945	MC38-D	MC38-D	Fourth, high_confidence	Mixed/Contaminated	APC Q186* tumor	not run
+look-alike	CT26	PRJNA1026544	SRR26337594	CT26	CT26	Unassigned, low_marker_signal	not run	published MC38	not run
+look-alike	CT26	PRJNA1063267	SRR27585748	CT26	CT26	A, moderate_confidence	not run	lacks, Kras not covered	not run
+look-alike	MCA205	PRJNA1150178	SRR30315327	MCA205	MCA205	B, high_confidence	not run	KRAS G12C tumor	not run
+look-alike	MCA205	PRJNA761355	SRR15738869	MCA205	MCA205	B, high_confidence	not run	KRAS G12C tumor	not run
+look-alike	MCA205	PRJNA738675	SRR14878095	MCA205	MCA205	B, high_confidence	not run	KRAS G12C tumor	not run
+look-alike	MCA205	PRJNA893858	SRR22135545	MCA205	MCA205	B, high_confidence	not run	KRAS G12C tumor	not run
+look-alike	MCA205	PRJNA727297	SRR14421589	MCA205	MCA205	B, high_confidence	not run	lacks, Kras not covered	not run

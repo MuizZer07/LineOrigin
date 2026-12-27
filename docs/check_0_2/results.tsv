@@ -1,0 +1,72 @@
+samples	checker	n	false calls	95 % interval	correct	no answer	strain check	failed	without contradicted labels	95 % interval of that
+all	mc38id	89	1	0.0% to 6.1%	85	3	0	0	0 of 88	0.0% to 4.1%
+all	mc38id, low-depth mode	89	1	0.0% to 6.1%	85	3	0	0	0 of 88	0.0% to 4.1%
+all	MC38-Check	89	63	60.2% to 79.9%	26	0	0	0	62 of 88	59.8% to 79.7%
+all	Wilder's rule	89	14	8.9% to 25.0%	36	39	0	0	13 of 88	8.1% to 23.9%
+all	Wilder's rule with extra marks	89	1	0.0% to 6.1%	49	39	0	0	0 of 88	0.0% to 4.1%
+LLC	mc38id	20	0	0.0% to 16.8%	20	0	0	0	0 of 20	0.0% to 16.8%
+LLC	mc38id, low-depth mode	20	0	0.0% to 16.8%	20	0	0	0	0 of 20	0.0% to 16.8%
+LLC	MC38-Check	20	12	36.1% to 80.9%	8	0	0	0	12 of 20	36.1% to 80.9%
+LLC	Wilder's rule	20	13	40.8% to 84.6%	0	7	0	0	13 of 20	40.8% to 84.6%
+LLC	Wilder's rule with extra marks	20	0	0.0% to 16.8%	13	7	0	0	0 of 20	0.0% to 16.8%
+LLC	LineOrigin	7	0	0.0% to 41.0%	7	0	0	0	0 of 7	0.0% to 41.0%
+B16	mc38id	10	1	0.3% to 44.5%	9	0	0	0	0 of 9	0.0% to 33.6%
+B16	mc38id, low-depth mode	10	1	0.3% to 44.5%	9	0	0	0	0 of 9	0.0% to 33.6%
+B16	MC38-Check	10	7	34.8% to 93.3%	3	0	0	0	6 of 9	29.9% to 92.5%
+B16	Wilder's rule	10	1	0.3% to 44.5%	5	4	0	0	0 of 9	0.0% to 33.6%
+B16	Wilder's rule with extra marks	10	1	0.3% to 44.5%	5	4	0	0	0 of 9	0.0% to 33.6%
+B16	LineOrigin	3	0	0.0% to 70.8%	3	0	0	0	0 of 3	0.0% to 70.8%
+4T1	mc38id	10	0	0.0% to 30.8%	9	1	0	0	0 of 10	0.0% to 30.8%
+4T1	mc38id, low-depth mode	10	0	0.0% to 30.8%	9	1	0	0	0 of 10	0.0% to 30.8%
+4T1	MC38-Check	10	8	44.4% to 97.5%	2	0	0	0	8 of 10	44.4% to 97.5%
+4T1	Wilder's rule	10	0	0.0% to 30.8%	6	4	0	0	0 of 10	0.0% to 30.8%
+4T1	Wilder's rule with extra marks	10	0	0.0% to 30.8%	6	4	0	0	0 of 10	0.0% to 30.8%
+4T1	LineOrigin	3	0	0.0% to 70.8%	0	0	3	0	0 of 3	0.0% to 70.8%
+Pan02	mc38id	10	0	0.0% to 30.8%	10	0	0	0	0 of 10	0.0% to 30.8%
+Pan02	mc38id, low-depth mode	10	0	0.0% to 30.8%	10	0	0	0	0 of 10	0.0% to 30.8%
+Pan02	MC38-Check	10	8	44.4% to 97.5%	2	0	0	0	8 of 10	44.4% to 97.5%
+Pan02	Wilder's rule	10	0	0.0% to 30.8%	5	5	0	0	0 of 10	0.0% to 30.8%
+Pan02	Wilder's rule with extra marks	10	0	0.0% to 30.8%	5	5	0	0	0 of 10	0.0% to 30.8%
+Pan02	LineOrigin	3	0	0.0% to 70.8%	2	1	0	0	0 of 3	0.0% to 70.8%
+Hepa1-6	mc38id	10	0	0.0% to 30.8%	10	0	0	0	0 of 10	0.0% to 30.8%
+Hepa1-6	mc38id, low-depth mode	10	0	0.0% to 30.8%	10	0	0	0	0 of 10	0.0% to 30.8%
+Hepa1-6	MC38-Check	10	4	12.2% to 73.8%	6	0	0	0	4 of 10	12.2% to 73.8%
+Hepa1-6	Wilder's rule	10	0	0.0% to 30.8%	8	2	0	0	0 of 10	0.0% to 30.8%
+Hepa1-6	Wilder's rule with extra marks	10	0	0.0% to 30.8%	8	2	0	0	0 of 10	0.0% to 30.8%
+Hepa1-6	LineOrigin	3	0	0.0% to 70.8%	0	0	3	0	0 of 3	0.0% to 70.8%
+EMT6	mc38id	9	0	0.0% to 33.6%	8	1	0	0	0 of 9	0.0% to 33.6%
+EMT6	mc38id, low-depth mode	9	0	0.0% to 33.6%	8	1	0	0	0 of 9	0.0% to 33.6%
+EMT6	MC38-Check	9	9	66.4% to 100.0%	0	0	0	0	9 of 9	66.4% to 100.0%
+EMT6	Wilder's rule	9	0	0.0% to 33.6%	6	3	0	0	0 of 9	0.0% to 33.6%
+EMT6	Wilder's rule with extra marks	9	0	0.0% to 33.6%	6	3	0	0	0 of 9	0.0% to 33.6%
+EMT6	LineOrigin	3	0	0.0% to 70.8%	0	0	3	0	0 of 3	0.0% to 70.8%
+liver	mc38id	5	0	0.0% to 52.2%	5	0	0	0	0 of 5	0.0% to 52.2%
+liver	mc38id, low-depth mode	5	0	0.0% to 52.2%	5	0	0	0	0 of 5	0.0% to 52.2%
+liver	MC38-Check	5	4	28.4% to 99.5%	1	0	0	0	4 of 5	28.4% to 99.5%
+liver	Wilder's rule	5	0	0.0% to 52.2%	0	5	0	0	0 of 5	0.0% to 52.2%
+liver	Wilder's rule with extra marks	5	0	0.0% to 52.2%	0	5	0	0	0 of 5	0.0% to 52.2%
+liver	LineOrigin	1	0	0.0% to 97.5%	1	0	0	0	0 of 1	0.0% to 97.5%
+spleen	mc38id	5	0	0.0% to 52.2%	4	1	0	0	0 of 5	0.0% to 52.2%
+spleen	mc38id, low-depth mode	5	0	0.0% to 52.2%	4	1	0	0	0 of 5	0.0% to 52.2%
+spleen	MC38-Check	5	4	28.4% to 99.5%	1	0	0	0	4 of 5	28.4% to 99.5%
+spleen	Wilder's rule	5	0	0.0% to 52.2%	2	3	0	0	0 of 5	0.0% to 52.2%
+spleen	Wilder's rule with extra marks	5	0	0.0% to 52.2%	2	3	0	0	0 of 5	0.0% to 52.2%
+spleen	LineOrigin	1	0	0.0% to 97.5%	1	0	0	0	0 of 1	0.0% to 97.5%
+colon	mc38id	5	0	0.0% to 52.2%	5	0	0	0	0 of 5	0.0% to 52.2%
+colon	mc38id, low-depth mode	5	0	0.0% to 52.2%	5	0	0	0	0 of 5	0.0% to 52.2%
+colon	MC38-Check	5	5	47.8% to 100.0%	0	0	0	0	5 of 5	47.8% to 100.0%
+colon	Wilder's rule	5	0	0.0% to 52.2%	3	2	0	0	0 of 5	0.0% to 52.2%
+colon	Wilder's rule with extra marks	5	0	0.0% to 52.2%	3	2	0	0	0 of 5	0.0% to 52.2%
+colon	LineOrigin	1	0	0.0% to 97.5%	1	0	0	0	0 of 1	0.0% to 97.5%
+skin	mc38id	5	0	0.0% to 52.2%	5	0	0	0	0 of 5	0.0% to 52.2%
+skin	mc38id, low-depth mode	5	0	0.0% to 52.2%	5	0	0	0	0 of 5	0.0% to 52.2%
+skin	MC38-Check	5	2	5.3% to 85.3%	3	0	0	0	2 of 5	5.3% to 85.3%
+skin	Wilder's rule	5	0	0.0% to 52.2%	1	4	0	0	0 of 5	0.0% to 52.2%
+skin	Wilder's rule with extra marks	5	0	0.0% to 52.2%	1	4	0	0	0 of 5	0.0% to 52.2%
+skin	LineOrigin	1	0	0.0% to 97.5%	1	0	0	0	0 of 1	0.0% to 97.5%
+the 26 of LineOrigin	mc38id	26	0	0.0% to 13.2%	25	1	0	0	0 of 26	0.0% to 13.2%
+the 26 of LineOrigin	mc38id, low-depth mode	26	0	0.0% to 13.2%	25	1	0	0	0 of 26	0.0% to 13.2%
+the 26 of LineOrigin	MC38-Check	26	21	60.6% to 93.4%	5	0	0	0	21 of 26	60.6% to 93.4%
+the 26 of LineOrigin	Wilder's rule	26	5	6.6% to 39.4%	11	10	0	0	5 of 26	6.6% to 39.4%
+the 26 of LineOrigin	Wilder's rule with extra marks	26	0	0.0% to 13.2%	16	10	0	0	0 of 26	0.0% to 13.2%
+the 26 of LineOrigin	LineOrigin	26	0	0.0% to 13.2%	16	1	9	0	0 of 26	0.0% to 13.2%

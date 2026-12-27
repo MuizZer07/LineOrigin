@@ -66,6 +66,11 @@ For 16 stocks we fixed the rule before we looked up what the sources say. We fro
 
 `lineorigin_calls.tsv` marks each stock's set (`check_set`), so the counts can be repeated.
 
+## The test of the checkers (0.2)
+Question, samples, numbers and limits: [CHECKERS](docs/CHECKERS.md). Rules: [the plan](docs/check_0_2/PLAN.md), frozen with Bio-STEWARD [8] before the first test sample was run. In short: 89 public RNA samples
+labelled as six other mouse tumor lines or four normal tissues, one per study, taken in the order of a hash of the study number after the archive record was read. The first 15 million reads or read pairs. The outside
+checkers at fixed versions with their own settings; Wilder's rule as we wrote it down from the authors' scripts. A call counts as false if tumor A, B, C or D is named, alone or in a mixture. Exact 95 % intervals. Exploratory: no hypothesis was tested.
+
 ## Made with AI
 Code, analysis and text were written with Claude (Anthropic) under human direction. Costa 2026 states that its analysis, code and text were produced by Claude
 under the author's direction; Wilder 2026 states that its analysis code was written with Claude and that every number was computed by deterministic code. The three analyses are therefore less independent than three laboratories would be.

@@ -1,0 +1,34 @@
+{
+ "matched": {
+  "candidate": {
+   "false_call_rate": 0.0,
+   "no_answer_rate": 0.038461538461538464,
+   "strain_check_rate": 0.34615384615384615,
+   "failed_rate": 0.0
+  },
+  "mc38id": {
+   "false_call_rate": 0.0,
+   "no_answer_rate": 0.038461538461538464,
+   "strain_check_rate": 0.0,
+   "failed_rate": 0.0
+  },
+  "MC38-Check": {
+   "false_call_rate": 0.8076923076923077,
+   "no_answer_rate": 0.0,
+   "strain_check_rate": 0.0,
+   "failed_rate": 0.0
+  },
+  "wilder-rule": {
+   "false_call_rate": 0.19230769230769232,
+   "no_answer_rate": 0.38461538461538464,
+   "strain_check_rate": 0.0,
+   "failed_rate": 0.0
+  },
+  "wilder-rule-extra-marks": {
+   "false_call_rate": 0.0,
+   "no_answer_rate": 0.38461538461538464,
+   "strain_check_rate": 0.0,
+   "failed_rate": 0.0
+  }
+ }
+}

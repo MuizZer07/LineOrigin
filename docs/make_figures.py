@@ -1,4 +1,4 @@
-"""Draw figures/ from table.tsv and lineorigin_calls.tsv. Needs matplotlib."""
+"""Draw figures/ from table.tsv, lineorigin_calls.tsv and the results of the checker test. Needs matplotlib."""
 import csv
 from collections import Counter
 from pathlib import Path
@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "figures"
 INK, SOFT, GRID, GREY = "#191919", "#666666", "#e6e6e6", "#b9bdc2"
+WORK = Path("docs", "check_0_2")
 COLOR = {"A": "#257de0", "B": "#f47230", "C": "#00b894", "D": "#f2a600"}
 plt.rcParams.update({"font.family": ["Helvetica", "Arial", "DejaVu Sans"], "font.size": 12, "text.color": INK, "axes.labelcolor": SOFT,
                      "xtick.color": SOFT, "ytick.color": INK, "axes.edgecolor": GRID, "axes.spines.top": False, "axes.spines.right": False})
@@ -68,6 +69,39 @@ def years(rows):
            f"Studies with a tumor named, by year of deposit ({len(dated)} studies; {undated} more have no date in the sources).\nThe share moves from year to year: B was 53 % in 2024, 32 % in 2025 and 48 % in 2026.")
 
 
+def false_calls(rows):
+    """What each checker said about samples that are not MC38. Shares, because LineOrigin got 26 samples and the others 89."""
+    shown = [("mc38id", "all", "mc38id"), ("Wilder's rule", "all", "Wilder's rule\nas written"), ("Wilder's rule with extra marks", "all", "Wilder's rule,\nextra marks"),
+             ("MC38-Check", "all", "MC38-Check\ndefault setting"), ("LineOrigin", "the 26 of LineOrigin", "LineOrigin\n(ours)")]
+    parts = [("Names an MC38 tumor (false call)", ("false calls", "failed"), "#c4401c", "white"), ("Names none (correct)", ("correct",), "#8fc1b5", INK),
+             ("Gives no answer", ("no answer", "strain check"), "#d9dcdf", INK)]
+    by = {(r["samples"], r["checker"]): r for r in rows}
+    fig, ax = plt.subplots(figsize=(9, 5))
+    fig.subplots_adjust(left=0.18, right=0.86, top=0.79, bottom=0.17)
+    for i, (checker, samples, _) in enumerate(shown):
+        r, left = by[samples, checker], 0
+        if int(r["failed"]):
+            raise ValueError("a failed run needs a colour of its own")
+        for label, keys, color, ink in parts:
+            n = sum(int(r[k]) for k in keys)
+            ax.barh(i, n / int(r["n"]), 0.6, left=left, color=color, edgecolor="white", linewidth=1.5, label=label if i == 0 else None)
+            if n / int(r["n"]) > 0.03:
+                ax.text(left + n / int(r["n"]) / 2, i, str(n), ha="center", va="center", color=ink)
+            left += n / int(r["n"])
+        ax.text(1.02, i, f"{r['false calls']} of {r['n']}", va="center", fontweight="bold")
+    ax.text(1.02, -0.62, "False calls", va="center", color=SOFT, fontsize=10)
+    ax.set_yticks(range(len(shown)), [x for _, _, x in shown])
+    ax.set_xlim(0, 1)
+    ax.invert_yaxis()
+    ax.set_xticks([])
+    ax.spines[["left", "bottom"]].set_visible(False)
+    ax.tick_params(length=0)
+    fig.legend(loc="upper left", bbox_to_anchor=(0.012, 0.905), ncol=3, frameon=False, handlelength=1, handleheight=1)
+    finish(fig, "false_calls.png", "How often is MC38 named in samples labelled as something else?",
+           "Numbers of samples; bars show shares. 89 public samples, labelled as other mouse tumors or normal tissue; LineOrigin got 26 of them.\n"
+           "One sample behind the 1s does not fit its own label. Not a ranking: few samples, chosen by us.")
+
+
 def evidence(rows):
     fig, ax = plt.subplots(figsize=(9, 5))
     fig.subplots_adjust(left=0.13, right=0.95, top=0.83, bottom=0.27)
@@ -95,3 +129,6 @@ if __name__ == "__main__":
     studies(table)
     years(table)
     evidence(read("lineorigin_calls.tsv"))
+    results = HERE / "check_0_2/results.tsv"                              # in the public repository; the working repository keeps it elsewhere
+    with open(results if results.is_file() else HERE.parent / WORK / "results.tsv", encoding="utf-8") as f:
+        false_calls(list(csv.DictReader(f, delimiter="\t")))

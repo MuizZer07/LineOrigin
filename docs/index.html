@@ -78,6 +78,16 @@ one its data show, and who says so.</p>
 <p>How to look up a study, see the evidence and compare two papers, in 1:48. <a href="https://youtu.be/0ZatgDrz3jE">Open it on YouTube</a></p>
 <div id="player"><button id="play" aria-label="Play the demo video (loads YouTube)"><img src="figures/demo_video.png" width="1280" height="540" loading="lazy" alt=""></button></div>
 <p class="soft">The video loads from YouTube only after you select it.</p>
+<h2 id="checkers">Checking your own data? Know your checker</h2>
+<p>We gave four MC38 checkers public samples that are labelled as something else, and counted how often each still named an MC38 tumor. This is not a ranking: the samples are few, we chose them, and one method is ours.</p>
+<div class="wide"><table><thead><tr><th>Checker</th><th>Called MC38</th><th>Gave no answer</th><th>Good to know</th></tr></thead><tbody>
+<tr><td>mc38id</td><td>1 of 89</td><td>3</td><td>That one sample does not fit its own label</td></tr>
+<tr><td>Wilder’s rule, as written</td><td>14 of 89</td><td>39</td><td>13 are Lewis lung carcinoma, which shares Kras G12C with tumor B</td></tr>
+<tr><td>Wilder’s rule, extra marks</td><td>1 of 89</td><td>39</td><td>The same sample as for mc38id</td></tr>
+<tr><td>MC38-Check, default setting</td><td>63 of 89</td><td>0</td><td>62 of the 63 rest on one marker; its author tested it on fewer reads</td></tr>
+<tr><td>LineOrigin (ours)</td><td>0 of 26</td><td>10</td><td>Gave a verdict on only 16; does not test for tumor D</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px"><a href="https://github.com/MuizZer07/LineOrigin/blob/main/docs/CHECKERS.md">The whole test</a>: which checker answers which question, mixtures, limits, and every single answer.</p>
 <h2>The tumors</h2>
 <dl>
 <dt class="tag A">Tumor A</dt><dd>The two MC38 stocks sequenced by Schrörs 2023. Carries Ptpn11 G503V.</dd>

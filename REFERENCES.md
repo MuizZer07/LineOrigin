@@ -15,7 +15,8 @@
    https://conjectures.claude.com/genome-gazing/290
 
 ## Related work, not used for the calls
-5. Gonal R. *MC38-Check* (command-line checker). 2026. https://github.com/Rahul-Gonal/MC38-Check. MIT.
+5. Gonal R. *MC38-Check* (command-line checker). 2026. https://github.com/Rahul-Gonal/MC38-Check. MIT. Tested in [CHECKERS](docs/CHECKERS.md) at commit
+   `388cbc089616226075c409236d68e96033d78c2f`.
 6. Rodrigues LF. *MC38 single-cell immunotherapy audit: reproducibility data and manuscript* (v1.1.0). 2026. https://doi.org/10.5281/zenodo.25575724
 7. Privette S. *MC38 Literature, Cell-Bank and Marker-Expression Audit for Claude Conjectures #290* (v1.0.0). 2026.
    https://github.com/sirxcott/mc38-conjecture-290-audit. CC BY 4.0.

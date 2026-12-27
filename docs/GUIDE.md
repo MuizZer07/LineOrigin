@@ -67,7 +67,7 @@ the place. About half of the reads is common for a real mutation, because a cell
 
 ## Questions
 **My study is not there.** No source has read it. That says nothing about its tumor. You can check your own reads with [mc38id](https://github.com/gustavolac/mc38id) or
-[MC38-Check](https://github.com/Rahul-Gonal/MC38-Check).
+[MC38-Check](https://github.com/Rahul-Gonal/MC38-Check). Read first [how often each of them is wrong](CHECKERS.md).
 
 **Does this show what is in my freezer?** No. It describes data that somebody deposited.
 
