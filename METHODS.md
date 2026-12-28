@@ -26,6 +26,12 @@ names the same tumor, or "tumor B or MCA205" for B (7 of the 11 B calls). "Ours 
 (3 of 26 MC38 samples with a wrong or an extra name, 1 of 41 others called MC38). Not tested: tumor D, mixtures, and tumor B against MCA205. The 86 studies themselves are no test, as their tumors were not known.
 *Same reads twice:* PRJEB82211 holds the reads of a sample of PRJEB32398, and PRJNA1222393 those of a sample of PRJNA1223387. They are marked and are no further evidence.
 
+**Our own calls from DNA.** We read one exome or genome for each of 10 studies that name MC38 and were not in the table. An eleventh (PRJNA1444147) had too few readable marks and is left out. The rule: a tumor is named if the method of our checker page names it, at least 3 % of its readable marks are mutated,
+and at least a tenth of the share of the strongest line, and mc38id does not contradict it. A sample with fewer than 25 readable marks of A to D, or fewer than 5 of any of the four, counts as not read. We read the first million spots, or 250,000 from each of four places if the start shows too few marks.
+*Test of the rule:* fixed first, then run once on 59 other public DNA samples. All 6 samples of tumor A were named A. Of 53 samples of other lines or normal tissue 50 could be read, and none was called MC38 (exact 95 % interval: up to 7.1 %, if they were independent; five come from one study). mc38id, run by us on the same reads, did as well.
+*Not tested:* tumors B, C and D, because we found no DNA of a study known to hold them; genomes of MC38, as all six were exomes. The marks were found mostly in RNA; part of those of tumor A comes from exomes. "Firm" (7 studies): mc38id names the same tumor. "Ours alone" (PRJNA1145300): it sees too little. "Few marks" (PRJNA1110293, tumor B): both name it, on 6 of 14 of our marks.
+*Seen before:* the tables of Wilder 2026 hold a look at the DNA of six of the ten, without a call in the final list of studies: "published MC38" for four that we call A (one from another run), "lacks" the mutations for PRJDB41227, "not readable" for another run of PRJNA1110293. One run (SRR15400744, Kerafast) was a control in our own earlier work.
+
 **Notes** beside a call are our short versions of what the source says, not quotes. "More than one" covers two cases, and the note says which: two lines in one
 sample, or different samples of a study with different tumors.
 

@@ -40,6 +40,11 @@ def test_our_single_cell_calls_keep_their_label():
     assert b.own_cells(row | {"call": "none", "label": ""}) == ("none", "one single-cell sample; n", "", "r")
 
 
+def test_our_dna_calls_say_what_was_read():
+    row = dict(run="r", data="exome", call="B", label="few marks", note="n", A="0/9", B="6/14", C="0/4", D="0/5")
+    assert b.own_dna(row) == ("B", "one exome; few marks: n", "6/14", "r") and b.own_dna(row | {"call": "none", "label": ""}) == ("none", "one exome; n", "", "r")
+
+
 def test_the_same_reads_point_at_each_other_and_say_the_same():
     table = {r["study"]: r for r in b.local("table.tsv")}
     pairs = {s: r["same_data_as"] for s, r in table.items() if r["same_data_as"]}

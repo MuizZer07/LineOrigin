@@ -24,7 +24,7 @@ def title(study):
 
 
 if __name__ == "__main__":
-    every = sorted(set().union(*calls.source_calls().values(), single_cell.studies(), {r["study"] for r in build_table.local("lineorigin_cells.tsv")}))
+    every = sorted(set().union(*calls.source_calls().values(), single_cell.studies(), {r["study"] for n in ("lineorigin_cells.tsv", "lineorigin_dna.tsv") for r in build_table.local(n)}))
     path, old = Path(__file__).with_name("studies.tsv"), {}
     if "--new" in sys.argv:
         with open(path, encoding="utf-8", newline="") as f:

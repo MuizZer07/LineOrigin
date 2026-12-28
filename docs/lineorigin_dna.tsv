@@ -1,0 +1,11 @@
+study	run	data	call	label	note	A	B	C	D	pmid	paper
+PRJDB41227	DRR999828	exome	none		no tumor A to D seen, although more than 2,000 marks could be read; the sample is labelled MC38. The study's single-cell runs were not read	0/586	0/201	0/339	4/1008		
+PRJEB64163	ERR11669379	exome	A	firm	mc38id names it too	235/597	0/210	1/362	3/1075		
+PRJNA1110293	SRR34092699	genome	B	few marks	mc38id names it too, but few marks could be read, and tumor B was not in our test on DNA	0/59	6/14	1/38	0/96	40715137	Identification of multiple genomic alterations and prediction of neoantigens from circulating tumor cells at the single-cell level.
+PRJNA1145300	SRR30159739	genome	A	ours alone	mc38id sees too little to name a tumor	19/45	0/16	0/34	0/101		
+PRJNA1473160	SRR38929452	exome	A	firm	mc38id names it too	398/662	0/217	2/410	0/1156	42982037	Tumor-to-dendritic cell reprogramming induces immunogenic lymphoid structures across cancers.
+PRJNA358389	SRR5133388	exome	A	firm	mc38id names it too; Ion Torrent data, which our test did not cover	23/27	0/6	0/13	0/37		
+PRJNA578549	SRR10314999	exome	A	firm	mc38id names it too	178/468	0/165	0/308	2/857		
+PRJNA753254	SRR15400744	exome	A	firm	mc38id names it too	109/327	0/109	0/187	0/642		
+PRJNA972770	SRR24572315	exome	A	firm	mc38id names it too; the run's title says CT26-POLE-KO, but the study's says MC38, and no CT26 mark was seen	410/609	0/224	1/380	1/1105		
+PRJNA972779	SRR24572536	exome	A	firm	mc38id names it too; the run's title says CT26-POLE-KO, but the study's says MC38, and no CT26 mark was seen	421/635	0/222	0/384	0/1097		
