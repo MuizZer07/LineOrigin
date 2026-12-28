@@ -93,7 +93,7 @@ checkers at fixed versions with their own settings; Wilder's rule as we wrote it
 **Marks.** About 8,500 mutations as words of 31 letters, for tumors A to D and seven other mouse lines, found in our own alignments and kept only if absent from the build samples of the other lines; marks that B and MCA205 share form a list of their own. **Rule.** Each mark adds evidence for or against a line, weighed by how often it is seen in
 the samples used for building. A name needs a fixed score and marks in at least 4 places. Tumor B and MCA205 are told apart by marks that only one of them has; if these do not decide, the answer is "tumor B or MCA205". Beside it stands the standard rule of mc38id with its own marks.
 
-**Test.** Marks, rule and the claims to be tested were frozen with Bio-STEWARD [8] before 56 public samples were read once. Four of six claims were met. Numbers, failures and limits: [the checker](docs/checker/README.md).
+**Test.** Marks, rule and the claims to be tested were frozen with Bio-STEWARD [8] before 56 public samples were read once. Four of six claims were met. Numbers, failures and limits: [the checker](docs/checker/README.md). For single cells and for DNA the page uses the rules described above for our own calls. For DNA it reads only the start of the files, not four places.
 
 ## Made with AI
 Code, analysis and text were written with Claude (Anthropic) under human direction. Costa 2026 states that its analysis, code and text were produced by Claude

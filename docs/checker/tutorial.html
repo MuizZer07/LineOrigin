@@ -35,8 +35,8 @@ figure{margin:14px 0 22px}img{width:100%;height:auto;border:1px solid var(--line
 <main>
 <p><a href="./">← Check your sample</a></p>
 <h1>Check a sample, step by step</h1>
-<p>Two short exercises with real public reads: one bulk RNA sample and one single-cell sample. Each takes about two minutes. Afterwards you can do the same with your own files.</p>
-<p><b>In a hurry?</b> On the <a href="./">checker page</a>, press one of the two example buttons. The page loads the files by itself and explains the answer.</p>
+<p>Three short exercises with real public reads: a bulk RNA sample, a single-cell sample and an exome. Each takes about two minutes. Afterwards you can do the same with your own files.</p>
+<p><b>In a hurry?</b> On the <a href="./">checker page</a>, press one of the three example buttons. The page loads the files by itself and explains the answer.</p>
 <h2 id="bulk">1. A bulk RNA sample</h2>
 <ol>
 <li>Download <a href="examples/example_bulk_R1.fastq.gz" download>read 1</a> and <a href="examples/example_bulk_R2.fastq.gz" download>read 2</a> (13 MB together). Leave them packed.</li>
@@ -44,7 +44,7 @@ figure{margin:14px 0 22px}img{width:100%;height:auto;border:1px solid var(--line
 <li>Press “Choose files” and mark <b>both files together</b>, or drop both onto the box. They belong to the same read pairs, and the page counts each pair once.</li>
 <li>Wait a few seconds. The files are read on your computer and not uploaded.</li>
 </ol>
-<figure><img src="examples/choose_bulk.png" width="1350" height="723" alt="The checker page with Bulk RNA chosen, the button Choose files, and the two example buttons"></figure>
+<figure><img src="examples/choose_bulk.png" width="1350" height="723" alt="The checker page with Bulk RNA chosen, the button Choose files, and the example buttons"></figure>
 <h3>What the answer says</h3>
 <figure><img src="examples/bulk_answer.png" width="1350" height="1942" loading="lazy" alt="The answer for the bulk example: tumor A, the second opinion agrees, a table of marks, and a table of targets"></figure>
 <ul>
@@ -68,7 +68,22 @@ figure{margin:14px 0 22px}img{width:100%;height:auto;border:1px solid var(--line
 <li><b>No targets.</b> They were not tested on single cells.</li>
 <li><b>The last line</b> says which file was read. Read 1 holds only cell barcodes and was left out.</li>
 </ul>
-<h2>3. Now your own files</h2>
+<h2 id="dna">3. A DNA sample</h2>
+<ol>
+<li>Download <a href="examples/example_dna_R1.fastq.gz" download>read 1</a> and <a href="examples/example_dna_R2.fastq.gz" download>read 2</a> (3 MB together).</li>
+<li>On the <a href="./">checker page</a>, choose <b>“DNA”</b> first. It is for exomes and whole genomes, and has a rule of its own.</li>
+<li>Choose both files together. The page reads the first million read pairs.</li>
+</ol>
+<figure><img src="examples/choose_dna.png" width="1350" height="711" loading="lazy" alt="The checker page with DNA chosen and a note on which files to give"></figure>
+<h3>What the answer says</h3>
+<figure><img src="examples/dna_answer.png" width="1350" height="1168" loading="lazy" alt="The answer for the DNA example: tumor A, the second opinion cannot say, and a table of marks"></figure>
+<ul>
+<li><b>Tumor A:</b> 172 of its 502 readable marks are mutated, and at most one of any other tumor.</li>
+<li><b>Why not all 502?</b> A cell usually has a second, normal copy of each gene, and a million read pairs cover each place only once or twice. Often only the normal copy was read.</li>
+<li><b>mc38id cannot tell.</b> Its standard rule needs 8 reads at a place.</li>
+<li><b>Only tumor A was tested in DNA.</b> For B, C or D the page adds that the answer is a hint.</li>
+</ul>
+<h2>4. Now your own files</h2>
 <ul>
 <li>Use the FASTQ files (.fastq or .fastq.gz) of <b>one</b> sample. BAM files and tables of counts do not work.</li>
 <li>Try this too: give the page only read 1 of the single-cell example. It says that the gene reads are missing. A wrong file should give a message, not a wrong answer.</li>
@@ -77,7 +92,8 @@ figure{margin:14px 0 22px}img{width:100%;height:auto;border:1px solid var(--line
 </ul>
 <h2>Where the example reads come from</h2>
 <p>Bulk RNA: run SRR30043282 of <a href="../#PRJNA1142004">PRJNA1142004</a>. The files hold the read pairs of the first 2 million that touch a mark or target of the page, and one in 100 of the others: 144,900 pairs. So they are small, and rich in marks; the names and targets are the same as with all 2 million.
-Single cells: run SRR19654320 of <a href="../#PRJNA849218">PRJNA849218</a>, the first 200,000 spots with nothing left out. In both, the read names are replaced by numbers and the quality letters by a constant. <a href="examples/make.mjs">The script that made them</a>. If you use these reads in your work, cite the studies.</p>
+Single cells: run SRR19654320 of <a href="../#PRJNA849218">PRJNA849218</a>, the first 200,000 spots with nothing left out.
+DNA: run ERR1422175 of <a href="../#PRJEB12925">PRJEB12925</a>, an exome. Of the first million read pairs the files hold those that touch a mark of the page, and one in 100 of the others: 36,545 pairs. In all three, the read names are replaced by numbers and the quality letters by a constant. <a href="examples/make.mjs">The script that made them</a>. If you use these reads in your work, cite the studies.</p>
 </main>
 </body>
 </html>

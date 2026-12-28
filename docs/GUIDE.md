@@ -80,12 +80,14 @@ the place. About half of the reads is common for a real mutation, because a cell
 ## If you test your own reads
 The lookup covers published studies. For your own sequencing data you need a checker, a tool that reads the data and names the tumor.
 
-**New in 0.3: the [checker page](https://muizzer07.github.io/LineOrigin/checker/).** Choose the FASTQ files of one sample, bulk RNA or single cells. They are read in your browser and not uploaded. You get our answer, that of mc38id beside it, and for bulk RNA whether known targets such as Adpgk are there.
-Read [how it was tested and what failed](checker/README.md) before you rely on it: it cannot rule a tumor out, it says only "possibly" for Lewis lung carcinoma, and DNA was not tested.
+**New in 0.3: the [checker page](https://muizzer07.github.io/LineOrigin/checker/).** Choose the FASTQ files of one sample: bulk RNA, single cells or DNA. They are read in your browser and not uploaded. You get our answer, that of mc38id beside it, and for bulk RNA whether known targets such as Adpgk are there.
+Read [how it was tested and what failed](checker/README.md) before you rely on it: it cannot rule a tumor out, it says only "possibly" for Lewis lung carcinoma, and in DNA only tumor A was tested.
 
-**Try it with our example files first.** The page has a bulk RNA and a single-cell sample made from public reads. The [tutorial](https://muizzer07.github.io/LineOrigin/checker/tutorial.html) goes through both and says what each part of the answer means.
+**Try it with our example files first.** The page has a bulk RNA, a single-cell and a DNA sample made from public reads. The [tutorial](https://muizzer07.github.io/LineOrigin/checker/tutorial.html) goes through them and says what each part of the answer means.
 
 **For single-cell data choose "Single cells" at the top of the page** and give it all files of one sample. The page finds the file with the gene reads and reads the first 2 million of them, as in our test. A stricter rule holds there: a faint sign is shown as such, but it is no name. Known targets are not shown. Read 1 alone is not enough, and kits that read probes instead of the RNA (such as 10x Flex) cannot be answered. [The test on single cells](checker/README.md#single-cells).
+
+**For an exome or a whole genome choose "DNA"** and give it both files of the read pairs. The page reads the first million pairs and says how many marks of each tumor are mutated. Not all will be, even in a pure sample, as a cell usually has a second, normal copy: in our six known samples of tumor A it was 34 to 86 %. An answer of B, C or D is a strong hint, not a tested one. Whole genomes show few marks. [The test on DNA](checker/README.md#dna).
 
 **The test of 0.2** was made before that, with other tools. The public ones run on a computer's command line. We tested two public programs (mc38id and MC38-Check), the written rule of Wilder 2026, and a limited version of our own method, on bulk RNA samples labelled as **something else**, and counted how often each still said "MC38". The [full test](CHECKERS.md) has the numbers, the limits and a table of which checker answers which question.
 
@@ -105,7 +107,7 @@ Read [how it was tested and what failed](checker/README.md) before you rely on i
 3. **Tumor tissue holds normal cells.** With little tumor in the sample, no checker may find it. "None found" is not "not MC38".
 4. **If it matters, use a second checker, and look at which mutations it uses.** Two checkers that read the same mutation can be wrong together.
 
-The test of 0.2 did not ask whether a checker names the *right* MC38 tumor. The [test of our checker page](checker/README.md) did, for that page and mc38id. Neither covers DNA, and the page does not take it. Single cells had [tests of their own](checker/README.md#single-cells).
+The test of 0.2 did not ask whether a checker names the *right* MC38 tumor. The [test of our checker page](checker/README.md) did, for that page and mc38id. Both are about bulk RNA. [Single cells](checker/README.md#single-cells) and [DNA](checker/README.md#dna) had tests of their own.
 
 ## What the answers mean
 | Answer | Meaning |

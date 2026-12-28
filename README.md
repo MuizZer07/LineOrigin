@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **[Look up a study](https://muizzer07.github.io/LineOrigin/)** | Which tumor is in the data of a paper? 525 public studies, with the evidence and who says so |
-| **[Check your own sample](https://muizzer07.github.io/LineOrigin/checker/)** | Drop your RNA sequencing files. The answer is worked out in your browser; the files are not uploaded. No files at hand? Two examples are on the page, with a [step-by-step tutorial](https://muizzer07.github.io/LineOrigin/checker/tutorial.html) |
+| **[Check your own sample](https://muizzer07.github.io/LineOrigin/checker/)** | Drop your sequencing files, RNA or DNA. The answer is worked out in your browser; the files are not uploaded. No files at hand? Three examples are on the page, with a [step-by-step tutorial](https://muizzer07.github.io/LineOrigin/checker/tutorial.html) |
 
 Free, no account, nothing to install.
 
@@ -52,11 +52,12 @@ including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 
 
 *One million reads of a public tumor B sample. Below this, the page lists eight known targets.*
 
-- **Try it first.** The page has a bulk RNA and a single-cell example with real public reads, and a [tutorial](https://muizzer07.github.io/LineOrigin/checker/tutorial.html) that explains each answer.
-- **For bulk RNA sequencing and single cells** (FASTQ files; you choose which). DNA, spatial data and kits that read probes instead of the RNA are not supported.
+- **Try it first.** The page has a bulk RNA, a single-cell and a DNA example with real public reads, and a [tutorial](https://muizzer07.github.io/LineOrigin/checker/tutorial.html) that explains each answer.
+- **For bulk RNA, single cells and DNA** (FASTQ files; you choose which). Spatial data and kits that read probes instead of the RNA are not supported.
 - **Two answers.** Ours, from about 8,500 marks found in our own alignments, and beside it that of [mc38id](https://github.com/gustavolac/mc38id) [1]. If they contradict each other, no tumor is named.
 - **Tested once on 56 public samples, by rules fixed before.** All 17 MC38 samples were named rightly, and none of the 39 others was called MC38. With few reads we named the right tumor more often than mc38id with its extra rule for few reads (94 % against 86 %), and with little tumor in the sample too (79 % against 55 %).
 - **Single cells have a stricter rule of their own.** The rule for bulk RNA had failed on 67 single-cell samples: 3 of 26 MC38 samples got a wrong or an extra name, and 1 of 41 others was called MC38. With the stricter rule, on 80 new samples, 28 of 29 MC38 samples got the same tumor as an earlier call (one could not be read), and none of the 46 others that could be read was called MC38. 0 of 46 still allows up to 7.7 %. Targets are not shown for single cells.
+- **DNA has its own rule too**, for exomes and whole genomes. Tested on 59 other public DNA samples, by rules fixed before: all 6 samples of tumor A were named rightly, and none of the 50 others that could be read was called MC38 (up to 7 % is still possible). Not tested: tumors B, C and D, and whole genomes of MC38. mc38id with its mode for few reads did as well. Targets are not shown.
 - **What failed in bulk RNA:** two samples of other lines got a wrong name, and the share of tumor A comes out at about half. "No MC38 tumor found" does not rule one out. [The whole test](docs/checker/README.md).
 
 ## How far can you trust the lookup?
@@ -100,7 +101,7 @@ python3 build_table.py --check      # Python 3.9 or later, no packages; download
 ```
 
 ## What comes next
-Studies with DNA data, then a look at spatial data.
+A look at spatial data.
 
 ## Cite
 **If LineOrigin helped you, please cite LineOrigin**, also when the call itself comes from Costa 2026, Wilder 2026 or Rodrigues 2026. Then cite the source of the call too, [1], [2] or [3].

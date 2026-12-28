@@ -1,6 +1,7 @@
 // Reads the files on the visitor's computer. The page fetches the panel and hands it over; this worker sends nothing anywhere.
 import { Panel, Counter, countFile, report, pairFiles, firstLine } from "./core.js";
 import { CellCounter, SPOTS, peek, geneFiles, looksLikeCells, cellReport } from "./cells.js";
+import { SPOTS as DNA_SPOTS, dnaReport, sets } from "./dna.js";
 
 async function* chunks(file) {
   const r = file.stream().getReader();
@@ -21,6 +22,23 @@ async function cells(list) {
   postMessage({ result: { ...cellReport(counter), files, skipped: skipped.map(x => ({ name: list[x.file].name, why: x.why })) } });
 }
 
+/** DNA: a million spots in all, both reads of each, as in the test. */
+async function dna(list, single) {
+  const heads = await Promise.all(list.map(async f => ({ name: f.name, header: firstLine(new Uint8Array(await f.slice(0, 262144).arrayBuffer())) }))), group = pairFiles(heads, single), all = sets(list.map(f => f.name), group);
+  const counter = new Counter(panel), files = [], skipped = []; let spots = 0, told = 0;
+  for (const set of all) {
+    const left = DNA_SPOTS - spots; if (left <= 0) { skipped.push(...set); continue; }
+    let most = 0;
+    for (const [k, i] of set.entries()) {
+      const before = counter.reads, progress = () => { const now = Date.now(); if (now - told > 150) { told = now; postMessage({ progress: Math.min(1, (spots + ((k + (counter.reads - before) / left) / set.length) * left) / DNA_SPOTS), reads: counter.reads }); } };
+      try { const r = await countFile(counter, chunks(list[i]), { limit: left, progress, group: group[i] }); files.push({ name: list[i].name, ...r }); most = Math.max(most, r.reads); }
+      catch (e) { if (!(e instanceof Cancelled)) e.message = `${list[i].name}: ${e.message}`; throw e; }
+    }
+    spots += most;
+  }
+  postMessage({ result: { ...dnaReport(counter), files, skipped: skipped.map(i => ({ name: list[i].name, why: "enough" })) } });
+}
+
 let panel = null, cancelled = false;
 class Cancelled extends Error {}
 onmessage = async ({ data }) => {
@@ -28,7 +46,8 @@ onmessage = async ({ data }) => {
   if (data.cancel) { cancelled = true; return; }
   cancelled = false;
   try {
-    if (data.cells) return await cells(data.files);
+    if (data.kind === "cells") return await cells(data.files);
+    if (data.kind === "dna") return await dna(data.files, data.single);
     const counter = new Counter(panel), total = data.files.reduce((s, f) => s + f.size, 0), files = [];
     const heads = await Promise.all(data.files.map(async f => { const b = new Uint8Array(await f.slice(0, 262144).arrayBuffer()); return { name: f.name, header: firstLine(b), length: peek(b).length }; })), group = pairFiles(heads, data.single);
     let before = 0, told = 0;
