@@ -39,7 +39,7 @@ Choose "Single cells" on the page and give it all files of one sample. It then d
 |---|---|---|
 | MC38, same tumor as an earlier call | 23 of 26 | 28 of 29, one could not be read |
 | MC38, wrong or extra name | 3 | 0 |
-| Others called MC38 | 1 of 41 | 0 of 46 that could be read |
+| Others called MC38 | 1 of 41 (three of the 41 had one readable mark or none) | 0 of 46 that could be read |
 
 The rule was made after the first test and on its samples, and fixed before the second one, whose claims were all met. What to know:
 - **The second test does not show that the new rule is better.** On its samples the old rule did as well. The case for the new rule is the first test.
@@ -49,6 +49,7 @@ The rule was made after the first test and on its samples, and fixed before the 
 - **No targets.** They were not tested on single cells, and copies of one molecule would count as several reads.
 - **mc38id** is shown by its standard rule, which often says "cannot tell" on single cells. Its mode for few reads, which decides "firm" in the lookup, is not on the page.
 - **Is the page what was tested?** On all 235 stored samples of our single-cell work its rule gives the same answer as the tested program. Four samples with different file layouts, read from their files in Chrome, gave the same numbers as in the test.
+- **The page chooses files, the test chose reads.** The test took the last long read of each spot; the page takes the last file with long reads. Where that could differ, because reads were trimmed to very different lengths, the page gives no answer.
 
 ## DNA
 Choose "DNA" for an exome or a whole genome and give it both files of the read pairs. It reads the first million pairs, as our test did, and uses this rule on top of the one for bulk RNA:
@@ -60,19 +61,20 @@ Choose "DNA" for an exome or a whole genome and give it both files of the read p
 | MC38, known to be tumor A (all six are exomes) | 6 of 6 named A |
 | Other lines and normal tissue called MC38 | 0 of 50 that could be read; 2 could not, 1 could not be fetched |
 
-- **Only tumor A was tested.** We found no DNA of a study known to hold tumor B, C or D. If the page names one of them, take it as a strong hint.
+- **Only tumor A was tested.** We found no DNA of a study known to hold tumor B, C or D. If the page names one of them, take it as a hint. Of the six samples of tumor A, one (PRJDB9826) comes from a study whose RNA helped to build the marks.
 - **Whole genomes** show few marks in a million read pairs (often 200 to 400 of tumors A to D, exomes about 2,000), and no whole genome of a known MC38 sample was in the test. Not tested either: mixtures and little tumor.
 - **0 of 50 still allows a true rate of up to 7.1 %** (exact 95 % interval, if the samples were independent; five come from one study).
 - **mc38id did as well in this test**, with its mode for few reads. The page shows its standard rule, which often says "cannot tell" here.
 - **LLC** is again only "possible": our marks for it also came up in GL261 glioma and Hepa1-6 liver cancer cells.
-- **One difference from the test.** If the start of a file could not be read well, the test read four other places of it. A browser cannot jump inside a packed file, so the page says "cannot be told". In the test that second reading gave no name in any of the 3 samples that needed it.
+- **One difference from the test.** If the start of a file could not be read well, the test read four other places of it. A browser cannot jump inside a packed file, so the page says "cannot be told". In the test that second reading gave no name in any of the 3 samples that needed it. With the start alone, 49 controls could be read, not 50.
 - **No targets.** They were not tested on DNA, and a million read pairs cover each place only once or twice.
 - **Is the page what was tested?** On all 74 stored readings of our DNA work its rule gives the same answer as the tested program. Three samples, read from their files in Chrome, gave the same numbers.
+- **Pairs are checked.** Two files of a pair must hold the same read names in the same order, or the page gives no answer. One file with both reads of each pair, one after the other, works too.
 
 ## The example files and the tutorial
 The three example buttons and the [tutorial](tutorial.html) use real public reads, made smaller by [this script](examples/make.mjs). They show how the page works; they are no further test of it.
 - **Bulk RNA:** run SRR30043282 of PRJNA1142004. Of the first 2 million read pairs the files hold every pair that touches a mark or target of the page, and one in 100 of the others. So they are far richer in marks than a normal file.
-- **Single cells:** run SRR19654320 of PRJNA849218, the first 200,000 spots, with nothing left out.
+- **Single cells:** run SRR19654320 of PRJNA849218, the first 200,000 spots: the barcode read and the gene read of each. The index read of 8 letters is left out.
 - **DNA:** run ERR1422175 of PRJEB12925, an exome and one of the six known samples of the test. Of the first million read pairs the files hold every pair that touches a mark of the page, and one in 100 of the others.
 - Read names are replaced by numbers and the quality letters by a constant. If you use these reads in your work, cite the studies.
 

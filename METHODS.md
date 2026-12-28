@@ -14,21 +14,21 @@ their words into one vocabulary (`calls.py`). A word the script does not know st
 
 A source that read a study without a call does not count against the others.
 
-**Single cells (0.3).** Rodrigues 2026 read 10x single-cell libraries, one or two samples per study, with the marks of Costa 2026 and a rule for few reads: at least 5 marks of a tumor seen and p < 0.0001. We take over
+**Single cells.** Rodrigues 2026 read 10x single-cell libraries, one or two samples per study, with the marks of Costa 2026 and a rule for few reads: at least 5 marks of a tumor seen and p < 0.0001. We take over
 every MC38 study that this source could read (49: 25 with a tumor, 24 without), not its control samples. 43 of them are new in the table. If the author's comparison shows that the stricter rule of mc38id for few reads does not name the
 same tumor, or if the sample is not in that comparison, the note says so (6 studies). These calls are not independent of Costa 2026.
 
 **Our own single-cell calls.** We read one sample for each of 86 single-cell studies that name MC38 and had no call (67 of them new in the table). They come from 133 such studies that a search of the European Nucleotide Archive returned;
 the others had a call, had been read in a test, or could not be read, and two (PRJDB36258, PRJDB38380) turned out not to name MC38 at all. The rule: a tumor is named if the method of our checker page names it in the sample, its signal is at least 1 % of that of a pure sample
 and a tenth of the strongest line in the sample, and mc38id does not contradict it. A sample with fewer than 25 readable marks of A to D, or fewer than 5 of any of the four, counts as not read. List and rule were fixed before the first read. "Firm" (33 studies): mc38id, which we ran on the same reads,
-names the same tumor, or "tumor B or MCA205" for B (7 of the 11 B calls). "Ours alone" (17): mc38id sees too little to name one. All else is no call (36).
+names the same tumor, or "tumor B or MCA205" for B (7 of the 11 firm B calls). "Ours alone" (17): mc38id sees too little to name one. All else is no call (36).
 *Test of the rule:* on 80 other public samples it named the same tumor as an earlier call in 28 of 29 MC38 samples, could not read one, and named no wrong tumor in the 46 others that it could read (exact 95 % interval: up to 7.7 %). An earlier version of the rule had failed such a test
 (3 of 26 MC38 samples with a wrong or an extra name, 1 of 41 others called MC38). Not tested: tumor D, mixtures, and tumor B against MCA205. The 86 studies themselves are no test, as their tumors were not known.
 *Same reads twice:* PRJEB82211 holds the reads of a sample of PRJEB32398, and PRJNA1222393 those of a sample of PRJNA1223387. They are marked and are no further evidence.
 
 **Our own calls from DNA.** We read one exome or genome for each of 10 studies that name MC38 and were not in the table. An eleventh (PRJNA1444147) had too few readable marks and is left out. The rule: a tumor is named if the method of our checker page names it, at least 3 % of its readable marks are mutated,
 and at least a tenth of the share of the strongest line, and mc38id does not contradict it. A sample with fewer than 25 readable marks of A to D, or fewer than 5 of any of the four, counts as not read. We read the first million spots, or 250,000 from each of four places if the start shows too few marks.
-*Test of the rule:* fixed first, then run once on 59 other public DNA samples. All 6 samples of tumor A were named A. Of 53 samples of other lines or normal tissue 50 could be read, and none was called MC38 (exact 95 % interval: up to 7.1 %, if they were independent; five come from one study). mc38id, run by us on the same reads, did as well.
+*Test of the rule:* fixed first, then run once on 59 other public DNA samples. All 6 samples of tumor A were named A. Of 53 samples of other lines or normal tissue 50 could be read, and none was called MC38; from the start of the file alone 49 could be read (exact 95 % interval: up to 7.1 %, if they were independent; five come from one study). mc38id, run by us on the same reads, did as well.
 *Not tested:* tumors B, C and D, because we found no DNA of a study known to hold them; genomes of MC38, as all six were exomes. The marks were found mostly in RNA; part of those of tumor A comes from exomes. "Firm" (7 studies): mc38id names the same tumor. "Ours alone" (PRJNA1145300): it sees too little. "Few marks" (PRJNA1110293, tumor B): both name it, on 6 of 14 of our marks.
 *Seen before:* the tables of Wilder 2026 hold a look at the DNA of six of the ten, without a call in the final list of studies: "published MC38" for four that we call A (one from another run), "lacks" the mutations for PRJDB41227, "not readable" for another run of PRJNA1110293. One run (SRR15400744, Kerafast) was a control in our own earlier work.
 
@@ -89,7 +89,7 @@ Question, samples, numbers and limits: [CHECKERS](docs/CHECKERS.md). Rules: [the
 labelled as six other mouse tumor lines or four normal tissues, one per study, taken in the order of a hash of the study number after the archive record was read. The first 15 million reads or read pairs. The outside
 checkers at fixed versions with their own settings; Wilder's rule as we wrote it down from the authors' scripts. A call counts as false if tumor A, B, C or D is named, alone or in a mixture. Exact 95 % intervals. Exploratory: no hypothesis was tested.
 
-## The checker for your own samples (0.3)
+## The checker for your own samples
 **Marks.** About 8,500 mutations as words of 31 letters, for tumors A to D and seven other mouse lines, found in our own alignments and kept only if absent from the build samples of the other lines; marks that B and MCA205 share form a list of their own. **Rule.** Each mark adds evidence for or against a line, weighed by how often it is seen in
 the samples used for building. A name needs a fixed score and marks in at least 4 places. Tumor B and MCA205 are told apart by marks that only one of them has; if these do not decide, the answer is "tumor B or MCA205". Beside it stands the standard rule of mc38id with its own marks.
 

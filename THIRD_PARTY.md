@@ -11,6 +11,7 @@
 | Marker panel, target sites and rule in `docs/checker/` | Gustavo Gilson Lacerda Costa, [mc38id](https://github.com/gustavolac/mc38id), commit f2fb1c7 | MIT, [text](LICENSES/mc38id-MIT.txt) | Panel files unchanged. The standard rule is written again in JavaScript (`core.js`), without the mode for few reads |
 | Some mutations of tumor A in `docs/checker/panel/lineorigin_marks.tsv` | [Schrörs 2023](https://doi.org/10.3389/fimmu.2023.1102282), Frontiers in Immunology | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) | Filtered, moved to GRCm39, written as 31-letter words, mixed with marks of our own |
 | `docs/checker/vendor/fflate.js` | Arjun Barrett, fflate | MIT, text beside the file | None |
+| Example reads in `docs/checker/examples/` | The depositors of [PRJNA1142004](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1142004), [PRJNA849218](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA849218) and [PRJEB12925](https://www.ebi.ac.uk/ena/browser/view/PRJEB12925) | Public records of the sequence archives, whose [policy](https://www.insdc.org/policy/) is free and unrestricted access; the records name no licence of their own. Not covered by the licences of this repository | A selection of reads; names replaced by numbers, quality letters by a constant |
 | Study titles, GEO series numbers | Depositors, through ENA and NCBI GEO | Public records | None |
 
 Full references: [REFERENCES.md](REFERENCES.md).

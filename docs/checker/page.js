@@ -13,14 +13,14 @@ const EXAMPLES = {
     steps: ["The headline names the tumor: A. The line below says how strong its marks are.", "The second opinion, mc38id, has its own marks and its own rule. Here it agrees.", "In the first table only the bar of tumor A passes the dashed line. The other tumors stay near 0.",
       "The targets: the Adpgk mutation is in these reads. That of Rpl18 is not found, although about 200 read pairs cover the place: stocks of tumor A differ. For others the page says “cannot be told”, as too few reads cover them."] },
   cells: { files: ["example_cells_S1_L001_R1_001.fastq.gz", "example_cells_S1_L001_R2_001.fastq.gz"], title: "Example: single cells of an MC38 tumor", run: "SRR19654320", study: "PRJNA849218",
-    made: "The files hold the first 200,000 spots of the sample, with nothing left out. Your own files hold many more; the page stops after 2 million.",
+    made: "The files hold the barcode read and the gene read of the first 200,000 spots; the index read is left out. Your own files hold many more; the page stops after 2 million.",
     steps: ["The headline names the tumor: C, the rarer one with Kras G13R.", "The second opinion, mc38id, cannot tell. That is usual here: its standard rule needs 8 reads at a place, and single-cell reads are spread thin. It is not a contradiction.", "In the table tumor C has 33 of 62 marks mutated, the others almost none.",
       "At the end the page says which file it read. Read 1 holds only cell barcodes, so it was left out."] },
   dna: { files: ["example_dna_R1.fastq.gz", "example_dna_R2.fastq.gz"], title: "Example: exome of MC38 cells", run: "ERR1422175", study: "PRJEB12925",
     made: "To keep the files small, they hold only the read pairs of the first million that touch a mark of this page, and one in 100 of the others.",
     steps: ["The headline names the tumor: A. About a third of its readable marks are mutated.", "In DNA not every mark can show: a cell usually has a second, normal copy of the gene, and a million read pairs cover each place only once or twice.",
       "The second opinion, mc38id, cannot tell. Its standard rule needs 8 reads at a place.", "In the table the other tumors have almost no mutated marks."] } };
-let example = null, worker, studies = {}, texts, stopped = false, early = null, broken = false;
+let example = null, loading = null, worker, studies = {}, texts, stopped = false, early = null, broken = false;
 
 async function load() {
   const get = async f => { const r = await fetch(f); if (!r.ok) throw new Error(f); return r.text(); };
@@ -34,29 +34,31 @@ async function load() {
     for (const r of rows) studies[r[at]] = (studies[r[at]] ?? 0) + 1;
   } catch { /* the answer works without the number of studies */ }
 }
+/** While something is read, the kind of data cannot be changed: the answer belongs to the kind it was read as. */
+function busy(on) { $("busy").hidden = !on; for (const k of ["bulk", "cells", "dna"]) $(k).disabled = on; }
 function start() {
   worker = new Worker("worker.js", { type: "module" }); worker.onmessage = ({ data }) => told(data);
   worker.onerror = () => fail("The checker stopped unexpectedly. Please reload the page and try again.");
   worker.postMessage({ panel: texts });
-  if (early) { const files = early; early = null; $("busy").hidden = true; check(files); }
+  if (early) { const files = early; early = null; busy(false); check(files); }
 }
 function told(d) {
   if (d.ready) { $("files").disabled = $("try-bulk").disabled = $("try-cells").disabled = $("try-dna").disabled = false; document.body.dataset.ready = "yes"; return; }
   if (d.progress !== undefined) { if (stopped) return; $("bar").value = d.progress; $("state").textContent = `Reading: ${Math.round(100 * d.progress)} %, ${number(d.reads)} reads so far`; return; }
-  $("busy").hidden = true; $("files").value = "";
+  busy(false); $("files").value = "";
   if (d.cancelled || stopped) return fail("Stopped. Nothing was checked.");
   if (d.error) fail(d.error); else { show(d.result); tour(); }
 }
-function fail(m) { $("tour").hidden = true; $("busy").hidden = true; $("error").textContent = m; $("error").hidden = false; }
+function fail(m) { $("tour").hidden = true; busy(false); $("error").textContent = m; $("error").hidden = false; }
 
 /** Fetches the example files from this site and reads them as if you had chosen them. */
 async function tryExample(name) {
   if (broken || !$("busy").hidden) return;
-  $(name).click(); $("tour").hidden = $("result").hidden = $("error").hidden = true; $("busy").hidden = false; $("bar").removeAttribute("value"); $("state").textContent = "Loading the example files…"; stopped = false;
-  const get = async f => { const r = await fetch("examples/" + f); if (!r.ok) throw new Error(f); return new File([await r.blob()], f, { lastModified: 0 }); };
-  let files; try { files = await Promise.all(EXAMPLES[name].files.map(get)); } catch { return fail("The example files could not be loaded. Please try again."); }
-  if (stopped) return fail("Stopped. Nothing was checked.");
-  $("busy").hidden = true; check(files, name);
+  $(name).click(); $("tour").hidden = $("result").hidden = $("error").hidden = true; busy(true); $("bar").removeAttribute("value"); $("state").textContent = "Loading the example files…"; stopped = false;
+  const mine = loading = new AbortController(), get = async f => { const r = await fetch("examples/" + f, { signal: mine.signal }); if (!r.ok) throw new Error(f); return new File([await r.blob()], f, { lastModified: 0 }); };
+  let files; try { files = await Promise.all(EXAMPLES[name].files.map(get)); } catch { return mine.signal.aborted ? undefined : fail("The example files could not be loaded. Please try again."); } finally { if (loading === mine) loading = null; }
+  if (mine.signal.aborted) return;
+  busy(false); check(files, name);
 }
 function tour() {
   const x = EXAMPLES[example]; $("tour").hidden = !x; if (!x) return;
@@ -67,11 +69,11 @@ function tour() {
 
 function check(list, name = null) {
   const files = [...list]; if (!files.length || broken || !$("busy").hidden) return;
-  if (!worker) { early = files; $("error").hidden = $("result").hidden = true; $("busy").hidden = false; $("bar").value = 0; $("state").textContent = "The page is still loading. It starts with your files by itself."; return; }
+  if (!worker) { early = files; $("error").hidden = $("result").hidden = true; busy(true); $("bar").value = 0; $("state").textContent = "The page is still loading. It starts with your files by itself."; return; }
   example = name; $("error").hidden = $("result").hidden = $("tour").hidden = true;
   if (new Set(files.map(f => f.name + "/" + f.size + "/" + f.lastModified)).size < files.length) return fail("The same file was chosen twice.");
-  stopped = false; $("busy").hidden = false; $("bar").value = 0; $("state").textContent = "Reading…";
-  worker.postMessage({ files, kind: ["cells", "dna"].find(k => $(k).checked) ?? "bulk", single: $("single").checked, limit: $("quick").checked ? QUICK : undefined });
+  stopped = false; busy(true); $("bar").value = 0; $("state").textContent = "Reading…";
+  worker.postMessage({ files, kind: name ?? ["cells", "dna"].find(k => $(k).checked) ?? "bulk", single: $("single").checked, limit: $("quick").checked ? QUICK : undefined });
 }
 
 const list = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a.at(-1);
@@ -113,7 +115,7 @@ function dnaVerdict({ answer: a, mine, call }) {
   const seen = t => { const l = mine.lists[t]; return `${number(l.mutant)} of ${number(l.readable)} readable marks are mutated`; };
   const t = a.names[0], also = a.maybe.length ? " Possibly also " + nameOf("LLC") + ". Our marks for LLC are not specific: in our test on DNA they also came up in a glioma line (GL261) and in liver cancer cells (Hepa1-6)." : "", untested = a.names.filter(x => "BCD".includes(x));
   const faint = a.traces.length ? ` There are faint signs of ${list(a.traces.map(nameOf))}, too weak to be named.` : "", few = a.readable < 500 ? ` Only ${number(a.readable)} marks of the four tumors could be read, as with most whole genomes and with small files. Our test had no whole genome of MC38 with a known tumor.` : "";
-  const not = untested.length ? ` Our test on DNA had no sample of ${list(untested.map(nameOf))}: take this as a strong hint, not as a tested answer.` : "";
+  const not = untested.length ? ` Our test on DNA had no sample of ${list(untested.map(nameOf))}: take this as a hint, not as a tested answer.` : "";
   if (a.kind === "not read") return ["Cannot be told", `Only ${number(a.readable)} mark${a.readable === 1 ? "" : "s"} of the four tumors can be read here. That is too few to say anything. Some files hold few usable reads at their start, and the page reads only the first million read pairs.`];
   if (a.kind === "unknown") return ["Cannot be told", (a.traces.length ? "No tumor is clear enough to be named." + faint : "Our marks do not name anything, and there are too few of them to say that nothing is there.") + (call.calls.length ? ` mc38id alone names ${theirs(call)}: take that as a hint only.` : "")];
   if (a.kind === "none") return ["No MC38 tumor seen", `No pattern of MC38 marks passed our rule, although ${number(a.readable)} marks could be read. That does not rule a tumor out: tissue can hold few tumor cells, and little tumor in DNA was not tested.`];
@@ -152,7 +154,7 @@ function show(r) {
   if (r.cells) {
     const why = { index: "index reads", short: "too short for gene reads", "other read": "not the gene read", enough: "not needed" };
     kids.push(el("p", "soft", "Read: " + r.files.map(f => `${f.name} (${number(f.reads)} reads${f.partial ? ", the first part of the file" : ""})`).join(", ") + ". The page stops after 2 million reads, as in the test." + (r.skipped.length ? " Left out: " + r.skipped.map(f => `${f.name} (${why[f.why]})`).join(", ") + "." : "")));
-  } else if (r.dna) kids.push(el("p", "soft", "Read: " + r.files.map(f => `${f.name} (${number(f.reads)} reads${f.partial ? ", the first part of the file" : ""}${r.files.filter(g => g.group === f.group).length > 1 ? ", one of a pair" : ""})`).join(", ") + ". The page stops after a million read pairs, as in the test." + (r.skipped.length ? " Not needed: " + r.skipped.map(f => f.name).join(", ") + "." : "")));
+  } else if (r.dna) kids.push(el("p", "soft", "Read: " + r.files.map(f => `${f.name} (${number(f.reads)} reads${f.partial ? ", the first part of the file" : ""}${f.twice ? ", both reads of each pair" : r.files.filter(g => g.group === f.group).length > 1 ? ", one of a pair" : ""})`).join(", ") + ". The page stops after a million read pairs, as in the test." + (r.skipped.length ? " Not needed: " + r.skipped.map(f => f.name).join(", ") + "." : "")));
   else kids.push(el("p", "soft", "Read: " + r.files.map(f => `${f.name} (${number(f.reads)} reads${f.partial ? ", not the whole file" : ""}${r.files.filter(g => g.group === f.group).length > 1 ? ", one of a pair" : ""})`).join(", ") + (r.files.length > 1 && new Set(r.files.map(f => f.group)).size === r.files.length ? ". Each file counts by itself, no pairs of files." : "")));
   box.replaceChildren(...kids); box.hidden = false; box.scrollIntoView({ block: "start" });
 }
@@ -161,7 +163,7 @@ const kind = () => { const c = $("cells").checked, d = $("dna").checked; $("bulk
 $("cells").onchange = $("bulk").onchange = $("dna").onchange = kind; kind();
 $("files").onchange = e => check(e.target.files);
 $("try-bulk").onclick = () => tryExample("bulk"); $("try-cells").onclick = () => tryExample("cells"); $("try-dna").onclick = () => tryExample("dna");
-$("stop").onclick = () => { if (!worker) { early = null; return fail("Stopped. Nothing was checked."); } stopped = true; worker.postMessage({ cancel: true }); $("state").textContent = "Stopping…"; };
+$("stop").onclick = () => { if (loading) { loading.abort(); loading = null; return fail("Stopped. Nothing was checked."); } if (!worker) { early = null; return fail("Stopped. Nothing was checked."); } stopped = true; worker.postMessage({ cancel: true }); $("state").textContent = "Stopping…"; };
 const drop = $("drop");
 addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
 addEventListener("dragleave", e => { if (!e.relatedTarget) drop.classList.remove("over"); });

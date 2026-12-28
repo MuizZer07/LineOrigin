@@ -44,6 +44,10 @@ def test_files_from_the_archive(lengths, want):
     assert read == [f"SRR1_{want}.fastq"] and len(out) == len(lengths) - 1
 
 
+def test_reads_numbered_up_to_four_belong_together():
+    assert choose(*[(f"SRR1_{i}.fastq", f"@SRR1.1.{i} 1 length={n}", n) for i, n in enumerate((10, 10, 28, 90), 1)])[0] == ["SRR1_4.fastq"]
+
+
 def test_one_file_with_gene_reads_is_enough():
     assert choose(("SRR1.fastq", "@SRR1.1 1 length=90", 90)) == (["SRR1.fastq"], {})
     assert choose(ten(1)[1])[0] == ["s_S1_L001_R2_001.fastq.gz"]

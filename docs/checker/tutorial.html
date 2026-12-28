@@ -41,7 +41,7 @@ figure{margin:14px 0 22px}img{width:100%;height:auto;border:1px solid var(--line
 <ol>
 <li>Download <a href="examples/example_bulk_R1.fastq.gz" download>read 1</a> and <a href="examples/example_bulk_R2.fastq.gz" download>read 2</a> (13 MB together). Leave them packed.</li>
 <li>Open the <a href="./">checker page</a>. “Bulk RNA” is already chosen.</li>
-<li>Press “Choose files” and mark <b>both files together</b>, or drop both onto the box. They belong to the same read pairs, and the page counts each pair once.</li>
+<li>Press “Choose files” and mark <b>both files together</b>, or drop both onto the box. They belong to the same read pairs, and for the targets the page counts each pair once.</li>
 <li>Wait a few seconds. The files are read on your computer and not uploaded.</li>
 </ol>
 <figure><img src="examples/choose_bulk.png" width="1350" height="723" alt="The checker page with Bulk RNA chosen, the button Choose files, and the example buttons"></figure>
@@ -51,7 +51,7 @@ figure{margin:14px 0 22px}img{width:100%;height:auto;border:1px solid var(--line
 <li><b>Tumor A</b> is the answer of our own marks. The sentence below compares their strength with a pure sample.</li>
 <li><b>The second opinion</b> comes from mc38id, another program with its own marks. It agrees. If the two contradicted each other, the page would name no tumor.</li>
 <li><b>The first table</b> shows how far each tumor gets. The dashed line is what is needed. Only tumor A passes it.</li>
-<li><b>The targets.</b> Adpgk R304M is present: 4 of 9 read pairs show it. Rpl18 Q125R is not found in 209 read pairs, although it is known in tumor A: stocks of one tumor differ. “Cannot be told” means that too few reads cover the place. It is not a “no”.</li>
+<li><b>The targets.</b> Adpgk R304M is present: 4 of 9 read pairs show it. Rpl18 Q125R is not found in 209 read pairs, although it is known in tumor A: stocks of one tumor differ. “Cannot be told” means that too few reads cover the place, or that only one read pair shows the mutation, which can be an error. It is not a “no”.</li>
 </ul>
 <h2 id="cells">2. A single-cell sample</h2>
 <ol>
@@ -92,7 +92,7 @@ figure{margin:14px 0 22px}img{width:100%;height:auto;border:1px solid var(--line
 </ul>
 <h2>Where the example reads come from</h2>
 <p>Bulk RNA: run SRR30043282 of <a href="../#PRJNA1142004">PRJNA1142004</a>. The files hold the read pairs of the first 2 million that touch a mark or target of the page, and one in 100 of the others: 144,900 pairs. So they are small, and rich in marks; the names and targets are the same as with all 2 million.
-Single cells: run SRR19654320 of <a href="../#PRJNA849218">PRJNA849218</a>, the first 200,000 spots with nothing left out.
+Single cells: run SRR19654320 of <a href="../#PRJNA849218">PRJNA849218</a>, the first 200,000 spots: the barcode read and the gene read of each, without the short index read.
 DNA: run ERR1422175 of <a href="../#PRJEB12925">PRJEB12925</a>, an exome. Of the first million read pairs the files hold those that touch a mark of the page, and one in 100 of the others: 36,545 pairs. In all three, the read names are replaced by numbers and the quality letters by a constant. <a href="examples/make.mjs">The script that made them</a>. If you use these reads in your work, cite the studies.</p>
 </main>
 </body>

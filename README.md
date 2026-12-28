@@ -50,14 +50,14 @@ including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 
 ## The checker for your own sample
 ![A result of the checker: tumor B, the second opinion agrees, and a table of the marks found for each tumor](docs/figures/checker.png)
 
-*One million reads of a public tumor B sample. Below this, the page lists eight known targets.*
+*One million read pairs of a public tumor B sample. Below this, the page lists eight known targets.*
 
 - **Try it first.** The page has a bulk RNA, a single-cell and a DNA example with real public reads, and a [tutorial](https://muizzer07.github.io/LineOrigin/checker/tutorial.html) that explains each answer.
 - **For bulk RNA, single cells and DNA** (FASTQ files; you choose which). Spatial data and kits that read probes instead of the RNA are not supported.
 - **Two answers.** Ours, from about 8,500 marks found in our own alignments, and beside it that of [mc38id](https://github.com/gustavolac/mc38id) [1]. If they contradict each other, no tumor is named.
 - **Tested once on 56 public samples, by rules fixed before.** All 17 MC38 samples were named rightly, and none of the 39 others was called MC38. With few reads we named the right tumor more often than mc38id with its extra rule for few reads (94 % against 86 %), and with little tumor in the sample too (79 % against 55 %).
-- **Single cells have a stricter rule of their own.** The rule for bulk RNA had failed on 67 single-cell samples: 3 of 26 MC38 samples got a wrong or an extra name, and 1 of 41 others was called MC38. With the stricter rule, on 80 new samples, 28 of 29 MC38 samples got the same tumor as an earlier call (one could not be read), and none of the 46 others that could be read was called MC38. 0 of 46 still allows up to 7.7 %. Targets are not shown for single cells.
-- **DNA has its own rule too**, for exomes and whole genomes. Tested on 59 other public DNA samples, by rules fixed before: all 6 samples of tumor A were named rightly, and none of the 50 others that could be read was called MC38 (up to 7 % is still possible). Not tested: tumors B, C and D, and whole genomes of MC38. mc38id with its mode for few reads did as well. Targets are not shown.
+- **Single cells have a stricter rule of their own.** The rule for bulk RNA had failed on 67 single-cell samples: 3 of 26 MC38 samples got a wrong or an extra name, and 1 of 41 others was called MC38. With the stricter rule, on 80 new samples, 28 of 29 MC38 samples got the same tumor as an earlier call of their study, which is agreement and not proof (one could not be read), and none of the 46 others that could be read was called MC38. 0 of 46 still allows up to 7.7 %. On those 80 samples the old rule did as well; the case for the stricter one is the first test. Targets are not shown for single cells.
+- **DNA has its own rule too**, for exomes and whole genomes. Tested on 59 other public DNA samples, by rules fixed before: all 6 samples of tumor A were named rightly, and none of the 50 others that could be read was called MC38 (up to 7 % is still possible). One of the six came from a study whose RNA had helped to build our marks. Not tested: tumors B, C and D, and whole genomes of MC38. mc38id with its mode for few reads did as well. Targets are not shown.
 - **What failed in bulk RNA:** two samples of other lines got a wrong name, and the share of tumor A comes out at about half. "No MC38 tumor found" does not rule one out. [The whole test](docs/checker/README.md).
 
 ## How far can you trust the lookup?
