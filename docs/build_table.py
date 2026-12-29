@@ -11,9 +11,10 @@ HERE = Path(__file__).resolve().parent
 COLUMNS = """study gse title deposited tumor agreement named_by costa_2026 costa_2026_note wilder_2026 wilder_2026_note wilder_2026_sites wilder_2026_run
 lineorigin lineorigin_note lineorigin_run rodrigues_2026 rodrigues_2026_note rodrigues_2026_sites rodrigues_2026_run
 lineorigin_cells lineorigin_cells_note lineorigin_cells_sites lineorigin_cells_run
-lineorigin_dna lineorigin_dna_note lineorigin_dna_sites lineorigin_dna_run same_data_as pmid paper paper_note""".split()
+lineorigin_dna lineorigin_dna_note lineorigin_dna_sites lineorigin_dna_run
+lineorigin_spatial lineorigin_spatial_note lineorigin_spatial_sites lineorigin_spatial_run same_data_as pmid paper paper_note""".split()
 SAME = {"B16F10": "B16-F10"}
-CITED = {"mc38id": "costa_2026", "preprint": "wilder_2026", "lineorigin": "lineorigin", "single cell": "rodrigues_2026", "our cells": "lineorigin_cells", "our dna": "lineorigin_dna"}      # full references: REFERENCES.md
+CITED = {"mc38id": "costa_2026", "preprint": "wilder_2026", "lineorigin": "lineorigin", "single cell": "rodrigues_2026", "our cells": "lineorigin_cells", "our dna": "lineorigin_dna", "our slides": "lineorigin_spatial"}      # full references: REFERENCES.md
 KNOWN = {"CT26", "4T1", "B16-F10", "Lewis lung carcinoma"}
 RETRACTED = {"33830945"}                                    # all linked PubMed records checked on 2026-12-25, those of our single-cell studies on 2026-12-27
 COSTA_NOTES = {                                             # studies with more than one signal, from the source's run table
@@ -93,6 +94,11 @@ def own_dna(row):
     return row["call"], f"one {row['data']}; {label}{row['note']}", row.get(row["call"], ""), row["run"]
 
 
+def own_spatial(row):
+    """The same for our reading of Visium slides: several slides, the numbers of one."""
+    return row["call"], f"Visium slides; {row['label']}: {row['note']}", row[row["call"]], row["run"]
+
+
 def twins(cells):
     """{study: the study that holds the same reads under another number}, in both directions"""
     pairs = {r["study"]: r["same_data_as"] for r in cells if r["same_data_as"]}
@@ -109,8 +115,9 @@ def build():
     mine = {r["study"]: r for r in local("lineorigin_cells.tsv")}
     same = twins(mine.values())
     dna = {r["study"]: r for r in local("lineorigin_dna.tsv")}
+    slides = {r["study"]: r for r in local("lineorigin_spatial.tsv")}
     rows = []
-    for s in sorted({*a, *b, *ours, *cells, *mine, *dna}):
+    for s in sorted({*a, *b, *ours, *cells, *mine, *dna, *slides}):
         p, q, w, o = papers.get(s, {}), a.get(s, {}), b.get(s, {}), ours.get(s, {})
         found = {}
         if q:
@@ -127,13 +134,16 @@ def build():
         g = dna.get(s, {})
         if g:
             found["our dna"] = own_dna(g)[:2]
+        v = slides.get(s, {})
+        if v:
+            found["our slides"] = own_spatial(v)[:2]
         tumor, agree, who = agreement(found)
         c, d, e = (found.get(k, ("", "")) for k in ("mc38id", "preprint", "lineorigin"))
-        pmids = list(dict.fromkeys(x for x in (p.get("pmid"), q.get("pmid"), *m.get("pmid", "").split(","), *g.get("pmid", "").split(",")) if x))        # the paper whose title is shown comes first
+        pmids = list(dict.fromkeys(x for x in (p.get("pmid"), q.get("pmid"), *m.get("pmid", "").split(","), *g.get("pmid", "").split(","), *v.get("pmid", "").split(",")) if x))        # the paper whose title is shown comes first
         rows.append(dict(zip(COLUMNS, (
             s, info[s]["gse"], plain(info[s]["title"] or q.get("title", "")), w.get("deposited", "") or info[s]["first_public"], tumor, agree, who,
             *c, *d, w.get("published_MC38_sites_mutant/covered", ""), w.get("run", ""), *e, o.get("run", ""), *cells.get(s, ("",) * 4),
-            *(own_cells(m) if m else ("",) * 4), *(own_dna(g) if g else ("",) * 4), same.get(s, ""), ",".join(pmids), plain(p.get("title", "") or m.get("paper", "") or g.get("paper", "")), "retracted" if RETRACTED & set(pmids) else ""))))
+            *(own_cells(m) if m else ("",) * 4), *(own_dna(g) if g else ("",) * 4), *(own_spatial(v) if v else ("",) * 4), same.get(s, ""), ",".join(pmids), plain(p.get("title", "") or m.get("paper", "") or g.get("paper", "") or v.get("paper", "")), "retracted" if RETRACTED & set(pmids) else ""))))
     return rows
 
 
@@ -158,6 +168,8 @@ def render(rows, runs=(), changes=()):
         proof.setdefault(r["study"], {})["s"] = [r["run"], *(r[t] for t in "ABCD")]
     for r in local("lineorigin_dna.tsv"):
         proof.setdefault(r["study"], {})["d"] = [r["run"], *(r[t] for t in "ABCD")]
+    for r in local("lineorigin_spatial.tsv"):
+        proof.setdefault(r["study"], {})["v"] = [r["run"], *(r[t] for t in "ABCD")]
     page = (HERE / "page.html").read_text(encoding="utf-8").replace("/*DATA*/[]", script(rows)).replace("/*EVIDENCE*/{}", script(proof))
     return {"table.tsv": tsv(rows, COLUMNS), "evidence_runs.tsv": tsv(runs, evidence.RUN_COLUMNS), "evidence_changes.tsv": tsv(changes, evidence.CHANGE_COLUMNS), "index.html": page}
 

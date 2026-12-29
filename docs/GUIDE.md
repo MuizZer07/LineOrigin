@@ -11,7 +11,7 @@ share almost none. So the mutations in a data set show which tumor it holds, wha
 
 | Tumor | Known by | Seen in |
 |---|---|---|
-| **A** | Ptpn11 G503V, Trp53 G242V | 225 studies |
+| **A** | Ptpn11 G503V, Trp53 G242V | 227 studies |
 | **B** | Kras G12C, Trp53 R245L | 114 studies |
 | **C** | Kras G13R | 14 studies |
 | **D** | Apc Q186*, Trp53 G263V | 2 studies |
@@ -48,7 +48,7 @@ Each row is one tumor. Each mark is one analysis of one sample. Its place shows 
 - A circle is from Costa 2026, a diamond from Wilder 2026, a triangle from LineOrigin.
 - **100 % is not expected.** RNA data show only genes that are switched on, and normal cells dilute the tumor.
 - **A few per cent is background:** reading errors, or places where the mouse strain differs.
-- **Single-cell studies** (Rodrigues 2026; LineOrigin, single cells) and our readings of DNA have no marks in this picture. The page says in words how many marks were seen, as one read is enough there.
+- **Single-cell studies** (Rodrigues 2026; LineOrigin, single cells) and our readings of DNA have no marks in this picture, and neither have our slides. The page says in words how many marks were seen, as one read is enough there.
 - The sources use different lists of mutations, so their marks for one sample need not fall on the same spot.
 - Rows for other lines (CT26, MCA205, B16-F10, 4T1) appear only when at least 30 % of their mutations are found, the limit from which Costa 2026 calls a line.
 
@@ -73,6 +73,9 @@ For 10 studies we read one exome (the DNA of the genes) or one genome. The words
 | few marks | Both methods name the tumor, but on few marks, and our test on DNA had no sample of that tumor. Weaker than "firm"; a comparison says "possibly" |
 | no tumor A to D seen | Many marks could be read, and no pattern of the four tumors was seen. That is stronger than "too few marks", but no proof that MC38 is absent: a little tumor in DNA was not tested, and it is one sample only |
 
+## Reading our calls from slides
+For 2 studies we read Visium slides, several for each study. The numbers shown are those of one slide, and the note says what the others showed. "Firm" has the same meaning as above. It is one answer for a whole slide; where on it the tumor lies was not looked at. Slides of tumors B, C and D were not in our test.
+
 ## Reading "Known mutations of each tumor"
 Each bar is one well-known mutation. Its length is the share of reads that carry it. "4 of 20 reads" is weaker evidence than "40 of 200". "Not read" means that no read covered
 the place. About half of the reads is common for a real mutation, because a cell usually has a second, normal copy of the gene.
@@ -80,12 +83,14 @@ the place. About half of the reads is common for a real mutation, because a cell
 ## If you test your own reads
 The lookup covers published studies. For your own sequencing data you need a checker, a tool that reads the data and names the tumor.
 
-**The [checker page](https://muizzer07.github.io/LineOrigin/checker/).** Choose the FASTQ files of one sample: bulk RNA, single cells or DNA. They are read in your browser and not uploaded. You get our answer, that of mc38id beside it, and for bulk RNA whether known targets such as Adpgk are there.
-Read [how it was tested and what failed](checker/README.md) before you rely on it: it cannot rule a tumor out, it says only "possibly" for Lewis lung carcinoma, and in DNA only tumor A was tested.
+**The [checker page](https://muizzer07.github.io/LineOrigin/checker/).** Choose the FASTQ files of one sample: bulk RNA, single cells, spatial data or DNA. They are read in your browser and not uploaded. You get our answer, that of mc38id beside it, and for bulk RNA whether known targets such as Adpgk are there.
+Read [how it was tested and what failed](checker/README.md) before you rely on it: it cannot rule a tumor out, it says only "possibly" for Lewis lung carcinoma, and in DNA and spatial data only tumor A was tested.
 
 **Try it with our example files first.** The page has a bulk RNA, a single-cell and a DNA sample made from public reads. The [tutorial](https://muizzer07.github.io/LineOrigin/checker/tutorial.html) goes through them and says what each part of the answer means.
 
 **For single-cell data choose "Single cells" at the top of the page** and give it all files of one sample. The page finds the file with the gene reads and reads the first 2 million of them, as in our test. A stricter rule holds there: a faint sign is shown as such, but it is no name. Known targets are not shown. Read 1 alone is not enough, and kits that read probes instead of the RNA (such as 10x Flex) cannot be answered. [The test on single cells](checker/README.md#single-cells).
+
+**For Visium slides choose "Spatial (Visium)"**, but only if the kit works without probes. "Fresh frozen" is not enough to know: many kits for the CytAssist instrument use probes on frozen tissue too. Give the page all files of one slide. [The test on slides](checker/README.md#spatial-data).
 
 **For an exome or a whole genome choose "DNA"** and give it both files of the read pairs. The page reads the first million pairs and says how many marks of each tumor are mutated. Not all will be, even in a pure sample, as a cell usually has a second, normal copy: in our six known samples of tumor A it was 34 to 86 %. An answer of B, C or D is a hint, not a tested one. Whole genomes show few marks. [The test on DNA](checker/README.md#dna).
 
@@ -107,7 +112,7 @@ Read [how it was tested and what failed](checker/README.md) before you rely on i
 3. **Tumor tissue holds normal cells.** With little tumor in the sample, no checker may find it. "None found" is not "not MC38".
 4. **If it matters, use a second checker, and look at which mutations it uses.** Two checkers that read the same mutation can be wrong together.
 
-The test of 0.2 did not ask whether a checker names the *right* MC38 tumor. The [test of our checker page](checker/README.md) did, for that page and mc38id. Both are about bulk RNA. [Single cells](checker/README.md#single-cells) and [DNA](checker/README.md#dna) had tests of their own.
+The test of 0.2 did not ask whether a checker names the *right* MC38 tumor. The [test of our checker page](checker/README.md) did, for that page and mc38id. Both are about bulk RNA. [Single cells](checker/README.md#single-cells) and [DNA](checker/README.md#dna) and [spatial data](checker/README.md#spatial-data) had tests of their own.
 
 ## What the answers mean
 | Answer | Meaning |
@@ -154,11 +159,11 @@ In a spreadsheet, import the evidence tables as **text**. Otherwise a count such
 | `study`, `gse`, `title`, `deposited` | Study number, GEO number, title and date of the deposit |
 | `tumor` | `A`, `B`, `C`, `D`, `other` (another line or tumor), `mixed` (more than one), `none`. Empty if the sources conflict |
 | `agreement`, `named_by` | How that was reached, and which sources name something |
-| `costa_2026`, `wilder_2026`, `lineorigin`, `rodrigues_2026`, `lineorigin_cells`, `lineorigin_dna` | The answer of each source. Empty: it did not read the study |
+| `costa_2026`, `wilder_2026`, `lineorigin`, `rodrigues_2026`, `lineorigin_cells`, `lineorigin_dna`, `lineorigin_spatial` | The answer of each source. Empty: it did not read the study |
 | `..._note` | What the source adds, in our short words |
 | `wilder_2026_sites` | Mutated / readable places of tumor A |
-| `rodrigues_2026_sites`, `lineorigin_cells_sites`, `lineorigin_dna_sites` | Single cells and DNA: marks of the named tumor seen / readable |
-| `wilder_2026_run`, `lineorigin_run`, `rodrigues_2026_run`, `lineorigin_cells_run`, `lineorigin_dna_run` | The sample that was read |
+| `rodrigues_2026_sites`, `lineorigin_cells_sites`, `lineorigin_dna_sites`, `lineorigin_spatial_sites` | Single cells, DNA and slides: marks of the named tumor seen / readable |
+| `wilder_2026_run`, `lineorigin_run`, `rodrigues_2026_run`, `lineorigin_cells_run`, `lineorigin_dna_run`, `lineorigin_spatial_run` | The sample that was read |
 | `same_data_as` | The study that holds the reads of one sample too, under its own number |
 | `pmid`, `paper`, `paper_note` | The paper as linked by the sources, and whether it was retracted |
 

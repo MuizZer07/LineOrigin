@@ -33,9 +33,9 @@ def test_only_unconfirmed_single_cell_calls_are_weak():
 
 
 def test_every_row_belongs_to_a_study_of_the_table():
-    # every study has evidence rows, except exactly those that only a single-cell source or our reading of DNA covers
+    # every study has evidence rows, except exactly those that only a single-cell source or our reading of DNA or slides covers
     studies = {r["study"] for r in stored("table.tsv") if r["costa_2026"] or r["wilder_2026"] or r["lineorigin"]}
-    assert all(r["rodrigues_2026"] or r["lineorigin_cells"] or r["lineorigin_dna"] for r in stored("table.tsv") if r["study"] not in studies)
+    assert all(r["rodrigues_2026"] or r["lineorigin_cells"] or r["lineorigin_dna"] or r["lineorigin_spatial"] for r in stored("table.tsv") if r["study"] not in studies)
     runs, changes = stored("evidence_runs.tsv"), stored("evidence_changes.tsv")
     assert {r["study"] for r in runs + changes} == studies
     assert len({r["run"] for r in runs}) == len(runs) and len({r["study"] for r in changes}) == len(changes)

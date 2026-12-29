@@ -17,6 +17,8 @@ mc38id ran on the same reads, with its extra mode for few reads. Every answer: [
 | Six other lines with few reads, better, and no more wrong names in whole samples | **not met** | 77.2 %, one wrong name | 34.0 %, none |
 | Estimated share of the tumor within a factor of 1.5 | **not met** | A reads as half | not compared |
 
+Few reads and little tumor were one claim, so these are six claims, four of them met.
+
 ## What to know before you trust it
 - **LLC.** Our marks for Lewis lung carcinoma are not specific. With few reads they named Hepa1-6 liver cells LLC in 294 of 400 draws (all four samples), one of four whole Hepa1-6 samples, and one 4T1 sample "4T1 and LLC". The page therefore says only "possibly LLC" unless mc38id names it too. This was changed after the test.
 - **Hepa1-6.** Our marks for it found none of four samples. They were wrong and are not in the checker.
@@ -45,11 +47,29 @@ The rule was made after the first test and on its samples, and fixed before the 
 - **The second test does not show that the new rule is better.** On its samples the old rule did as well. The case for the new rule is the first test.
 - **"Same as an earlier call" is agreement, not proof.** 0 of 46 allows a true rate of up to 7.7 % (exact 95 % interval).
 - **Not tested:** tumor D, mixtures, tumor B against MCA205, and more than 2 million reads of a sample in the second test. Most samples were made with 10x kits. Of the MC38 samples, one was of tumor C.
-- **Not supported:** kits that read probes instead of the RNA itself (such as 10x Flex), as a probe cannot show a mutation, and spatial data.
+- **Not supported:** kits that read probes instead of the RNA itself (such as 10x Flex), as a probe cannot show a mutation.
 - **No targets.** They were not tested on single cells, and copies of one molecule would count as several reads.
 - **mc38id** is shown by its standard rule, which often says "cannot tell" on single cells. Its mode for few reads, which decides "firm" in the lookup, is not on the page.
 - **Is the page what was tested?** On all 235 stored samples of our single-cell work its rule gives the same answer as the tested program. Four samples with different file layouts, read from their files in Chrome, gave the same numbers as in the test.
 - **The page chooses files, the test chose reads.** The test took the last long read of each spot; the page takes the last file with long reads. Where that could differ, because reads were trimmed to very different lengths, the page gives no answer.
+
+## Spatial data
+Choose "Spatial (Visium)" for slides made without probes and give the page all files of one slide. Reading and rule are those for single cells, unchanged. The answer is one for the whole slide.
+
+| Public Visium slides, read once by rules fixed before | Result |
+|---|---|
+| MC38, tumor A (4 slides of 2 studies) | 4 of 4 named A |
+| Other tumors and normal tissue called MC38 | 0 of 45 that could be read; 4 could not |
+
+- **Finding MC38 is tested weakly.** The four slides were new, but both studies were in our first look, and for one of them the tumor was known only from our own marks there. The test shows that the answer repeats.
+- **Among the 45:** 22 "none", 4 the right other line (MCA205, B16, CT26, 4T1), 4 "possibly LLC", 15 "cannot be told". Without those 15 it is 0 of 30. 0 of 45 allows a true rate of up to 7.9 %, 0 of 30 up to 11.6 % (exact 95 % intervals, if the slides were independent and drawn at random, which they are not).
+- **LLC** is only "possible", and wrong here in 3 of 4 cases: E0771 breast cancer and GL261 glioma (twice).
+- **The rule was needed once:** in a normal spinal cord 9 of 216 marks of tumor A were seen. The rule made that a faint sign.
+- **Not tested:** tumors B, C and D, mixtures, little tumor on a slide, Visium HD 3', Slide-seq, Stereo-seq and other methods.
+- **Kits with probes cannot work:** the probe is read, not the RNA. These are the kits for FFPE tissue, most of Visium HD, and many for the CytAssist instrument, also with fresh-frozen tissue. Four such slides were read beside the test, and for all four the answer was "cannot be told". Three of them were close to the limit, so do not count on the page to recognise them.
+- **mc38id**, with its mode for few reads, named 3 of the 4 MC38 slides and no control MC38. The page shows its standard rule, which could not tell in any of the four.
+- **Is the page what was tested?** On all 67 stored readings of slides its rule gives the same answer as the tested program, and two slides read from their files in Chrome gave the same numbers.
+- **No targets**, as for single cells.
 
 ## DNA
 Choose "DNA" for an exome or a whole genome and give it both files of the read pairs. It reads the first million pairs, as our test did, and uses this rule on top of the one for bulk RNA:

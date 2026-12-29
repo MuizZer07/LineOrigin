@@ -3,3 +3,5 @@ __pycache__/
 .pytest_cache/
 !*.md
 !*.fastq.gz
+!*.json.gz
+!*.tsv.gz

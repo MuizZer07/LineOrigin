@@ -1,0 +1,3 @@
+study	run	call	label	note	A	B	C	D	pmid	paper
+PRJNA1142005	SRR30042438	A	firm	4 MC38 slides read, all tumor A; mc38id names it too in 2 and sees too little in 2	133/179	0/48	1/95	0/397	40343794	Mapping the genetic landscape establishing a tumor immune microenvironment favorable for anti-PD-1 response.
+PRJNA872761	SRR21177775	A	firm	5 MC38 slides read, all tumor A; mc38id names it too in 4 and sees too little in 1; the study also has B16 slides, and we read those as B16	122/169	0/41	0/81	0/371	36452860	Assessment of spatial transcriptomics for oncology discovery.

@@ -125,6 +125,7 @@ PRJNA1136964		SAKit: an all-in-one analysis pipeline for identifying novel prote
 PRJNA1137861	GSE272634	NPM1 inhibits tumoral antigen presentation to promote immune evasion and tumor progression	
 PRJNA1138765	GSE272803	Lipid nanoparticles deliver DNA-encoded biologics and induce potent protective immunity	
 PRJNA1142004	GSE273487	Mapping the genetic landscape establishing a tumor immune microenvironment favorable for anti-PD-1 response in mice and humans (RNA-Seq I).	
+PRJNA1142005	GSE273489	Mapping the genetic landscape establishing a tumor immune microenvironment favorable for anti-PD-1 response in mice and humans (Visium).	2025-05-06
 PRJNA1142006	GSE273488	Mapping the genetic landscape establishing a tumor immune microenvironment favorable for anti-PD-1 response in mice and humans (RNA-Seq II).	
 PRJNA1142498	GSE273608	In vivo armed macrophages curb liver metastasis through tumor reactive T cell rejuvenation (TAD12)	2025-03-17
 PRJNA1145300		WGS for source cell lines, MC38, CT26, AT3 and EMT6	2025-04-30
@@ -471,6 +472,7 @@ PRJNA862743	GSE209864	F. nucleatum-derived succinic acid induces tumor resistanc
 PRJNA867183	GSE210704	Gene expression profile at single cell level of FACS sorted CD8+ T cells from subcutaneous MC38 tumors from WT and Susd2-/- mice	2022-10-06
 PRJNA869176	GSE212259,GSE212260	Mus musculus Raw sequence reads	
 PRJNA869659	GSE211231	Azide-containing amino acid modulation of cellular transcriptome and proteome composition – implications on click chemistry based secretome analysis	
+PRJNA872761	GSE211895	Assessment of Spatial Genomics for Oncology Discovery	2022-11-05
 PRJNA874066	GSE212128	Gene expression profile at single cell level of B16 and MC38 tumor infiltrating CD45+ TILs isolated from Gpr65-deficient and WT mice	
 PRJNA877360	GSE212803	Krüppel-like factor 4 regulates the cytolytic effector function of exhausted CD8 T-cells [SMART-Seq]	
 PRJNA886642	GSE214662	Cancer cell-intrinsic XBP1 mediates immunosuppressive reprogramming of intratumoral myeloid cells by promoting cholesterol production	

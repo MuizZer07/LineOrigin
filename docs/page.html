@@ -76,7 +76,7 @@ one its data show, and who says so.</p>
 </div>
 <p class="soft">The same numbers as tables: <a href="table.tsv">one row per study</a>, <a href="evidence_runs.tsv">one row per sample</a>, <a href="evidence_changes.tsv">named changes</a>.</p>
 <h2 id="checkers">Checking your own data? Know your checker</h2>
-<p><a href="checker/"><b>Check your own sequencing files</b></a>, RNA or DNA, here in the browser (single cells and DNA are new in 0.4). They are not uploaded. You get our answer and that of mc38id side by side. In a test on 56 public samples, by rules fixed before, all 17 MC38 samples were named rightly and none of the 39 others was called MC38. Four of six claims were met: <a href="https://github.com/MuizZer07/LineOrigin/blob/main/docs/checker/README.md">what failed, and all numbers</a>. That is for bulk RNA. Single cells have a stricter rule of their own, and <a href="https://github.com/MuizZer07/LineOrigin/blob/main/docs/checker/README.md#single-cells">a test of their own</a>. So has <a href="https://github.com/MuizZer07/LineOrigin/blob/main/docs/checker/README.md#dna">DNA</a>, where only tumor A could be tested.</p>
+<p><a href="checker/"><b>Check your own sequencing files</b></a>, RNA or DNA, here in the browser (spatial data are new in 0.5). They are not uploaded. You get our answer and that of mc38id side by side. In a test on 56 public samples, by rules fixed before, all 17 MC38 samples were named rightly and none of the 39 others was called MC38. Four of six claims were met: <a href="https://github.com/MuizZer07/LineOrigin/blob/main/docs/checker/README.md">what failed, and all numbers</a>. That is for bulk RNA. Single cells have a stricter rule of their own, and <a href="https://github.com/MuizZer07/LineOrigin/blob/main/docs/checker/README.md#single-cells">a test of their own</a>. So has <a href="https://github.com/MuizZer07/LineOrigin/blob/main/docs/checker/README.md#dna">DNA</a>, where only tumor A could be tested. <a href="https://github.com/MuizZer07/LineOrigin/blob/main/docs/checker/README.md#spatial-data">Spatial data</a> (Visium without probes) use the rule for single cells and were tested on slides of tumor A only.</p>
 <p>How far can you trust the other checkers? Before that, in 0.2, we gave four checkers public bulk RNA samples that are labelled as something else, and counted how often each still named an MC38 tumor. This is not a ranking: the samples are few, we chose them, and one method is ours.</p>
 <div class="wide"><table><thead><tr><th>Checker</th><th>Called MC38</th><th>No verdict</th><th>Good to know</th></tr></thead><tbody>
 <tr><td>mc38id</td><td>1 of 89</td><td>3</td><td>That one sample does not fit its own label</td></tr>
@@ -122,7 +122,7 @@ Zenodo, 22 December 2026. <a href="https://doi.org/10.5281/zenodo.25548103">doi:
 differences in transcriptome, mutanome and neoantigen expression.</i> Front Immunol. 2023;14:1102282.
 <a href="https://doi.org/10.3389/fimmu.2023.1102282">doi:10.3389/fimmu.2023.1102282</a>. The published mutations behind tumor A.</li>
 </ol>
-<p>LineOrigin: our own analysis of public reads, with a call for 26 stocks. "LineOrigin, single cells" is a second analysis: one sample for each study, read with a rule for single cells that we fixed first and then tested on 80 other public samples. There it named the same tumor as an earlier call in 28 of 29 MC38 samples and could not read the last one, and it named no wrong tumor in the 46 other samples that it could read. A call is <b>firm</b> if mc38id, which we ran on the same reads, fits it, and <b>ours alone</b> if mc38id sees too little to name a tumor. The <a href="checker/">checker page</a> has the same rule under “Single cells”, but shows mc38id by its standard rule, not by its mode for few reads that decides “firm” here. "LineOrigin, DNA" is a third: one exome or genome for each of 10 studies. Its rule was fixed first and then tested once on 59 public DNA samples: all 6 of tumor A were named rightly, and none of the 50 others that could be read was called MC38. Tumors B, C and D were not in that test, and neither were readable genomes of MC38. A call with <b>few marks</b> is weaker than a firm one. Notes beside a call are our short versions of what the source says. Study titles from ENA, series numbers from NCBI GEO. Everything on this page as a table:
+<p>LineOrigin: our own analysis of public reads, with a call for 26 stocks. "LineOrigin, single cells" is a second analysis: one sample for each study, read with a rule for single cells that we fixed first and then tested on 80 other public samples. There it named the same tumor as an earlier call in 28 of 29 MC38 samples and could not read the last one, and it named no wrong tumor in the 46 other samples that it could read. A call is <b>firm</b> if mc38id, which we ran on the same reads, fits it, and <b>ours alone</b> if mc38id sees too little to name a tumor. The <a href="checker/">checker page</a> has the same rule under “Single cells”, but shows mc38id by its standard rule, not by its mode for few reads that decides “firm” here. "LineOrigin, DNA" is a third: one exome or genome for each of 10 studies. Its rule was fixed first and then tested once on 59 public DNA samples: all 6 of tumor A were named rightly, and none of the 50 others that could be read was called MC38. Tumors B, C and D were not in that test, and neither were readable genomes of MC38. A call with <b>few marks</b> is weaker than a firm one. "LineOrigin, spatial" is a fourth: Visium slides of 2 studies, read without probes. It uses the rule for single cells, tested once on 53 public slides: all 4 MC38 slides were named tumor A, and none of the 45 others that could be read was called MC38. The 4 slides were new, but they come from the same 2 studies, which we had looked at before, so how well it finds MC38 in other studies is not known. Notes beside a call are our short versions of what the source says. Study titles from ENA, series numbers from NCBI GEO. Everything on this page as a table:
 <a href="table.tsv">table.tsv</a>. <a href="https://github.com/MuizZer07/LineOrigin">Code, methods and full reference list</a>.</p>
 <h2 id="cite">Cite</h2>
 <p>If this page helped you, please cite LineOrigin, and also the source of the call you use.<br>
@@ -133,7 +133,7 @@ Khan M. <i>LineOrigin: which tumor is in a public MC38 dataset?</i> Zenodo, 2026
 const ROWS=/*DATA*/[];
 const EV=/*EVIDENCE*/{};
 const NAME={A:"Tumor A",B:"Tumor B",C:"Tumor C",D:"Tumor D",other:"Another line",mixed:"More than one",none:"No call","":"Sources conflict"};
-const SOURCES=[["costa_2026","Costa 2026"],["wilder_2026","Wilder 2026"],["lineorigin","LineOrigin"],["rodrigues_2026","Rodrigues 2026"],["lineorigin_cells","LineOrigin, single cells"],["lineorigin_dna","LineOrigin, DNA"]];
+const SOURCES=[["costa_2026","Costa 2026"],["wilder_2026","Wilder 2026"],["lineorigin","LineOrigin"],["rodrigues_2026","Rodrigues 2026"],["lineorigin_cells","LineOrigin, single cells"],["lineorigin_dna","LineOrigin, DNA"],["lineorigin_spatial","LineOrigin, spatial"]];
 const AGREE={"agree":"Sources agree","partly agree":"Sources partly agree","conflict":"Sources conflict","one source":"One source names it","no call":"No source names a tumor"};
 const $=id=>document.getElementById(id);
 let tumor=null,year=null,shown=50,opened=new Set(),picked=[];
@@ -145,7 +145,7 @@ function query(s){                                  // accept pasted links, "PMI
     return r=>want.some(w=>(" "+text.get(r)+" ").includes(w))}
   const words=clean(s).split(" ").filter(Boolean);
   return r=>words.every(w=>text.get(r).includes(w))}
-const text=new Map(ROWS.map(r=>[r,[r.study,r.gse,r.title,r.paper,r.pmid,r.wilder_2026_run,r.lineorigin_run,r.rodrigues_2026_run,r.lineorigin_cells_run,r.lineorigin_dna_run].join(" ")]).map(([r,t])=>[r,clean(t)]));
+const text=new Map(ROWS.map(r=>[r,[r.study,r.gse,r.title,r.paper,r.pmid,r.wilder_2026_run,r.lineorigin_run,r.rodrigues_2026_run,r.lineorigin_cells_run,r.lineorigin_dna_run,r.lineorigin_spatial_run].join(" ")]).map(([r,t])=>[r,clean(t)]));
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
 function link(txt,href){const a=el("a","",txt);a.href=href;return a}
 function card(r){
@@ -213,8 +213,9 @@ function numbers(r){
   if(r.rodrigues_2026)line("td",["Rodrigues 2026",r.rodrigues_2026_run,"single cells","",NAME[r.rodrigues_2026],"",...SETS.map(k=>k===r.rodrigues_2026?r.rodrigues_2026_sites:"")]);
   if(e.s)line("td",["LineOrigin",e.s[0],"single cells","",NAME[r.lineorigin_cells],"",...e.s.slice(1)]);
   if(e.d)line("td",["LineOrigin",e.d[0],r.lineorigin_dna_note.split(";")[0].replace("one ",""),"",NAME[r.lineorigin_dna],"",...e.d.slice(1)]);
+  if(e.v)line("td",["LineOrigin",e.v[0],"Visium slide","",NAME[r.lineorigin_spatial],"",...e.v.slice(1)]);
   w.append(t);d.append(w,el("p","soft","Each cell: mutated sites / readable sites. A site is a place in the genome where only that tumor or line is known to be mutated."));return d}
-const drawn=r=>points(r.study).some(p=>p[5]>=10)||points(r.study).length&&!r.lineorigin_cells&&!r.lineorigin_dna;      // no empty picture beside a reading told in words
+const drawn=r=>points(r.study).some(p=>p[5]>=10)||points(r.study).length&&!r.lineorigin_cells&&!r.lineorigin_dna&&!r.lineorigin_spatial;      // no empty picture beside a reading told in words
 const theirs=r=>r.rodrigues_2026?cells(r)+" It uses the marks of Costa 2026, so the two are not independent.":"";
 function own(r){                                   // what our reading of one single-cell sample saw, in words
   const s=(EV[r.study]||{}).s;if(!s)return"";
@@ -226,6 +227,10 @@ function dna(r){                                   // what our reading of one ex
   const k=r.lineorigin_dna,[what,...note]=r.lineorigin_dna_note.split("; "),data=what.replace("one ",""),all="ABCD".split("").filter(t=>t!==k).map(t=>s["ABCD".indexOf(t)+1].replace("/"," of ")+" ("+t+")").join(", ");
   if(k==="none")return"LineOrigin read the "+data+" "+s[0]+" and names no tumor: "+note.join("; ")+". Marks seen: "+all+". A few are background.";
   return"LineOrigin saw "+s["ABCD".indexOf(k)+1].replace("/"," of the ")+" readable marks of tumor "+k+" in the "+data+" "+s[0]+". The other tumors: "+all+". A few are background. "+note.join("; ").replace(/^./,x=>x.toUpperCase())+". One sample was read, not the whole study."}
+function slides(r){                                // what our reading of Visium slides saw, in words
+  const s=(EV[r.study]||{}).v;if(!s)return"";
+  const k=r.lineorigin_spatial,all="ABCD".split("").filter(t=>t!==k).map(t=>s["ABCD".indexOf(t)+1].replace("/"," of ")+" ("+t+")").join(", "),[,...note]=r.lineorigin_spatial_note.split("; ");
+  return"LineOrigin saw "+s["ABCD".indexOf(k)+1].replace("/"," of the ")+" readable marks of tumor "+k+" in the Visium slide "+s[0]+". The other tumors: "+all+". A few are background. "+note.join("; ").replace(/^./,x=>x.toUpperCase())+". This is one answer for a whole slide; where on it the tumor lies was not looked at."}
 function cells(r){                                 // what Rodrigues 2026 saw, in words
   if(!r.rodrigues_2026_sites)return"Rodrigues 2026 read the run "+r.rodrigues_2026_run+" and saw no or too little tumor. Many single-cell samples are sorted for immune cells.";
   const [x,n]=count(r.rodrigues_2026_sites);
@@ -234,6 +239,7 @@ function panel(r){
   const p=el("div","panel"),key=el("div","key"),c=changes(r.study);
   if(r.rodrigues_2026||r.lineorigin_cells)p.append(el("h3","","Single cells"),...[own(r),theirs(r)].filter(Boolean).map(t=>el("p","soft",t)));
   if(r.lineorigin_dna)p.append(el("h3","","DNA"),el("p","soft",dna(r)));
+  if(r.lineorigin_spatial)p.append(el("h3","","Spatial"),el("p","soft",slides(r)));
   if(!drawn(r)){if(points(r.study).length)p.append(el("p","soft","The samples that other sources read had too few readable places for a picture."));p.append(numbers(r));return p}
   p.append(el("h3","","Whose mutations are in the data?"),el("p","soft","Each mark shows how many of a tumor's own mutations one analysis found. A tumor that is there gives a high share; the others stay near 0 %. A few per cent is background."));
   for(const [cls,n] of [["","one sample, Costa 2026"],["w","one sample, Wilder 2026"],["l","one sample, LineOrigin"]]){const s=el("span"),b=el("b");if(!cls)b.style.borderRadius="50%";if(cls==="w")b.style.transform="rotate(45deg) scale(.85)";if(cls==="l")b.style.clipPath="polygon(50% 0,100% 100%,0 100%)";s.append(b,n);key.append(s)}
@@ -260,7 +266,7 @@ function compare(){
   const open=unsure.length&&/^(Same|Different)/.test(head);
   box.append(el("p","verdict",open?head.replace(/^Same/,"Possibly the same").replace(/^Different/,"Possibly different"):head),el("p","",open?"This holds only if the weak call"+(unsure.length>1?"s are":" is")+" right.":why));
   for(const r of unsure)box.append(el("p","","Read this with care: the call for "+r.study+" is weak. "+(r.named_by==="lineorigin_dna"?"It rests on DNA, and "+(/few marks/.test(r.lineorigin_dna_note)?"few marks could be read.":"it is ours alone: mc38id sees too little in the same reads to name a tumor."):"It rests on single cells, and "+(r.named_by==="lineorigin_cells"?"it is ours alone: mc38id sees too little in the same reads to name a tumor.":/not compared/.test(r.rodrigues_2026_note)?"it was not compared with the stricter rule of mc38id.":"the stricter rule of mc38id does not confirm it."))));
-  for(const r of rows){const d=el("div");d.append(el("div","title",r.paper||r.title||r.study),el("p","soft",r.study+", "+NAME[r.tumor]+". "+AGREE[r.agreement]+"."),...(drawn(r)||!own(r)&&!dna(r)&&!r.rodrigues_2026?[fingerprint(r.study)]:[]),...[own(r),drawn(r)?"":r.rodrigues_2026&&cells(r)].filter(Boolean).map(t=>el("p","","Single cells: "+t)),...(dna(r)?[el("p","","DNA: "+dna(r))]:[]));two.append(d)}
+  for(const r of rows){const d=el("div");d.append(el("div","title",r.paper||r.title||r.study),el("p","soft",r.study+", "+NAME[r.tumor]+". "+AGREE[r.agreement]+"."),...(drawn(r)||!own(r)&&!dna(r)&&!slides(r)&&!r.rodrigues_2026?[fingerprint(r.study)]:[]),...[own(r),drawn(r)?"":r.rodrigues_2026&&cells(r)].filter(Boolean).map(t=>el("p","","Single cells: "+t)),...(dna(r)?[el("p","","DNA: "+dna(r))]:[]),...(slides(r)?[el("p","","Spatial: "+slides(r))]:[]));two.append(d)}
   box.append(two,el("div","acts"));box.lastChild.append(clear,link("Link to this comparison","#"+picked.join("+")))}
 // ---------------------------------------------------------------- all studies
 const SVG="http://www.w3.org/2000/svg";

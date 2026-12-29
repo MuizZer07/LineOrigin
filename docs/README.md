@@ -6,8 +6,8 @@ Open [index.html](index.html) in a browser; it needs no server. The same data as
 
 | | Studies |
 |---|---|
-| Read by at least one source | 525 |
-| One of tumors A to D named | 355 |
+| Read by at least one source | 527 |
+| One of tumors A to D named | 357 |
 | Named by two or more sources, which agree | 95 (91 of them A to D) |
 | Partly agree (for example one found two tumors, the other one) | 4 |
 | Conflict | **0** |
@@ -17,12 +17,12 @@ Open [index.html](index.html) in a browser; it needs no server. The same data as
 
 ## Columns
 - `tumor`: A, B, C, D, `other` (another line or tumor), `mixed` (more than one), `none`; empty if sources conflict. `agreement`, `named_by`: how that was reached.
-- `costa_2026`, `wilder_2026`, `lineorigin`, `rodrigues_2026` (single cells), `lineorigin_cells` (our reading of single cells), `lineorigin_dna` (our reading of exomes and genomes): each source's call; `_note` is our short version of what it adds. Empty: the source did not read the study.
+- `costa_2026`, `wilder_2026`, `lineorigin`, `rodrigues_2026` (single cells), `lineorigin_cells` (our reading of single cells), `lineorigin_dna` (our reading of exomes and genomes), `lineorigin_spatial` (our reading of Visium slides): each source's call; `_note` is our short version of what it adds. Empty: the source did not read the study.
 - `wilder_2026_sites`: mutated / readable tumor A sites in the run that Wilder 2026 read.
-- `rodrigues_2026_sites`: marks of the named tumor seen with at least one read / readable marks, in `rodrigues_2026_run`. `lineorigin_cells_sites`, `lineorigin_cells_run`, `lineorigin_dna_sites`, `lineorigin_dna_run`: the same for ours.
+- `rodrigues_2026_sites`: marks of the named tumor seen with at least one read / readable marks, in `rodrigues_2026_run`. `lineorigin_cells_sites`, `lineorigin_cells_run`, `lineorigin_dna_sites`, `lineorigin_dna_run`, `lineorigin_spatial_sites`, `lineorigin_spatial_run`: the same for ours.
 - `same_data_as`: the study that holds the reads of one sample too, under its own number.
 - `deposited`: from Wilder 2026; where it gives none, the date of the European Nucleotide Archive.
-- `pmid`, `paper`: as linked by the sources, not checked by us. `paper_note`: retracted papers, checked in PubMed on 2026-12-25 (papers of our single-cell and DNA studies: 2026-12-27).
+- `pmid`, `paper`: as linked by the sources, not checked by us. `paper_note`: retracted papers, checked in PubMed on 2026-12-25 (papers of our single-cell, DNA and spatial studies: 2026-12-27).
 
 ## Rebuild
 ```bash
@@ -36,6 +36,7 @@ python3 build_table.py --check   # compares the stored files with a fresh build
 | `lineorigin_calls.tsv` | Our 31 stocks: call, reason if none, tumor A counts |
 | `lineorigin_cells.tsv` | Our 86 single-cell studies, one sample each: call, `firm` or `ours alone`, reason if none, marks seen / readable for tumors A to D |
 | `lineorigin_dna.tsv` | Our 10 studies read from DNA, one exome or genome each: call, `firm`, `ours alone` or `few marks`, reason if none, marks seen / readable for tumors A to D |
+| `lineorigin_spatial.tsv` | Our 2 studies read from Visium slides: call, `firm`, how many slides, and marks seen / readable for tumors A to D in one of them |
 | `lineorigin_pairs.tsv` | 16 stocks compared two by two, tumor D studies included: the evidence for tumors B and C. Rule: METHODS, "Tumors B and C" |
 | `tumor_a_sites.tsv` | The 804 sites that define tumor A (GRCm39) |
 | `studies.tsv`, `make_studies.py` | GEO numbers and titles, and the script that fetches them |

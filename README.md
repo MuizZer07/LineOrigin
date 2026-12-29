@@ -4,9 +4,8 @@
 
 | | |
 |---|---|
-| **[Look up a study](https://muizzer07.github.io/LineOrigin/)** | Which tumor is in the data of a paper? 525 public studies, with the evidence and who says so |
+| **[Look up a study](https://muizzer07.github.io/LineOrigin/)** | Which tumor is in the data of a paper? 527 public studies, with the evidence and who says so |
 | **[Check your own sample](https://muizzer07.github.io/LineOrigin/checker/)** | Drop your sequencing files, RNA or DNA. The answer is worked out in your browser; the files are not uploaded. No files at hand? Three examples are on the page, with a [step-by-step tutorial](https://muizzer07.github.io/LineOrigin/checker/tutorial.html) |
-
 Free, no account, nothing to install.
 
 
@@ -28,7 +27,7 @@ mutations [1, 2]. Two studies that seem to disagree may have used different tumo
 (a colon tumor induced in 1975), what item 290 claims and on what evidence, what speaks against it, what is still open, and the public rules for applying,
 including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 should read, because public work on it already exists.
 
-![Number of public MC38 studies by tumor: A 225, B 114, C 14, D 2, another line 7, more than one 4, no call 159](docs/figures/studies_by_tumor.png)
+![Number of public MC38 studies by tumor: A 227, B 114, C 14, D 2, another line 7, more than one 4, no call 159](docs/figures/studies_by_tumor.png)
 
 ## When it helps
 | You are... | LineOrigin tells you | Go to |
@@ -44,7 +43,7 @@ including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 
 - **Start from a paper, not from raw data.** Type a study number, a paper title or a PubMed ID.
 - **Every source keeps its own voice.** Costa 2026 [1], Wilder 2026 [2], Rodrigues 2026 [3] (single cells) and our own analysis stand side by side, and you see whether they agree.
 - **See the evidence.** Most studies open into pictures of the numbers behind the call, sample by sample; single-cell studies into the counts of marks.
-- **"We don't know" is an answer.** 159 of the 525 studies have no call, and the page says so. Weak calls are marked.
+- **"We don't know" is an answer.** 159 of the 527 studies have no call, and the page says so. Weak calls are marked.
 - **You can check it, and correct it.** One command rebuilds the table from fixed versions of the sources, and every study has a "Report an error" link.
 
 ## The checker for your own sample
@@ -53,12 +52,13 @@ including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 
 *One million read pairs of a public tumor B sample. Below this, the page lists eight known targets.*
 
 - **Try it first.** The page has a bulk RNA, a single-cell and a DNA example with real public reads, and a [tutorial](https://muizzer07.github.io/LineOrigin/checker/tutorial.html) that explains each answer.
-- **For bulk RNA, single cells and DNA** (FASTQ files; you choose which). Spatial data and kits that read probes instead of the RNA are not supported.
-- **Two answers.** Ours, from about 8,500 marks found in our own alignments, and beside it that of [mc38id](https://github.com/gustavolac/mc38id) [1]. If they contradict each other, no tumor is named.
-- **Tested once on 56 public samples, by rules fixed before.** All 17 MC38 samples were named rightly, and none of the 39 others was called MC38. With few reads we named the right tumor more often than mc38id with its extra rule for few reads (94 % against 86 %), and with little tumor in the sample too (79 % against 55 %).
+- **For bulk RNA, single cells, spatial data and DNA** (FASTQ files; you choose which). Kits that read probes instead of the RNA are not supported.
+- **Two answers.** Ours, from about 8,500 marks, most of them found in our own alignments, and beside it that of [mc38id](https://github.com/gustavolac/mc38id) [1]. If they contradict each other, no tumor is named.
+- **Tested once on 56 public samples, by rules fixed before.** All 17 MC38 samples were named rightly, and none of the 39 others was called MC38. With few reads we named the right tumor more often than mc38id with its extra rule for few reads (94 % against 86 %), and with little tumor in the sample too (79 % against 55 %); these are random parts and made-up mixtures of the same samples.
 - **Single cells have a stricter rule of their own.** The rule for bulk RNA had failed on 67 single-cell samples: 3 of 26 MC38 samples got a wrong or an extra name, and 1 of 41 others was called MC38. With the stricter rule, on 80 new samples, 28 of 29 MC38 samples got the same tumor as an earlier call of their study, which is agreement and not proof (one could not be read), and none of the 46 others that could be read was called MC38. 0 of 46 still allows up to 7.7 %. On those 80 samples the old rule did as well; the case for the stricter one is the first test. Targets are not shown for single cells.
-- **DNA has its own rule too**, for exomes and whole genomes. Tested on 59 other public DNA samples, by rules fixed before: all 6 samples of tumor A were named rightly, and none of the 50 others that could be read was called MC38 (up to 7 % is still possible). One of the six came from a study whose RNA had helped to build our marks. Not tested: tumors B, C and D, and whole genomes of MC38. mc38id with its mode for few reads did as well. Targets are not shown.
-- **What failed in bulk RNA:** two samples of other lines got a wrong name, and the share of tumor A comes out at about half. "No MC38 tumor found" does not rule one out. [The whole test](docs/checker/README.md).
+- **DNA has its own rule too**, for exomes and whole genomes. Tested on 59 other public DNA samples, by rules fixed before: all 6 samples of tumor A were named rightly, and none of the 50 others that could be read was called MC38 (up to 7 % is still possible; one of the 50 could only be read from four places of its file, and the page reads the start). One of the six came from a study whose RNA had helped to build our marks. Not tested: tumors B, C and D, and whole genomes of MC38. mc38id with its mode for few reads did as well. Targets are not shown.
+- **Spatial data** (Visium without probes) use the rule for single cells. Tested on 53 public slides, by rules fixed before: all 4 MC38 slides were named tumor A, and none of the 45 others that could be read was called MC38 (up to 7.9 % is still possible; for 15 of the 45 the answer was "cannot be told"). The 4 slides come from two studies that we had looked at before, so how well it finds MC38 elsewhere is not known. Tumors B, C and D were not tested. One answer for the whole slide, no targets.
+- **What failed in bulk RNA:** the rule called one sample of liver cells (Hepa1-6) LLC, and gave a 4T1 sample the name LLC beside the right one; the page now says only "possibly LLC" unless mc38id agrees. And the estimate of how much of a sample is tumor A comes out at about half of the true share. "No MC38 tumor found" does not rule one out. [The whole test](docs/checker/README.md).
 
 ## How far can you trust the lookup?
 - Where both Costa 2026 and Wilder 2026 name one of the four tumors, they agree in all 79 studies.
@@ -68,6 +68,7 @@ including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 
 - The 25 single-cell calls of Rodrigues 2026 rest on few reads and on the marks of Costa 2026. Weak ones are marked as such in the table.
 - We read one sample for each of 86 more single-cell studies and could name the tumor in 50. In 33 of them mc38id fits our call ("firm"); the other 17 are "ours alone". Two of the 50 are samples that were also deposited under another study number ([Methods](METHODS.md)).
 - We read DNA (an exome or a genome) for 10 more studies: 8 show tumor A, 1 tumor B, and 1 labelled MC38 shows none of the four. In a test fixed before, all 6 known samples of tumor A were named rightly and none of 50 others that could be read was called MC38; up to 7 % is still possible. Tumors B, C and D were not in that test.
+- For 2 more studies we read Visium slides: 9 MC38 slides in all, each of them tumor A. mc38id names it too in 6 of the 9 and sees too little in the others.
 
 ![Share of tumor A mutations carried by each of our 26 stocks: 79 to 91 % in tumor A stocks, under 4 % in tumor B and C stocks](docs/figures/marker_evidence.png)
 
@@ -101,7 +102,7 @@ python3 build_table.py --check      # Python 3.9 or later, no packages; download
 ```
 
 ## What comes next
-A look at spatial data.
+A Python library, and other cell lines.
 
 ## Cite
 **If LineOrigin helped you, please cite LineOrigin**, also when the call itself comes from Costa 2026, Wilder 2026 or Rodrigues 2026. Then cite the source of the call too, [1], [2] or [3].

@@ -75,3 +75,9 @@ def test_single_cells_refuse_empty_files_and_pairs_in_one_file(tmp_path):
 @pytest.mark.parametrize("kind,names", [("bulk", ["A"]), ("cells", ["C"]), ("dna", ["A"])])
 def test_the_examples_through_the_worker(kind, names):
     assert ask(kind, *sorted(X.glob(f"example_{kind}_*.gz")))["names"] == names
+
+
+def test_spatial_data_are_read_like_single_cells():
+    """One rule and one way to read for both, as tested; only the words of the page differ."""
+    files = sorted(X.glob("example_cells_*.gz")); assert ask("spatial", *files) == ask("cells", *files)
+    page = (HERE / "page.js").read_text(encoding="utf-8"); assert 'r.spatial ? spatialVerdict(r) : r.cells ? cellVerdict(r)' in page

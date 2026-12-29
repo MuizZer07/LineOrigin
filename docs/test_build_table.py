@@ -54,3 +54,10 @@ def test_the_same_reads_point_at_each_other_and_say_the_same():
 def test_no_call_says_why():
     row = {"study": "x", "final_assignment": "not assigned (too few covered sites)", "registered_call": "no call"}
     assert "little tumor" in b.wilder(row)[1] and "too few" in b.wilder(row | {"registered_call": "not readable"})[1]
+
+
+def test_our_spatial_calls_say_what_was_read():
+    row = dict(run="r", call="A", label="firm", note="n", A="5/9", B="0/3", C="0/4", D="0/5")
+    assert b.own_spatial(row) == ("A", "Visium slides; firm: n", "5/9", "r")
+    table = {r["study"]: r for r in b.local("table.tsv") if r["lineorigin_spatial"]}
+    assert {s: (r["tumor"], r["agreement"], r["named_by"]) for s, r in table.items()} == dict.fromkeys(["PRJNA1142005", "PRJNA872761"], ("A", "one source", "lineorigin_spatial"))

@@ -8,8 +8,8 @@ async function* chunks(file) {
   try { for (;;) { const { done, value } = await r.read(); if (cancelled) throw new Cancelled(); if (done) return; yield value; } } finally { r.cancel().catch(() => {}); }
 }
 
-/** Single cells: only the files with the gene reads, and 2 million spots in all, as in the test. */
-async function cells(list) {
+/** Single cells and spatial data: only the files with the gene reads, and 2 million spots in all, as in both tests. The rule is the same; the page words the answer by the kind. */
+async function cells(list, spatial) {
   const heads = await Promise.all(list.map(async f => ({ name: f.name, ...peek(new Uint8Array(await f.slice(0, 262144).arrayBuffer())) }))), { read, others, skipped } = geneFiles(heads);
   const counter = new CellCounter(panel), files = [], total = read.reduce((s, i) => s + list[i].size, 0); let before = 0, told = 0;
   for (const [k, i] of read.entries()) {
@@ -22,7 +22,7 @@ async function cells(list) {
   for (const x of skipped) if (x.why === "short") {
     try { await countFile(new ShortOnly(panel), chunks(list[x.file]), { limit: SPOTS }); } catch (e) { if (!(e instanceof Cancelled)) e.message = `${list[x.file].name}: ${e.message}`; throw e; }
   }
-  postMessage({ result: { ...cellReport(counter), files, skipped: skipped.map(x => ({ name: list[x.file].name, why: x.why })) } });
+  postMessage({ result: { ...cellReport(counter), spatial, files, skipped: skipped.map(x => ({ name: list[x.file].name, why: x.why })) } });
 }
 
 /** DNA: a million spots in all, both reads of each, as in the test. */
@@ -50,7 +50,7 @@ onmessage = async ({ data }) => {
   if (data.cancel) { cancelled = true; return; }
   cancelled = false;
   try {
-    if (data.kind === "cells") return await cells(data.files);
+    if (data.kind === "cells" || data.kind === "spatial") return await cells(data.files, data.kind === "spatial");
     if (data.kind === "dna") return await dna(data.files, data.single);
     const counter = new Counter(panel), total = data.files.reduce((s, f) => s + f.size, 0), files = [];
     const heads = await Promise.all(data.files.map(async f => { const b = new Uint8Array(await f.slice(0, 262144).arrayBuffer()); return { name: f.name, header: firstLine(b), length: peek(b).length }; })), group = pairFiles(heads, data.single);
