@@ -100,7 +100,7 @@ These matter for this conjecture in particular, because public work on it alread
 - **Terms 3.7.** "An application is not eligible for selection if results published before the date of the application already validate or refute the
   Conjecture." The FAQ puts it shorter: "Tests of the conjecture that are already published don't qualify."
 
-Costa 2026, Wilder 2026, Rodrigues 2026 and LineOrigin are all public, and all four read public data on this conjecture. Whether that affects an application is Anthropic's
+Costa 2026, Wilder 2026, Rodrigues 2026, Barra 2026, French 2026 and LineOrigin are all public, and all six read public data on this conjecture. Whether that affects an application is Anthropic's
 decision. On 25 December 2026 the page of item 290 still showed the button *Apply for a grant*, and the item was not among the supported findings. Before you invest
 time, ask at claude-conjectures@anthropic.com, the address that the FAQ gives for questions, and name the published work in your application. If item 290 is closed
 to you, the [catalog](https://conjectures.claude.com) has several hundred others.
@@ -108,8 +108,8 @@ to you, the [catalog](https://conjectures.claude.com) has several hundred others
 ## What LineOrigin adds
 This repository is not a test of the conjecture. It makes the existing public answers usable:
 
-- **527 public studies labelled MC38**, each with the answer of Costa 2026, Wilder 2026, Rodrigues 2026 (single cells) and our own analyses side by side, and whether they agree.
-- **159 studies with no answer**, shown as such instead of guessed.
+- **533 public studies labelled MC38**, each with the answer of Costa 2026, Wilder 2026, Rodrigues 2026 (single cells), Barra 2026, French 2026 and our own analyses side by side, and whether they agree.
+- **154 studies with no answer**, shown as such instead of guessed.
 - **The evidence behind each call**, sample by sample, as pictures and as tables you can download.
 - **A comparison of two studies**: did their data show the same tumor? With a link you can paste into a paper or an e-mail.
 - **A [checker for your own sample](https://muizzer07.github.io/LineOrigin/checker/)** that runs in the browser, for bulk RNA, single cells and DNA, with [its test and what failed](checker/README.md).

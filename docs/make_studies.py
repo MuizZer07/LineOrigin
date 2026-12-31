@@ -6,6 +6,7 @@ from pathlib import Path
 
 import build_table
 import calls
+import more_sources
 import single_cell
 
 NCBI = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
@@ -24,7 +25,7 @@ def title(study):
 
 
 if __name__ == "__main__":
-    every = sorted(set().union(*calls.source_calls().values(), single_cell.studies(), {r["study"] for n in ("lineorigin_cells.tsv", "lineorigin_dna.tsv", "lineorigin_spatial.tsv") for r in build_table.local(n)}))
+    every = sorted(set().union(*calls.source_calls().values(), single_cell.studies(), more_sources.barra(), more_sources.french()[0], {r["study"] for n in ("lineorigin_cells.tsv", "lineorigin_dna.tsv", "lineorigin_spatial.tsv") for r in build_table.local(n)}))
     path, old = Path(__file__).with_name("studies.tsv"), {}
     if "--new" in sys.argv:
         with open(path, encoding="utf-8", newline="") as f:

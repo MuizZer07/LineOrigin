@@ -30,7 +30,7 @@ This is not a ranking. The samples are few, we chose them, and one of the four m
 | mc38id [1] | 89 | 1 | 0.0 to 6.1 % | 85 | 3 |
 | Wilder's rule as written [2] | 89 | 14 | 8.9 to 25.0 % | 36 | 39 |
 | Wilder's rule with the extra marks | 89 | 1 | 0.0 to 6.1 % | 49 | 39 |
-| MC38-Check, default setting [5] | 89 | 63 | 60.2 to 79.9 % | 26 | 0 |
+| MC38-Check, default setting [7] | 89 | 63 | 60.2 to 79.9 % | 26 | 0 |
 | LineOrigin, limited version | 26 | 0 | 0.0 to 13.2 % | 16 | 10: 9 turned away by its strain check, 1 with too few readable sites |
 
 On the same 26 samples that LineOrigin got: mc38id 0 false calls, MC38-Check 21, Wilder's rule 5, or 0 with the extra marks.
@@ -80,4 +80,4 @@ The shares are of reads, not of cells, and rest on one sample per tumor. mc38id 
 ## Files
 Everything is in [check_0_2/](check_0_2/README.md): plan, sample list with every rejected sample and its reason, scripts, all answers.
 
-[1], [2] and [5]: see the [reference list](../REFERENCES.md). Versions: mc38id `f2fb1c7`, Wilder 2026 `1d55db6`, MC38-Check `388cbc0`.
+[1], [2] and [7]: see the [reference list](../REFERENCES.md). Versions: mc38id `f2fb1c7`, Wilder 2026 `1d55db6`, MC38-Check `388cbc0`.

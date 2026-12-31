@@ -19,23 +19,27 @@ def test_a_wrong_count_stops_the_build(cell):
         e.pair(cell)
 
 
-def test_only_unconfirmed_single_cell_calls_are_weak():
+def test_which_calls_are_weak():
     if not shutil.which("node"):
         pytest.skip("needs node")
-    rule = re.search(r"const weak=.*?;(?=  )", Path(__file__).with_name("page.html").read_text(encoding="utf-8")).group(0)
+    rule = re.search(r"const REASONS=.*?every\(Boolean\);", Path(__file__).with_name("page.html").read_text(encoding="utf-8"), re.S).group(0)
     rows = json.dumps(stored("table.tsv"))
     out = subprocess.run(["node", "-e", f"{rule}console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0)).filter(weak).map(r=>r.study)))"],
                          input=rows, capture_output=True, text=True, check=True).stdout
     alone = {r["study"] for r in stored("table.tsv") if r["named_by"] in ("lineorigin_cells", "lineorigin_dna")}
     theirs, ours = [s for s in json.loads(out) if s not in alone], [s for s in json.loads(out) if s in alone]
+    rows = {r["study"]: r for r in stored("table.tsv")}
+    new = {s for s in theirs if rows[s]["barra_2026"] or rows[s]["french_2026"]}
+    assert new == {"PRJNA807316", "PRJNA836911", "PRJNA1491392", "PRJNA1110293"}          # tumor C by Barra 2026 alone, twice; tumor C by French 2026 alone; tumor B by few marks of ours and an untested match of French 2026
+    theirs = [s for s in theirs if s not in new]
     assert theirs == ["PRJNA1200040", "PRJNA1261905", "PRJNA1391446", "PRJNA1468071", "PRJNA850409", "PRJNA850413"]
-    assert ours == sorted([r["study"] for r in stored("lineorigin_cells.tsv") if r["label"] == "ours alone"] + ["PRJNA1110293", "PRJNA1145300"]) and len(ours) == 19
+    assert ours == sorted([r["study"] for r in stored("lineorigin_cells.tsv") if r["label"] == "ours alone"] ) and len(ours) == 17          # not PRJNA1145300: French 2026 names tumor A there too, from the same genome
 
 
 def test_every_row_belongs_to_a_study_of_the_table():
-    # every study has evidence rows, except exactly those that only a single-cell source or our reading of DNA or slides covers
+    # every study has evidence rows, except exactly those that only a single-cell source or our reading of DNA or slides, or Barra 2026 or French 2026, covers
     studies = {r["study"] for r in stored("table.tsv") if r["costa_2026"] or r["wilder_2026"] or r["lineorigin"]}
-    assert all(r["rodrigues_2026"] or r["lineorigin_cells"] or r["lineorigin_dna"] or r["lineorigin_spatial"] for r in stored("table.tsv") if r["study"] not in studies)
+    assert all(r["rodrigues_2026"] or r["lineorigin_cells"] or r["lineorigin_dna"] or r["lineorigin_spatial"] or r["barra_2026"] or r["french_2026"] for r in stored("table.tsv") if r["study"] not in studies)
     runs, changes = stored("evidence_runs.tsv"), stored("evidence_changes.tsv")
     assert {r["study"] for r in runs + changes} == studies
     assert len({r["run"] for r in runs}) == len(runs) and len({r["study"] for r in changes}) == len(changes)

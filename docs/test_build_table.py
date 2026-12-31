@@ -48,7 +48,7 @@ def test_our_dna_calls_say_what_was_read():
 def test_the_same_reads_point_at_each_other_and_say_the_same():
     table = {r["study"]: r for r in b.local("table.tsv")}
     pairs = {s: r["same_data_as"] for s, r in table.items() if r["same_data_as"]}
-    assert len(pairs) == 4 and all(pairs[o] == s and table[o]["tumor"] == table[s]["tumor"] for s, o in pairs.items())
+    assert len(pairs) == 6 and all(pairs[o] == s and table[o]["tumor"] == table[s]["tumor"] for s, o in pairs.items())
 
 
 def test_no_call_says_why():

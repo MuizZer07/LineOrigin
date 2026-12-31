@@ -1,7 +1,7 @@
 # Methods
 
 ## The combined table
-One row per study (BioProject). We take the study calls of Costa 2026, Wilder 2026 and Rodrigues 2026 from fixed versions of their tables, checked by SHA-256, and translate
+One row per study (BioProject). We take the study calls of Costa 2026, Wilder 2026, Rodrigues 2026 and Barra 2026 from fixed versions of their tables, checked by SHA-256, and translate
 their words into one vocabulary (`calls.py`). A word the script does not know stops the build.
 
 | Agreement | Meaning |
@@ -12,11 +12,15 @@ their words into one vocabulary (`calls.py`). A word the script does not know st
 | one source | Only one names something |
 | no call | None does |
 
-A source that read a study without a call does not count against the others.
+A source that read a study without a call does not count against the others. That holds also for "not A", the final answer of Barra 2026 for 36 studies: in the two where another source names tumor A, PRJNA719748 and PRJDB38485, the page says it beside the verdict.
 
 **Single cells.** Rodrigues 2026 read 10x single-cell libraries, one or two samples per study, with the marks of Costa 2026 and a rule for few reads: at least 5 marks of a tumor seen and p < 0.0001. We take over
 every MC38 study that this source could read (49: 25 with a tumor, 24 without), not its control samples. 43 of them are new in the table. If the author's comparison shows that the stricter rule of mc38id for few reads does not name the
 same tumor, or if the sample is not in that comparison, the note says so (6 studies). These calls are not independent of Costa 2026.
+
+**Barra 2026 and French 2026.** Added on 31 December 2026. Barra 2026 read one RNA run of each study with marks of its own. Its limits for tumor A were fixed before its main round. The marks and groups for the other tumors were made after its author had seen data, without limits fixed before; its author calls them exploratory. In PRJNA807316 no read covers Kras G13R, so its call for tumor C rests on the other marks (84 of 134). We take the groups of its tables as they are; the 34 studies that it chose but gives no result for are left out. French 2026 has no table of studies: we took by hand the 29 that its text names by number (`french_calls.tsv`, with the place in the text). They are 28 of the 56 studies that get a tumor there, and one that could not be read. The others are given as totals only and are missing here. Both use letters or names of their own for the tumors, which we translated by their mutations. French 2026 marks its tumor B as an untested match, and found some RNA of tumor A in its samples of tumor C.
+
+**Weak calls.** When two studies are compared, a call is "weak" if every source behind it is weak: a single-cell or DNA call that mc38id does not confirm, that was not compared with it, or that rests on few marks, a group of Barra 2026 other than A, or tumor B or C by French 2026.
 
 **Our own single-cell calls.** We read one sample for each of 86 single-cell studies that name MC38 and had no call (67 of them new in the table). They come from 133 such studies that a search of the European Nucleotide Archive returned;
 the others had a call, had been read in a test, or could not be read, and two (PRJDB36258, PRJDB38380) turned out not to name MC38 at all. The rule: a tumor is named if the method of our checker page names it in the sample, its signal is at least 1 % of that of a pure sample
@@ -72,7 +76,7 @@ lists of each stock's own mutations.
 **Status.** Exploratory. The rules for tumor A were amended once after first results were seen, because a control demanded exact equality that the method cannot give. No call changed.
 
 ## Do our calls agree with the sources?
-For 16 stocks we fixed the rule before we looked up what the sources say. We froze the plan, the comparison script and our own calls with Bio-STEWARD 1.5.0 [8], which stores a fingerprint of each file and reports any later change. Its record is in our development history, which is not public, so you still have to take our word. Rule: "consistent" needs at least 8 comparable stocks, 3 of them not tumor A, and no disagreement.
+For 16 stocks we fixed the rule before we looked up what the sources say. We froze the plan, the comparison script and our own calls with Bio-STEWARD 1.5.0 [10], which stores a fingerprint of each file and reports any later change. Its record is in our development history, which is not public, so you still have to take our word. Rule: "consistent" needs at least 8 comparable stocks, 3 of them not tumor A, and no disagreement.
 
 | | Stocks | Agree | Disagree |
 |---|---|---|---|
@@ -89,15 +93,15 @@ For 16 stocks we fixed the rule before we looked up what the sources say. We fro
 `lineorigin_calls.tsv` marks each stock's set (`check_set`), so the counts can be repeated.
 
 ## The test of the checkers (0.2)
-Question, samples, numbers and limits: [CHECKERS](docs/CHECKERS.md). Rules: [the plan](docs/check_0_2/PLAN.md), frozen with Bio-STEWARD [8] before the first test sample was run. In short: 89 public RNA samples
+Question, samples, numbers and limits: [CHECKERS](docs/CHECKERS.md). Rules: [the plan](docs/check_0_2/PLAN.md), frozen with Bio-STEWARD [10] before the first test sample was run. In short: 89 public RNA samples
 labelled as six other mouse tumor lines or four normal tissues, one per study, taken in the order of a hash of the study number after the archive record was read. The first 15 million reads or read pairs. The outside
 checkers at fixed versions with their own settings; Wilder's rule as we wrote it down from the authors' scripts. A call counts as false if tumor A, B, C or D is named, alone or in a mixture. Exact 95 % intervals. Exploratory: no hypothesis was tested.
 
 ## The checker for your own samples
-**Marks.** About 8,500 mutations as words of 31 letters, for tumors A to D and seven other mouse lines, most of them found in our own alignments (some of tumor A are from Schrörs 2023 [4]), and kept only if absent from the build samples of the other lines; marks that B and MCA205 share form a list of their own. **Rule.** Each mark adds evidence for or against a line, weighed by how often it is seen in
+**Marks.** About 8,500 mutations as words of 31 letters, for tumors A to D and seven other mouse lines, most of them found in our own alignments (some of tumor A are from Schrörs 2023 [6]), and kept only if absent from the build samples of the other lines; marks that B and MCA205 share form a list of their own. **Rule.** Each mark adds evidence for or against a line, weighed by how often it is seen in
 the samples used for building. A name needs a fixed score and marks in at least 4 places. Tumor B and MCA205 are told apart by marks that only one of them has; if these do not decide, the answer is "tumor B or MCA205". Beside it stands the standard rule of mc38id with its own marks, without its mode for few reads.
 
-**Test.** Marks, rule and the claims to be tested were frozen with Bio-STEWARD [8] before 56 public samples were read once. Four of six claims were met. Numbers, failures and limits: [the checker](docs/checker/README.md). For single cells, spatial data and DNA the page uses the rules described above for our own calls. For DNA it reads only the start of the files, not four places.
+**Test.** Marks, rule and the claims to be tested were frozen with Bio-STEWARD [10] before 56 public samples were read once. Four of six claims were met. Numbers, failures and limits: [the checker](docs/checker/README.md). For single cells, spatial data and DNA the page uses the rules described above for our own calls. For DNA it reads only the start of the files, not four places.
 
 ## Made with AI
 Code, analysis and text were written with Claude (Anthropic) under human direction. Costa 2026 states that its analysis, code and text were produced by Claude

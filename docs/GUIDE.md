@@ -11,9 +11,9 @@ share almost none. So the mutations in a data set show which tumor it holds, wha
 
 | Tumor | Known by | Seen in |
 |---|---|---|
-| **A** | Ptpn11 G503V, Trp53 G242V | 227 studies |
+| **A** | Ptpn11 G503V, Trp53 G242V | 233 studies |
 | **B** | Kras G12C, Trp53 R245L | 114 studies |
-| **C** | Kras G13R | 14 studies |
+| **C** | Kras G13R | 17 studies |
 | **D** | Apc Q186*, Trp53 G263V | 2 studies |
 
 A name such as "Kras G12C" means: in the gene Kras, building block 12 of the protein changed from G to C.
@@ -59,7 +59,7 @@ We read one sample for each of 86 single-cell studies. Its call can carry these 
 |---|---|
 | one single-cell sample | One sample stands for the whole study. Another sample may differ |
 | firm | mc38id, which we ran on the same reads, fits our call. For tumor B it may say "tumor B or MCA205"; the note tells you |
-| ours alone | mc38id sees too little in these reads to name a tumor. Read it with care; a comparison with such a study says "possibly" |
+| ours alone | mc38id sees too little in these reads to name a tumor. Read it with care; a comparison with such a study says "possibly", unless a source that is not weak names the tumor too |
 | no tumor seen | Often because the sample was sorted for immune cells. It does not mean that the study did not use MC38 |
 | shares a sample with | The reads of this sample were also deposited under another study number. An equal answer there is no second proof |
 
@@ -70,7 +70,7 @@ For 10 studies we read one exome (the DNA of the genes) or one genome. The words
 
 | Words | Meaning |
 |---|---|
-| few marks | Both methods name the tumor, but on few marks, and our test on DNA had no sample of that tumor. Weaker than "firm"; a comparison says "possibly" |
+| few marks | Both methods name the tumor, but on few marks, and our test on DNA had no sample of that tumor. Weaker than "firm"; a comparison says "possibly", unless a source that is not weak names the tumor too |
 | no tumor A to D seen | Many marks could be read, and no pattern of the four tumors was seen. That is stronger than "too few marks", but no proof that MC38 is absent: a little tumor in DNA was not tested, and it is one sample only |
 
 ## Reading our calls from slides
@@ -118,6 +118,7 @@ The test of 0.2 did not ask whether a checker names the *right* MC38 tumor. The 
 | Answer | Meaning |
 |---|---|
 | Sources agree | Two or more analyses name the same tumor |
+| ... but Barra 2026 says not A | Another source names tumor A, and Barra 2026 read enough marks in one run and found no tumor A there. True of two studies |
 | One source names it | Only one analysis read the study, or only one could name a tumor |
 | Sources partly agree | For example, one saw two tumors and the other saw one of them |
 | No call | At least one source read the study, and none names a tumor. The reason stands beside it |
@@ -134,7 +135,7 @@ The test of 0.2 did not ask whether a checker names the *right* MC38 tumor. The 
 
 **Which tumor is the original MC38?** Not known.
 
-**Can all sources be wrong together?** Yes. They read the same public data and had help from the same AI, Claude. That is a reason to look at the evidence yourself.
+**Can all sources be wrong together?** Yes. They read the same public data, and at least Costa 2026, Wilder 2026, French 2026 and we had help from the same AI, Claude. That is a reason to look at the evidence yourself.
 
 **I found an error.** Choose *Report an error* on the study. It opens a form on GitHub.
 
@@ -159,11 +160,11 @@ In a spreadsheet, import the evidence tables as **text**. Otherwise a count such
 | `study`, `gse`, `title`, `deposited` | Study number, GEO number, title and date of the deposit |
 | `tumor` | `A`, `B`, `C`, `D`, `other` (another line or tumor), `mixed` (more than one), `none`. Empty if the sources conflict |
 | `agreement`, `named_by` | How that was reached, and which sources name something |
-| `costa_2026`, `wilder_2026`, `lineorigin`, `rodrigues_2026`, `lineorigin_cells`, `lineorigin_dna`, `lineorigin_spatial` | The answer of each source. Empty: it did not read the study |
+| `costa_2026`, `wilder_2026`, `lineorigin`, `rodrigues_2026`, `lineorigin_cells`, `lineorigin_dna`, `lineorigin_spatial`, `barra_2026`, `french_2026` | The answer of each source. Empty: no result of this source is included here |
 | `..._note` | What the source adds, in our short words |
 | `wilder_2026_sites` | Mutated / readable places of tumor A |
 | `rodrigues_2026_sites`, `lineorigin_cells_sites`, `lineorigin_dna_sites`, `lineorigin_spatial_sites` | Single cells, DNA and slides: marks of the named tumor seen / readable |
-| `wilder_2026_run`, `lineorigin_run`, `rodrigues_2026_run`, `lineorigin_cells_run`, `lineorigin_dna_run`, `lineorigin_spatial_run` | The sample that was read |
+| `wilder_2026_run`, `lineorigin_run`, `rodrigues_2026_run`, `lineorigin_cells_run`, `lineorigin_dna_run`, `lineorigin_spatial_run`, `barra_2026_run`, `french_2026_run` | The sample that was read |
 | `same_data_as` | The study that holds the reads of one sample too, under its own number |
 | `pmid`, `paper`, `paper_note` | The paper as linked by the sources, and whether it was retracted |
 
@@ -191,5 +192,5 @@ In a spreadsheet, import the evidence tables as **text**. Otherwise a count such
 | `label` | `contradicted` if the sample's data speak against its label |
 
 ## Where the numbers come from
-Costa 2026, Wilder 2026 and Rodrigues 2026 published them; we show them unchanged. The full citations are in the [references](../REFERENCES.md), and our own analysis is in the
+Costa 2026, Wilder 2026 and Rodrigues 2026 published them; we show them unchanged. Of Barra 2026 and French 2026 the page shows the call only. The full citations are in the [references](../REFERENCES.md), and our own analysis is in the
 [methods](../METHODS.md). Please cite the source of a number together with LineOrigin.

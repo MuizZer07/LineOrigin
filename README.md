@@ -4,14 +4,14 @@
 
 | | |
 |---|---|
-| **[Look up a study](https://muizzer07.github.io/LineOrigin/)** | Which tumor is in the data of a paper? 527 public studies, with the evidence and who says so |
+| **[Look up a study](https://muizzer07.github.io/LineOrigin/)** | Which tumor is in the data of a paper? 533 public studies, with the evidence and who says so |
 | **[Check your own sample](https://muizzer07.github.io/LineOrigin/checker/)** | Drop your sequencing files, RNA or DNA. The answer is worked out in your browser; the files are not uploaded. No files at hand? Three examples are on the page, with a [step-by-step tutorial](https://muizzer07.github.io/LineOrigin/checker/tutorial.html) |
 Free, no account, nothing to install.
 
 
 [Guide](docs/GUIDE.md) · [How the checker was tested](docs/checker/README.md) · [Other checkers, tested](docs/CHECKERS.md) · [The conjecture and the grant](docs/CONJECTURE.md) · [Table](docs/table.tsv) · [Methods](METHODS.md) · [References](REFERENCES.md)
 
-![The lookup page after a search for one study: tumor C, and all three sources agree](docs/figures/page_search.png)
+![The lookup page after a search for one study: tumor C, and all four sources agree](docs/figures/page_search.png)
 
 **Watch the demo of the lookup (1:48):** search a study, see the evidence, compare two papers.
 
@@ -27,7 +27,7 @@ mutations [1, 2]. Two studies that seem to disagree may have used different tumo
 (a colon tumor induced in 1975), what item 290 claims and on what evidence, what speaks against it, what is still open, and the public rules for applying,
 including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 should read, because public work on it already exists.
 
-![Number of public MC38 studies by tumor: A 227, B 114, C 14, D 2, another line 7, more than one 4, no call 159](docs/figures/studies_by_tumor.png)
+![Number of public MC38 studies by tumor: A 233, B 114, C 17, D 2, another line 9, more than one 4, no call 154](docs/figures/studies_by_tumor.png)
 
 ## When it helps
 | You are... | LineOrigin tells you | Go to |
@@ -41,9 +41,9 @@ including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 
 
 ## The lookup
 - **Start from a paper, not from raw data.** Type a study number, a paper title or a PubMed ID.
-- **Every source keeps its own voice.** Costa 2026 [1], Wilder 2026 [2], Rodrigues 2026 [3] (single cells) and our own analysis stand side by side, and you see whether they agree.
+- **Every source keeps its own voice.** Costa 2026 [1], Wilder 2026 [2], Rodrigues 2026 [3] (single cells), Barra 2026 [4], French 2026 [5] and our own analysis stand side by side, and you see whether they agree.
 - **See the evidence.** Most studies open into pictures of the numbers behind the call, sample by sample; single-cell studies into the counts of marks.
-- **"We don't know" is an answer.** 159 of the 527 studies have no call, and the page says so. Weak calls are marked.
+- **"We don't know" is an answer.** 154 of the 533 studies have no call, and the page says so. Weak calls are marked.
 - **You can check it, and correct it.** One command rebuilds the table from fixed versions of the sources, and every study has a "Report an error" link.
 
 ## The checker for your own sample
@@ -62,9 +62,10 @@ including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 
 
 ## How far can you trust the lookup?
 - Where both Costa 2026 and Wilder 2026 name one of the four tumors, they agree in all 79 studies.
+- Where both Barra 2026, with marks of its own, and an earlier source name something, they name the same in 178 of 180 studies; in one of the others they saw several tumors, and in one they describe another line differently. In two more studies Barra 2026 finds no tumor A where another source names it; the page says so.
 - We analysed 31 stocks with a different method and could name the tumor in 26. For 16 of them we fixed the rule of comparison before we looked: all 16 agree.
   With 16 stocks, a disagreement rate of up to 21 % is still possible ([Methods](METHODS.md)).
-- All sources read the same public data. Costa 2026, Wilder 2026 and we used the same AI, Claude, for the analysis or its code. They may share blind spots.
+- All sources read the same public data. At least Costa 2026, Wilder 2026, French 2026 and we used the same AI, Claude, for the analysis or its code. They may share blind spots.
 - The 25 single-cell calls of Rodrigues 2026 rest on few reads and on the marks of Costa 2026. Weak ones are marked as such in the table.
 - We read one sample for each of 86 more single-cell studies and could name the tumor in 50. In 33 of them mc38id fits our call ("firm"); the other 17 are "ours alone". Two of the 50 are samples that were also deposited under another study number ([Methods](METHODS.md)).
 - We read DNA (an exome or a genome) for 10 more studies: 8 show tumor A, 1 tumor B, and 1 labelled MC38 shows none of the four. In a test fixed before, all 6 known samples of tumor A were named rightly and none of 50 others that could be read was called MC38; up to 7 % is still possible. Tumors B, C and D were not in that test.
@@ -72,7 +73,7 @@ including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 
 
 ![Share of tumor A mutations carried by each of our 26 stocks: 79 to 91 % in tumor A stocks, under 4 % in tumor B and C stocks](docs/figures/marker_evidence.png)
 
-![Studies per year of deposit by tumor; in 2026 there were 41 of tumor A and 40 of tumor B](docs/figures/tumors_by_year.png)
+![Studies per year of deposit by tumor; in 2026 there were 42 of tumor A and 40 of tumor B](docs/figures/tumors_by_year.png)
 
 ## Can you trust other MC38 checkers?
 This is a test of other programs, made in 0.2, before our checker page existed. How often does a tool say "MC38" when the sample is labelled as something else? We gave 89 bulk RNA samples of other mouse tumors or normal
@@ -92,7 +93,7 @@ tissue to two public programs (mc38id, MC38-Check) and to Wilder's written rule,
 - The tumor from the supplier's name. Costa 2026 found tumors A, B and D in studies that name the same supplier.
 - Whether B is a colon tumor. It shares about 500 mutations with data deposited as MCA205, a fibrosarcoma line [1].
 - Whether a paper's conclusion changes, or whether a drug will work. That is not tested here.
-- Tumor D rests on two studies. Costa 2026, Wilder 2026, Rodrigues 2026 and LineOrigin are not peer reviewed.
+- Tumor D rests on two studies. Costa 2026, Wilder 2026, Rodrigues 2026, Barra 2026, French 2026 and LineOrigin are not peer reviewed.
 
 ## Rebuild the table
 The counts behind our own calls are [included](docs/README.md); the code that read those sequencing data is not yet.
@@ -105,10 +106,12 @@ python3 build_table.py --check      # Python 3.9 or later, no packages; download
 A Python library, and other cell lines.
 
 ## Cite
-**If LineOrigin helped you, please cite LineOrigin**, also when the call itself comes from Costa 2026, Wilder 2026 or Rodrigues 2026. Then cite the source of the call too, [1], [2] or [3].
+**If LineOrigin helped you, please cite LineOrigin**, also when the call itself comes from another source. Then cite the source of the call too, [1] to [5].
 
-> Khan M. *LineOrigin: which tumor is in a public MC38 dataset?* Zenodo, 2026.
+> Khan M. *LineOrigin: which tumor is in a public MC38 dataset?* Version 0.6.0. Zenodo, 2026.
 > https://doi.org/10.5281/zenodo.25646136
+
+This DOI stands for all versions and opens the newest. To cite exactly this table, use the DOI that Zenodo lists there for version 0.6.0.
 
 Example: "The tumor of each MC38 dataset was looked up in LineOrigin (Khan 2026), with calls from Costa 2026 and Wilder 2026."
 Other formats: "Cite this repository" on GitHub, or [CITATION.cff](CITATION.cff).
@@ -119,6 +122,10 @@ Other formats: "Cite this repository" on GitHub, or [CITATION.cff](CITATION.cff)
    [doi:10.5281/zenodo.25548103](https://doi.org/10.5281/zenodo.25548103)
 3. **Rodrigues 2026.** Rodrigues LF. *MC38 single-cell immunotherapy audit* (v1.1.0). Zenodo, 2026.
    [doi:10.5281/zenodo.25575724](https://doi.org/10.5281/zenodo.25575724)
+4. **Barra 2026.** Barra GB. *The standard MC38 neoantigen is absent from most public MC38 data.* Preprint announced, 2026.
+   [github.com/gbbarra/mc38-lineages](https://github.com/gbbarra/mc38-lineages)
+5. **French 2026.** French CW. *MC38 stock identity and carcinogen class.* Preprint, Zenodo, 2026.
+   [doi:10.5281/zenodo.25592692](https://doi.org/10.5281/zenodo.25592692)
 
 Versions, background and related work: [REFERENCES](REFERENCES.md).
 

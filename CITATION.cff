@@ -7,9 +7,9 @@ authors:
     given-names: Muiz
     affiliation: "Department of Computer Science, Wayne State University, Detroit, MI, USA"
     website: "https://github.com/MuizZer07"
-version: "0.5.0"
+version: "0.6.0"
 doi: 10.5281/zenodo.25646136
-date-released: 2026-12-29
+date-released: 2026-12-31
 repository-code: "https://github.com/MuizZer07/LineOrigin"
 url: "https://muizzer07.github.io/LineOrigin/"
 license:
@@ -42,3 +42,19 @@ references:
     year: 2026
     doi: 10.5281/zenodo.25575724
     notes: "Version 1.1.0, Zenodo"
+  - type: generic
+    title: "The standard MC38 neoantigen is absent from most public MC38 data"
+    authors:
+      - family-names: Barra
+        given-names: "Gustavo Barcelos"
+    year: 2026
+    url: "https://github.com/gbbarra/mc38-lineages"
+    notes: "Code and tables, commit 118aad3"
+  - type: article
+    title: "MC38 stock identity and carcinogen class"
+    authors:
+      - family-names: French
+        given-names: "Craig W."
+    year: 2026
+    doi: 10.5281/zenodo.25592692
+    notes: "Preprint, version 2, Zenodo"

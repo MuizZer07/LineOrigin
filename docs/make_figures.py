@@ -42,7 +42,7 @@ def studies(rows):
     ax.spines["bottom"].set_visible(False)
     ax.tick_params(length=0)
     finish(fig, "studies_by_tumor.png", f"{len(rows)} public MC38 studies: which tumor is in the data?",
-           "Number of studies. Calls by Costa 2026, Wilder 2026, Rodrigues 2026 and LineOrigin, combined.\nNo call: the sources read the study but could not name a tumor, often because the sample holds little tumor.")
+           "Number of studies. Calls by Costa, Wilder, Rodrigues, Barra and French (all 2026) and LineOrigin, combined.\nNo call: the sources read the study but could not name a tumor, often because the sample holds little tumor.")
 
 
 def years(rows):
