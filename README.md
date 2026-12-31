@@ -36,6 +36,7 @@ including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 
 | choosing public MC38 data to reuse | which tumor each study shows, and which studies have no answer | [Table](docs/table.tsv) |
 | planning a vaccine or drug experiment | whether targets such as Adpgk, Rpl18 or Kras G12C are seen in your reads | [Checker](https://muizzer07.github.io/LineOrigin/checker/) |
 | sequencing your own MC38 | which of the four tumors it is, with a second opinion beside our answer | [Checker](https://muizzer07.github.io/LineOrigin/checker/) |
+| growing B16, LLC, E0771, Hepa1-6, MB49, CT26, 4T1, Pan02, RENCA or EMT6 | whether bulk RNA of your culture has the mutations of that line | [Checker](https://muizzer07.github.io/LineOrigin/checker/) |
 | reviewing or writing a paper | a link to the evidence for one study that you can cite | [Guide](docs/GUIDE.md) |
 | choosing a checker program | how often four of them named MC38 where the label says otherwise | [The test](docs/CHECKERS.md) |
 
@@ -45,6 +46,8 @@ including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 
 - **See the evidence.** Most studies open into pictures of the numbers behind the call, sample by sample; single-cell studies into the counts of marks.
 - **"We don't know" is an answer.** 154 of the 533 studies have no call, and the page says so. Weak calls are marked.
 - **You can check it, and correct it.** One command rebuilds the table from fixed versions of the sources, and every study has a "Report an error" link.
+
+**CT26 too:** [a page of its own](https://muizzer07.github.io/LineOrigin/ct26/) says for public CT26 studies whether one sample shows the line ([table](docs/ct26/table.tsv)). It rests on our own reading only.
 
 ## The checker for your own sample
 ![A result of the checker: tumor B, the second opinion agrees, and a table of the marks found for each tumor](docs/figures/checker.png)
@@ -58,6 +61,7 @@ including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 
 - **Single cells have a stricter rule of their own.** The rule for bulk RNA had failed on 67 single-cell samples: 3 of 26 MC38 samples got a wrong or an extra name, and 1 of 41 others was called MC38. With the stricter rule, on 80 new samples, 28 of 29 MC38 samples got the same tumor as an earlier call of their study, which is agreement and not proof (one could not be read), and none of the 46 others that could be read was called MC38. 0 of 46 still allows up to 7.7 %. On those 80 samples the old rule did as well; the case for the stricter one is the first test. Targets are not shown for single cells.
 - **DNA has its own rule too**, for exomes and whole genomes. Tested on 59 other public DNA samples, by rules fixed before: all 6 samples of tumor A were named rightly, and none of the 50 others that could be read was called MC38 (up to 7 % is still possible; one of the 50 could only be read from four places of its file, and the page reads the start). One of the six came from a study whose RNA had helped to build our marks. Not tested: tumors B, C and D, and whole genomes of MC38. mc38id with its mode for few reads did as well. Targets are not shown.
 - **Spatial data** (Visium without probes) use the rule for single cells. Tested on 53 public slides, by rules fixed before: all 4 MC38 slides were named tumor A, and none of the 45 others that could be read was called MC38 (up to 7.9 % is still possible; for 15 of the 45 the answer was "cannot be told"). The 4 slides come from two studies that we had looked at before, so how well it finds MC38 elsewhere is not known. Tumors B, C and D were not tested. One answer for the whole slide, no targets.
+- **Ten other mouse lines, from bulk RNA:** B16, LLC, E0771, Hepa1-6, MB49, CT26, 4T1, Pan02, RENCA and EMT6. Tested by rules fixed before: 43 of 46 public cultures were named rightly, 3 got no name, none a wrong one, and none of 40 other mouse samples was named (up to about 9 % is still possible). 3 to 5 cultures a line, read to the first million reads or read pairs. “None found” rules no line out, MC38 is not among the ten, and relatives of 4T1 are not told apart. Tumors grown in mice, mixtures and other kinds of data were not tested. [Details](docs/checker/README.md#ten-other-mouse-lines).
 - **What failed in bulk RNA:** the rule called one sample of liver cells (Hepa1-6) LLC, and gave a 4T1 sample the name LLC beside the right one; the page now says only "possibly LLC" unless mc38id agrees. And the estimate of how much of a sample is tumor A comes out at about half of the true share. "No MC38 tumor found" does not rule one out. [The whole test](docs/checker/README.md).
 
 ## How far can you trust the lookup?
@@ -103,15 +107,15 @@ python3 build_table.py --check      # Python 3.9 or later, no packages; download
 ```
 
 ## What comes next
-A Python library, and other cell lines.
+More mouse lines, and the ten lines above in single cells and DNA. Each needs data and a test of its own first, and there are no dates. The project is maintained occasionally; [corrections](https://github.com/MuizZer07/LineOrigin/issues) are welcome.
 
 ## Cite
 **If LineOrigin helped you, please cite LineOrigin**, also when the call itself comes from another source. Then cite the source of the call too, [1] to [5].
 
-> Khan M. *LineOrigin: which tumor is in a public MC38 dataset?* Version 0.6.0. Zenodo, 2026.
+> Khan M. *LineOrigin: which tumor is in a public MC38 dataset?* Version 0.7.0. Zenodo, 2026.
 > https://doi.org/10.5281/zenodo.25646136
 
-This DOI stands for all versions and opens the newest. To cite exactly this table, use the DOI that Zenodo lists there for version 0.6.0.
+This DOI stands for all versions and opens the newest. To cite exactly this table, use the DOI that Zenodo lists there for version 0.7.0.
 
 Example: "The tumor of each MC38 dataset was looked up in LineOrigin (Khan 2026), with calls from Costa 2026 and Wilder 2026."
 Other formats: "Cite this repository" on GitHub, or [CITATION.cff](CITATION.cff).

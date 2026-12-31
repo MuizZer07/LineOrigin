@@ -2,6 +2,7 @@
 import { Panel, Counter, countFile, report, pairFiles, firstLine } from "./core.js";
 import { CellCounter, ShortOnly, SPOTS, peek, geneFiles, looksLikeCells, oneFileWillDo, cellReport } from "./cells.js";
 import { SPOTS as DNA_SPOTS, SpotCounter, dnaReport, samePairs, sets } from "./dna.js";
+import { LinePanel, LineCounter, lineReport } from "./lines.js";
 
 async function* chunks(file) {
   const r = file.stream().getReader();
@@ -43,16 +44,16 @@ async function dna(list, single) {
   postMessage({ result: { ...dnaReport(counter), files, skipped: skipped.map(i => ({ name: list[i].name, why: "enough" })) } });
 }
 
-let panel = null, cancelled = false;
+let panel = null, lines = null, cancelled = false;
 class Cancelled extends Error {}
 onmessage = async ({ data }) => {
-  if (data.panel) { panel = new Panel(...data.panel); postMessage({ ready: true }); return; }
+  if (data.panel) { panel = new Panel(...data.panel); try { lines = data.lines ? new LinePanel(data.lines) : null; } catch { lines = null; } /* the check for MC38 works without it */ postMessage({ ready: true }); return; }
   if (data.cancel) { cancelled = true; return; }
   cancelled = false;
   try {
     if (data.kind === "cells" || data.kind === "spatial") return await cells(data.files, data.kind === "spatial");
     if (data.kind === "dna") return await dna(data.files, data.single);
-    const counter = new Counter(panel), total = data.files.reduce((s, f) => s + f.size, 0), files = [];
+    const counter = lines ? new LineCounter(panel, lines) : new Counter(panel), total = data.files.reduce((s, f) => s + f.size, 0), files = [];
     const heads = await Promise.all(data.files.map(async f => { const b = new Uint8Array(await f.slice(0, 262144).arrayBuffer()); return { name: f.name, header: firstLine(b), length: peek(b).length }; })), group = pairFiles(heads, data.single);
     let before = 0, told = 0;
     for (const [i, file] of data.files.entries()) {
@@ -62,6 +63,8 @@ onmessage = async ({ data }) => {
       } catch (e) { if (!(e instanceof Cancelled)) e.message = `${file.name}: ${e.message}`; throw e; }
       before += file.size;
     }
-    postMessage({ result: { ...report(counter, { partial: files.some(f => f.partial) }), files, looksLikeCells: looksLikeCells(heads) } });
+    const result = report(counter, { partial: files.some(f => f.partial) }), single = looksLikeCells(heads);
+    let ten = null; if (lines && !single) try { ten = lineReport(counter, result.answer, result.call); } catch { ten = null; }      // the answer for MC38 stands without it
+    postMessage({ result: { ...result, files, looksLikeCells: single, ...(ten ? { lines: ten } : {}) } });
   } catch (e) { postMessage(e instanceof Cancelled ? { cancelled: true } : { error: e.message }); }
 };

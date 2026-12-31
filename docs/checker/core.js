@@ -27,9 +27,22 @@ export const TARGETS = [
   ["Trp53 G263V", "GQ:chr11:69480413:G>T", "D", "driver mutation"],
 ].filter(([name]) => !HIDDEN.has(name)).map(([name, site, tumor, why]) => ({ name, site, tumor, why }));
 
-const FLIP = { A: "T", C: "G", G: "C", T: "A" }, reverse = s => [...s].reverse().map(c => FLIP[c]).join("");
+const FLIP = { A: "T", C: "G", G: "C", T: "A" };
+export const reverse = s => [...s].reverse().map(c => FLIP[c]).join("");
 const lines = text => text.split(/\r?\n/).filter(Boolean);
 const slot = (hi, lo) => (Math.imul(hi, 0x9E3779B1) ^ Math.imul(lo, 0x85EBCA6B)) >>> 14;      // 18 bits
+
+/** The table in which Counter looks up 31-mers. */
+export function table(kmers) {
+  const size = 1 << 18, hi = new Uint32Array(size), lo = new Uint32Array(size), id = new Int32Array(size).fill(-1);
+  kmers.forEach((k, n) => {
+    let h = 0, l = 0;
+    for (const c of k) { h = ((h << 2) | (l >>> 30)) & HIGH; l = ((l << 2) | CODE[c.charCodeAt(0)]) >>> 0; }
+    let i = slot(h, l); while (id[i] >= 0) i = (i + 1) & (size - 1);
+    hi[i] = h; lo[i] = l; id[i] = n;
+  });
+  return { size, hi, lo, id };
+}
 
 export class Panel {
   constructor(sites, kmers, strains, marks = "") {
@@ -53,13 +66,7 @@ export class Panel {
     this.geno = new Map(S.slice(1).map(l => { const c = l.split("\t"); return [c[0], c.slice(1)]; }));
     this.lines = [...new Set(this.cls.values())].filter(k => k.startsWith("line_") && k !== "line_MCA205").sort();
     if (this.kmers.length > 180000) throw new Error("The marker panel is too large for its table.");
-    this.size = 1 << 18; this.hi = new Uint32Array(this.size); this.lo = new Uint32Array(this.size); this.id = new Int32Array(this.size).fill(-1);
-    this.kmers.forEach((k, n) => {
-      let hi = 0, lo = 0;
-      for (const c of k) { hi = ((hi << 2) | (lo >>> 30)) & HIGH; lo = ((lo << 2) | CODE[c.charCodeAt(0)]) >>> 0; }
-      let i = slot(hi, lo); while (this.id[i] >= 0) i = (i + 1) & (this.size - 1);
-      this.hi[i] = hi; this.lo[i] = lo; this.id[i] = n;
-    });
+    Object.assign(this, table(this.kmers));
     const wanted = new Map(TARGETS.map((t, n) => [t.site, n]));       // 31-mers of targets: read names are kept for these
     this.target = this.at.map(a => { const x = a.filter(([s]) => wanted.has(s)).map(([s, alt]) => [wanted.get(s), alt]); return x.length ? x : null; });
   }
@@ -266,7 +273,7 @@ export function classify(panel, n) {
   return { verdict, branch, traces, notEvaluable, st, share, strain, concordance, calls: calls.map(([k, lab]) => ({ k, lab, low: share[lab] < LOW_FRACTION })) };
 }
 
-const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+export const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
 /** The target rule of LineOrigin: present, absent or unknown, with a reason. tumor: panel class of the one tumor named, or null. pairs(t) gives [mutant, all]. */
 export function targetReport(panel, n, tumor, pairs) {
@@ -303,7 +310,7 @@ function own(text) {
   return { words: rows.map(r => r.words), v: rows.map(r => r.v), q: rows.map(r => r.q), at: rows.map(() => [[], []]), lists };
 }
 const LG = [0, 0]; const lgamma = n => { while (LG.length <= n) LG.push(LG.at(-1) + Math.log(LG.length - 1)); return LG[n]; };      // whole numbers
-const addLogs = (a, b) => { const m = Math.max(a, b); return m + Math.log1p(Math.exp(Math.min(a, b) - m)); };
+export const addLogs = (a, b) => { const m = Math.max(a, b); return m + Math.log1p(Math.exp(Math.min(a, b) - m)); };
 
 /** {called: ["A"], state: "called" | "none" | "unknown", lists: {A: {score, share, places, readable, mutant, called, enough}}}. places: 31-letter windows read. */
 export function ownCall(panel, counts, windows) {
@@ -330,7 +337,7 @@ export function ownCall(panel, counts, windows) {
 }
 
 /** mc38id's name -> ours. Its other lines (EL4, ID8, TC1, TRAMPC2, the unconfirmed group) are not known to our marks. */
-const SAME = { "MC38-A": "A", "MC38-B": "B", "MC38-C": "C", "MC38-D": "D", "B/MCA205-shared": SHARED, LL2: "LLC", B16F10: "B16", PAN02: "Pan02", "4T1": "4T1", CT26: "CT26", MCA205: "MCA205" };
+export const SAME = { "MC38-A": "A", "MC38-B": "B", "MC38-C": "C", "MC38-D": "D", "B/MCA205-shared": SHARED, LL2: "LLC", B16F10: "B16", PAN02: "Pan02", "4T1": "4T1", CT26: "CT26", MCA205: "MCA205" };
 const fits = (a, b) => a === b || (a === SHARED && PAIR.includes(b)) || (b === SHARED && PAIR.includes(a));
 
 /** Our answer with mc38id's beside it. mc38id never adds a name to our answer; where the two contradict each other no name is given.

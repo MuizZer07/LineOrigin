@@ -4,6 +4,8 @@ const $ = id => document.getElementById(id), QUICK = 2e6;
 const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; };
 const LINES = { LLC: "Lewis lung carcinoma (LLC)", LL2: "Lewis lung carcinoma (LLC)", B16: "B16-F10 melanoma", B16F10: "B16-F10 melanoma", Pan02: "Pan02 pancreatic cells", PAN02: "Pan02 pancreatic cells", EMT6: "EMT6 breast carcinoma", EL4: "EL4 lymphoma", ID8: "ID8 ovarian cells", TC1: "TC-1 lung cells", TRAMPC2: "TRAMP-C2 prostate cells",
   CT26: "CT26 colon carcinoma", "4T1": "4T1 breast carcinoma", MCA205: "MCA205 fibrosarcoma", "B/MCA205": "tumor B or MCA205", "B/MCA205-shared": "tumor B or MCA205", "unconfirmed-E": "an unconfirmed fifth group" };
+/** The ten lines of lines.js, only for bulk RNA. */
+const TEN = { B16: "B16 melanoma", LLC: "Lewis lung carcinoma (LLC)", E0771: "E0771 breast carcinoma", "Hepa1-6": "Hepa1-6 liver carcinoma", MB49: "MB49 bladder carcinoma", CT26: "CT26 colon carcinoma", "4T1": "4T1 breast carcinoma or a relative of it", Pan02: "Pan02 pancreatic cells", RENCA: "RENCA kidney carcinoma", EMT6: "EMT6 breast carcinoma" };
 const number = n => n.toLocaleString("en-US"), nameOf = x => { const t = /^(?:MC38-)?([A-D])$/.exec(x)?.[1]; return t ? "tumor " + t : LINES[x] ?? x; };
 const LLC = "Our marks for LLC are not enough by themselves: in our test they also named Hepa1-6 liver cells (294 of 400 times with few reads) and one 4T1 sample.";
 /** The example files, and what to look at in their answer. The answers are fixed by test_checker_cells.py. */
@@ -20,12 +22,13 @@ const EXAMPLES = {
     made: "To keep the files small, they hold only the read pairs of the first million that touch a mark of this page, and one in 100 of the others.",
     steps: ["The headline names the tumor: A. About a third of its readable marks are mutated.", "In DNA not every mark can show: a cell usually has a second, normal copy of the gene, and a million read pairs cover each place only once or twice.",
       "The second opinion, mc38id, cannot tell. Its standard rule needs 8 reads at a place.", "In the table the other tumors have almost no mutated marks."] } };
-let example = null, loading = null, worker, studies = {}, texts, stopped = false, early = null, broken = false;
+let example = null, loading = null, worker, studies = {}, texts, ten, stopped = false, early = null, broken = false;
 
 async function load() {
   const get = async f => { const r = await fetch(f); if (!r.ok) throw new Error(f); return r.text(); };
   try {
-    texts = await Promise.all(["panel/sites.tsv", "panel/kmers.tsv", "panel/strains.tsv", "panel/lineorigin_marks.tsv"].map(get));
+    texts = await Promise.all(["panel/sites.tsv", "panel/kmers.tsv", "panel/strains.tsv", "panel/lineorigin_marks.tsv"].map(get)); ten = await get("panel/mouse_lines.json").catch(() => null);      // the check for MC38 works without it
+   
     $("version").textContent = "mc38id marker panel: " + (await get("panel/VERSION")).trim();
   } catch { broken = true; early = null; fail("The marker panel could not be loaded. Please reload the page."); $("files").disabled = true; return; }
   start();
@@ -39,7 +42,7 @@ function busy(on) { $("busy").hidden = !on; for (const k of ["bulk", "cells", "s
 function start() {
   worker = new Worker("worker.js", { type: "module" }); worker.onmessage = ({ data }) => told(data);
   worker.onerror = () => fail("The checker stopped unexpectedly. Please reload the page and try again.");
-  worker.postMessage({ panel: texts });
+  worker.postMessage({ panel: texts, lines: ten });
   if (early) { const files = early; early = null; busy(false); check(files); }
 }
 function told(d) {
@@ -143,12 +146,37 @@ function dnaVerdict({ answer: a, mine, call }) {
   return ["Tumor " + t, `These reads carry the marks of MC38 tumor ${t}: ${seen(t)}.` + not + few + also + faint, t];
 }
 
+/** The answer of the ten-line check beside that for MC38: {title, text, warn} for the top, where it has something to say there. */
+function tenTop({ lines: n, answer: a, call }, [title, text]) {
+  const names = n.names.map(x => TEN[x]), one = x => `${number(n.evidence[x].mutant)} of ${number(n.evidence[x].readable)} readable marks of ${names.length > 1 ? TEN[x] : "this mouse line"} are mutated`, first = `The check for MC38 says: ${title}. `;
+  if (n.beside === "lead") return { title: names[0], text: `In these reads ${one(n.names[0])}.`, more: a.kind === "none" ? "The check for MC38 names none of its four tumors." : a.kind === "possible" ? "The check for MC38 names none of its four tumors. Its own marks for LLC are not specific." : "The check for MC38 cannot tell, so MC38 beside this line is not ruled out." };
+  if (n.beside === "several") return { title: "More than one line: " + list(names), text: `${n.names.map(one).join("; ")}. This can be a mixture or a mistake. Mixtures of these lines were not tested.`, more: first + text };
+  if (n.beside === "same") return { title: names.length > 1 ? "More than one line: " + list(names) : names[0], text: `In these reads ${n.names.map(one).join("; ")}. ${names.length > 1 ? "This can be a mixture or a mistake. Mixtures of these lines were not tested. " : ""}The check for MC38 ${a.names.length ? `also names ${list(a.names.map(nameOf))}` : "names no line for sure"}${a.maybe.length ? `, and possibly ${nameOf("LLC")}, for which its marks are not specific` : ""}. ${call.calls.some(c => /^MC38-|^B\//.test(c.lab)) ? "mc38id, its second opinion, names an MC38 tumor too, so a mixture is not ruled out. " : "None of its four tumors is named. "}The two use different lists of marks, which can overlap, so this is not independent proof.`, more: "" };
+  if (n.beside === "apart") return { title: "The checks name different lines", text: `The ten-line check names ${list(names)}. ${a.names.length ? `The check for MC38 names ${list(a.names.map(nameOf))}` : `mc38id names ${theirs(call)}`}${a.names.length && a.maybe.length ? `, and possibly ${nameOf("LLC")}` : ""}. Please do not rely on either. It can be a mixture, which was not tested.`, more: "" };
+  if (n.beside === "also") return { warn: `The ten-line check names ${list(names)} in these reads too. This can be a mixture or a mistake. It was not tested.` };
+  if (n.beside === "unconfirmed") return { warn: `The ten-line check does not confirm this: ${a.names.some(x => n.traces.includes(x)) ? "it sees only a faint sign" : n.state === "none" ? "it finds none of its lines" : "it cannot tell"}.` };
+  return {};
+}
+/** The part of the answer about the ten lines. */
+function tenPart({ lines: n }) {
+  const out = [el("h3", "", "Which of ten other mouse lines?")], faint = n.traces.length ? ` There are faint signs of ${list(n.traces.map(x => TEN[x]))}, too weak to be named. They can be noise.` : "";
+  out.push(el("p", "", (n.names.length ? `Named: ${list(n.names.map(x => TEN[x]))}.` : n.state === "none" ? "None of the ten was found. That does not rule one out: in our test 2 of 46 cultures of these lines were missed this way." : "Cannot be told: too few of their marks can be read.") + faint));
+  if (n.names.length + n.traces.length) {
+    const head = el("tr"), body = el("tbody"); for (const h of ["Line", "Marks, mutated", "Genes with a mutated mark", "Score", "Needed"]) { const th = el("th", "", h); th.scope = "col"; head.append(th); }
+    for (const x of [...n.names, ...n.traces]) { const e = n.evidence[x], tr = el("tr"); for (const y of [TEN[x] + (n.traces.includes(x) ? " (faint)" : ""), `${number(e.mutant)} of ${number(e.readable)}`, number(e.places), number(Math.round(e.score)), String(n.needed)]) tr.append(el("td", "", y)); body.append(tr); }
+    out.push(el("div", "wide", el("table", "", el("thead", "", head), body)));
+  }
+  out.push(el("p", "soft", `The ten: ${list(n.known.map(x => x === "4T1" ? "4T1 and its relatives" : x))}. MC38 is not among them. Read for this: ${n.spots < 1e6 ? `${n.whole ? "all" : "the first"} ${number(n.spots)} reads or read pairs; the test read up to a million` : "the first million reads or read pairs, as in the test"}. Tested on 46 cultures, 3 to 5 of each line: 43 named rightly, 3 not named, none wrongly (up to about 8 % is still possible). Tumors grown in mice were not part of the test, and neither was MC38. `, Object.assign(el("a", "", "More"), { href: "#ten-rule" })));
+  return out;
+}
+
 function show(r) {
-  const [title, text, t] = r.dna ? dnaVerdict(r) : r.spatial ? spatialVerdict(r) : r.cells ? cellVerdict(r) : verdict(r), box = $("result"), st = r.call.st, second = { agrees: "The second opinion agrees", fits: "The second opinion fits, but one of the two cannot tell tumor B from MCA205", names: "Only the second opinion names something", silent: "The second opinion cannot say", nothing: "The second opinion finds nothing", unaware: "The second opinion does not know this line", partly: "The second opinion agrees in part", differs: "The second opinion differs" }[r.answer.second];
-  const partial = r.files.some(f => f.partial), kids = [el("p", "verdict", el("span", "tag " + (t ?? ""), title)), el("p", "", text), el("p", r.answer.second === "differs" ? "warn" : "", `${r.answer.maybe.length && r.answer.second === "agrees" ? `The second opinion agrees on ${list(r.answer.names.map(nameOf))}, not on LLC` : second ?? "The second opinion"}: mc38id says ${theirs(r.call)}.`)];
+  const said = r.dna ? dnaVerdict(r) : r.spatial ? spatialVerdict(r) : r.cells ? cellVerdict(r) : verdict(r), top = r.lines ? tenTop(r, said) : {}, [title, text, t] = top.title ? [top.title, top.text] : said, box = $("result"), st = r.call.st, second = { agrees: "The second opinion agrees", fits: "The second opinion fits, but one of the two cannot tell tumor B from MCA205", names: "Only the second opinion names something", silent: "The second opinion cannot say", nothing: "The second opinion finds nothing", unaware: "The second opinion does not know this line", partly: "The second opinion agrees in part", differs: "The second opinion differs" }[r.answer.second];
+  const partial = r.files.some(f => f.partial), kids = [el("p", "verdict", el("span", "tag " + (t ?? ""), title)), el("p", "", text), ...(top.more ? [el("p", "", top.more)] : []), ...(top.warn ? [el("p", "warn", top.warn)] : []), top.title ? el("p", "", `mc38id, the second opinion on MC38, says: ${theirs(r.call)}. It does not know all of the ten lines.`) : el("p", r.answer.second === "differs" ? "warn" : "", `${r.answer.maybe.length && r.answer.second === "agrees" ? `The second opinion agrees on ${list(r.answer.names.map(nameOf))}, not on LLC` : second ?? "The second opinion"}: mc38id says ${theirs(r.call)}.`)];
   if (r.looksLikeCells) kids.push(el("p", "warn", "These look like single-cell or spatial files: one file has short reads, as barcodes have. Choose “Single cells” or “Spatial” above and read them again. The rule for bulk RNA gave wrong names on single cells."));
   if (partial && !r.cells && !r.dna) kids.push(el("p", "warn", "Quick look: only the first part of your files was read. Read them whole before you rely on this. “Not found” is never said for a target in a quick look."));
   if (r.call.traces.length) kids.push(el("p", "warn", "mc38id also sees traces of " + r.call.traces.map(x => { const [lab, n] = x.split(":"); return `${nameOf(lab)} (${n.replace("/", " of ")} marks)`; }).join(", ") + ". Too few to name it."));
+  if (top.title) kids.push(...tenPart(r));
   if (r.answer.kind === "tumor" && studies[t]) kids.push(el("p", "", `${number(studies[t])} study records in our table show tumor ${t}. `, Object.assign(el("a", "", "Open the lookup"), { href: "../" })));
   const cells = (tag, a) => { const tr = el("tr"); a.forEach(x => { const c = el(tag, "", x); if (tag === "th") c.scope = "col"; tr.append(c); }); return tr; }, rows = el("tbody");
   const CLS = { A: "A_T", B: "Bp", C: "C", D: "Q", MCA205: "Mp", "B/MCA205": "BM", CT26: "CT26", "4T1": "X910", LLC: "line_LL2", B16: "line_B16F10", Pan02: "line_PAN02" };
@@ -166,6 +194,8 @@ function show(r) {
   if (r.dna) kids.push(el("p", "soft", "Targets such as Adpgk are not shown for DNA. They were not tested there, and a million read pairs cover each place only once or twice."));
   else if (!r.cells) kids.push(el("h3", "", "Is your target there?"), el("div", "wide", el("table", "", el("thead", "", head), body)), el("p", "soft", "Present is not the same as effective. “Known in” does not mean every stock: neoantigens differ between stocks of tumor A."));
   else kids.push(el("p", "soft", `Targets such as Adpgk are not shown for ${r.spatial ? "spatial data" : "single cells"}. They were not tested there, and copies of one molecule would count as several reads.`));
+  if (r.lines && !top.title) kids.push(...tenPart(r));
+  if (!r.lines && !r.cells && !r.dna && !r.looksLikeCells) kids.push(el("p", "soft", "The check for ten other mouse lines could not be loaded."));
   if (r.call.strain !== "-") kids.push(el("p", "soft", `Mouse strain that fits best: ${r.call.strain.replaceAll("_", " ")} (${(100 * r.call.concordance).toFixed(1)} % of the inherited marks).`));
   if (r.cells) {
     const why = { index: "index reads", short: "too short for gene reads", "other read": "not the gene read", enough: "not needed" };

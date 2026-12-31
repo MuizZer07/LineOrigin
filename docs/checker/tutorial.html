@@ -46,12 +46,13 @@ figure{margin:14px 0 22px}img{width:100%;height:auto;border:1px solid var(--line
 </ol>
 <figure><img src="examples/choose_bulk.png" width="1350" height="723" alt="The checker page with Bulk RNA chosen, the button Choose files, and the example buttons"></figure>
 <h3>What the answer says</h3>
-<figure><img src="examples/bulk_answer.png" width="1350" height="1942" loading="lazy" alt="The answer for the bulk example: tumor A, the second opinion agrees, a table of marks, and a table of targets"></figure>
+<figure><img src="examples/bulk_answer.png" width="1350" height="2293" loading="lazy" alt="The answer for the bulk example: tumor A, the second opinion agrees, a table of marks, a table of targets, and none of the ten other mouse lines"></figure>
 <ul>
 <li><b>Tumor A</b> is the answer of our own marks. The sentence below compares their strength with a pure sample.</li>
 <li><b>The second opinion</b> comes from mc38id, another program with its own marks. It agrees. If the two contradicted each other, the page would name no tumor.</li>
 <li><b>The first table</b> shows how far each tumor gets. The dashed line is what is needed. Only tumor A passes it.</li>
 <li><b>The targets.</b> Adpgk R304M is present: 4 of 9 read pairs show it. Rpl18 Q125R is not found in 209 read pairs, although it is known in tumor A: stocks of one tumor differ. “Cannot be told” means that too few reads cover the place, or that only one read pair shows the mutation, which can be an error. It is not a “no”.</li>
+<li><b>Ten other mouse lines.</b> None of them is found here. If one were, and no MC38 tumor, its name would stand on top. “None” rules no line out, and the check is for bulk RNA of cell cultures. It looks at the first million reads or read pairs only. In its test 43 of 46 cultures were named rightly, 3 to 5 of each line, 3 got no name and none a wrong one; up to about 8 % is still possible. Relatives of 4T1, such as 67NR, can be named 4T1. <a href="./#ten-rule">What it can and cannot say</a>.</li>
 </ul>
 <h2 id="cells">2. A single-cell sample</h2>
 <ol>

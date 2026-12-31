@@ -1,6 +1,6 @@
 # The checker for your own samples, and how it was tested
 
-The page reads RNA and DNA sequencing files inside your browser and says which MC38 tumor they show. The files are not uploaded.
+The page reads RNA and DNA sequencing files inside your browser and says which MC38 tumor they show. The files are not uploaded. For bulk RNA it also looks for [ten other mouse lines](#ten-other-mouse-lines), with marks and a rule of their own.
 It gives two answers: ours, from our own marks and rule, and that of [mc38id](https://github.com/gustavolac/mc38id) (Costa 2026) by its standard rule.
 
 ## The test on bulk RNA
@@ -30,6 +30,30 @@ Few reads and little tumor were one claim, so these are six claims, four of them
 - **Not all samples were new to us.** 30 of the 56 (other lines and tissues; none of A to D, MCA205 or CT26) were in our [earlier test of checkers](../check_0_2/README.md), whose answers we knew.
 - **Labels.** Which tumor a test sample shows comes from published classifications, Costa's among them.
 - **What was tested is our own answer.** The page's code gives the same answer and numbers as the tested program. How the two answers are shown together, which files count as pairs, when a target is "not found", and that it is not "present" if more read pairs show both letters than the mutation alone, was decided after the test: checked on made-up cases, and in Chrome on a few files. For the 56 whole samples only the combined name was looked at, not the targets.
+
+## Ten other mouse lines
+For bulk RNA the page also says whether the sample is B16, LLC, E0771, Hepa1-6, MB49, CT26, 4T1, Pan02, RENCA or EMT6. It has 629 marks for them ([mouse_lines.json](panel/mouse_lines.json)), 16 to 142 a line. A line is named if its marks reach a fixed score with mutated marks in at least 5 genes, and if the reads fit a share of about a tenth or more (an estimate from reads, not a share of cells). A smaller share is shown as a faint sign.
+
+Marks, rule and claims were fixed first. Then public samples that had not been used to build the marks were read once: the first million reads or read pairs of each. Every answer: [ten_lines_answers.tsv](ten_lines_answers.tsv).
+
+| Bulk RNA | Named rightly | Without a name | Wrong name |
+|---|---|---|---|
+| B16, Hepa1-6, MB49, CT26 (5 cultures each) | 20 | 0 | 0 |
+| LLC, E0771, 4T1 (5 each) | 12 | 3 | 0 |
+| Pan02, RENCA (4 each), EMT6 (3) | 11 | 0 | 0 |
+| **All 46 cultures** | **43** | **3** | **0** |
+| 45 other mouse samples: 9 other lines, normal tissue, GL261, ID8 | | 45, of which 40 could be judged | 0 |
+
+- **None wrong does not mean never wrong.** 0 of 40 other samples still allows a true rate of up to about 9 %, and 0 of 45 judged cultures up to about 8 % (exact 95 % intervals, if the samples were independent).
+- **"None found" rules no line out.** For LLC and E0771 one culture each had enough readable marks and still no name. Some stocks may not carry the marks, or a label may be wrong; the test cannot tell which.
+- **MC38 is not among the ten.** No MC38 sample was in this test. One sample each of tumors A to D helped to choose the marks and gets no name, which is no test. The check for MC38 above decides about MC38, and the ten-line check never changes its answer about the four tumors.
+- **GL261 and Hepa1-6.** Two of four GL261 stocks share many mutations with three Hepa1-6 stocks. Why is open. Marks seen in any GL261 stock were left out. GL261 and ID8 have no marks here.
+- **Relatives of 4T1** are not told apart: two of three samples of 67NR, read beside the test, were named 4T1.
+- **Not tested:** mixtures, single cells, spatial data, DNA, sublines, 3' libraries. Four tumors grown in mice were read beside the test and named rightly, too few to claim anything.
+- **What is read.** The first million reads, or read pairs if the page sees the two files of a pair. If both reads of a pair stand in one file, a million reads are only half as many pairs as in the test. With unpaired files the first ones count first.
+- **A name is no proof of origin.** It means that the sample has the mutations that independent institutes share under this name.
+- **Two checks side by side.** If the check for MC38 finds nothing, a line named here stands on top. If the two name different lines, the page gives no name. If MC38 is named and a line too, MC38 stays on top with a warning. These rules were set for the page and not tested on samples.
+- **Is the page what was tested?** On more than 700 made-up samples, files for every line and the example of the page, it gives the same names and numbers as the Python program. The stored counts of the test were deleted after it, so the page was not run on the 98 test samples again.
 
 ## Single cells
 Choose "Single cells" on the page and give it all files of one sample. It then does what our test did: of each spot it reads the last read with at least 45 letters (the gene read), it stops after 2 million spots, and it uses this rule on top of the one above:
@@ -100,5 +124,5 @@ The three example buttons and the [tutorial](tutorial.html) use real public read
 
 ## Material of others
 Marker panel, target sites and standard rule of mc38id: Gustavo Gilson Lacerda Costa, commit f2fb1c7, [MIT](panel/LICENSE). Unpacking: fflate, [MIT](vendor/fflate-LICENSE). Marks of tumor A include mutations published by [Schrörs 2023](https://doi.org/10.3389/fimmu.2023.1102282).
-Our marks: [lineorigin_marks.tsv](panel/lineorigin_marks.tsv).
+Our marks: [lineorigin_marks.tsv](panel/lineorigin_marks.tsv), and for the ten other lines [mouse_lines.json](panel/mouse_lines.json).
 Reads of the examples: the public studies PRJNA1142004, PRJNA849218 and PRJEB12925, by their depositors.

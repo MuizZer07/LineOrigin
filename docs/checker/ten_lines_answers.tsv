@@ -1,0 +1,99 @@
+part	label	study	institute	run	names	traces	state	outcome	marks_expected_middle_line	marks_expected_own_line	scores
+test	EMT6	PRJNA1348481	Huazhong	SRR35861954	EMT6		called	right	40.2	40.4	EMT6 233.2
+test	EMT6	PRJNA822368	Institute of Cancer Research London	SRR18584288	EMT6		called	right	39.6	38.4	EMT6 167.6
+test	EMT6	PRJNA772174	Roswell Park	SRR16464583	EMT6		called	right	17.3	27.9	EMT6 38.8
+test	RENCA	PRJNA1399096	Dalian Medical University	SRR36698411	RENCA		called	right	21.8	51.7	RENCA 242.1
+test	RENCA	PRJNA827846	Yale	SRR18797897	RENCA		called	right	28.7	85.0	RENCA 383.4
+test	RENCA	PRJNA1332728	Shenzhen Longgang Central Hospital	SRR35562939	RENCA		called	right	41.2	98.9	RENCA 475.2
+test	RENCA	PRJNA1536354	Bern	SRR40881407	RENCA		called	right	41.1	100.9	RENCA 324.5
+test	CT26	PRJNA1148964	Osaka	SRR30274140	CT26		called	right	34.7	116.3	CT26 544.9
+test	CT26	PRJNA855353	Valencia	SRR19970940	CT26		called	right	44.7	131.6	CT26 680.0
+test	CT26	PRJNA1046561	Cancer Research UK Cambridge	SRR26991275	CT26		called	right	23.1	75.2	CT26 333.5
+test	CT26	PRJNA1387385	Henan	SRR36468186	CT26		called	right	23.0	75.8	CT26 368.4
+test	CT26	PRJNA1390196	Key Laboratory for Conservation Yunnan	SRR36486476	CT26		called	right	41.2	120.8	CT26 648.8
+test	GL261	PRJNA1173213	Nencki	SRR31003952			none	no name	37.3		
+test	GL261	PRJNA307192	BioCI	SRR3063568			none	no name	28.2		
+test	GL261	PRJNA1539846	Air Force Medical University	SRR41018831			none	no name	40.8		
+test	GL261	PRJNA1394464	Zhujiang Hospital	SRR36608450			unknown	not judged	4.5		
+test	GL261	PRJNA1227451	Dalian Medical University	SRR32465666			none	no name	32.4		
+test	MB49	PRJNA1350069	Tongji University	SRR35881177	MB49		called	right	42.8	27.9	MB49 121.4
+test	MB49	PRJNA1165425	Nanjing University	SRR30808210	MB49		called	right	40.9	25.7	MB49 106.3
+test	MB49	PRJNA1238825	MD Anderson	SRR32788734	MB49		called	right	33.3	22.3	MB49 113.3
+test	MB49	PRJNA1106924	National Chung Cheng	SRR28868138	MB49		called	right	41.1	27.5	MB49 107.9
+test	MB49	PRJNA953610	Cedars-Sinai	SRR24110996	MB49		called	right	42.0	25.4	MB49 118.7
+test	Pan02	PRJNA1288487	Xuanwu Hospital	SRR34428798	Pan02		called	right	27.4	15.0	Pan02 81.7
+test	Pan02	PRJNA865285	IRB Barcelona	SRR20751623	Pan02		called	right	23.8	15.9	Pan02 86.8
+test	Pan02	PRJNA565267	Pennsylvania	SRR10112000	Pan02		called	right	44.0	23.2	Pan02 90.8
+test	Pan02	PRJNA1043702	Emory	SRR26906093	Pan02		called	right	43.9	23.8	Pan02 91.4
+test	4T1	PRJNA1082274	Emory	SRR28373813	4T1 family		called	right	43.9	14.6	4T1 family 83.6
+test	4T1	PRJNA1528881	Fujian Chinese Medicine	SRR40646734			unknown	not judged	0.6	0.0	
+test	4T1	PRJNA797256	Navarra	SRR17620256	4T1 family		called	right	22.6	10.9	4T1 family 68.4
+test	4T1	PRJNA431801	Seoul National	SRR6515646	4T1 family		called	right	36.2	14.4	4T1 family 57.3
+test	4T1	PRJNA993232	Indiana	SRR25223203	4T1 family		called	right	35.0	12.6	4T1 family 56.9
+test	B16	PRJNA948416	Sanford Burnham Prebys	SRR23958202	B16		called	right	20.9	21.7	B16 133.6
+test	B16	PRJNA1420645	Van Andel	SRR37165555	B16		called	right	31.4	29.9	B16 125.9
+test	B16	PRJNA1102503	Shenzhen Advanced Technology	SRR28748413	B16		called	right	41.2	30.7	B16 137.2
+test	B16	PRJNA1378097	San Diego	SRR36378966	B16		called	right	30.1	28.6	B16 150.8
+test	B16	PRJNA868575	Zhengzhou	SRR21011684	B16		called	right	39.1	30.0	B16 128.9
+test	E0771	PRJNA1282180	Utah	SRR34203631	E0771		called	right	39.9	91.8	E0771 275.9
+test	E0771	PRJNA1480669	Queen's University	SRR39260427	E0771		called	right	20.3	48.3	E0771 202.9
+test	E0771	PRJNA1141570	Illinois Chicago	SRR30032357	E0771		called	right	42.5	91.4	E0771 306.1
+test	E0771	PRJNA1026880	Sun Yat-sen	SRR26348407			none	no line found	33.9	74.7	
+test	E0771	PRJNA1015214	Tsinghua	SRR26034390	E0771		called	right	40.1	90.1	E0771 403.0
+test	ID8	PRJNA1209069	Tianjin Medical University	SRR31956589			none	no name	43.9		
+test	ID8	PRJNA1420540	Zhejiang Chinese Medical University	SRR37165034			none	no name	36.8		
+test	ID8	PRJNA1222341	NCCS Pune	SRR32310710			none	no name	31.2		
+test	ID8	PRJNA935309	Colorado	SRR23473268			none	no name	36.3		
+test	ID8	PRJNA1484962	UT Southwestern	SRR39426187			none	no name	42.1		
+test	LLC	PRJNA1147282	Shandong University	SRR30215983			none	no line found	27.2	29.5	
+test	LLC	PRJNA874419	Wuhan University	SRR21278562	LLC		called	right	35.6	36.6	LLC 144.5
+test	LLC	PRJNA783445	Lanzhou	SRR17036905	LLC		called	right	42.2	49.9	LLC 219.4
+test	LLC	PRJNA745163	Nanjing University	SRR15085158	LLC		called	right	39.1	45.3	LLC 179.9
+test	LLC	PRJNA853731	Colorado	SRR21972962	LLC		called	right	42.3	48.7	LLC 152.4
+test	Hepa1-6	PRJNA344980	CAS-MPG	SRR4309630	Hepa1-6		called	right	39.6	42.1	Hepa1-6 205.6
+test	Hepa1-6	PRJNA1051652	McGill	SRR27190527	Hepa1-6		called	right	39.6	41.6	Hepa1-6 172.3
+test	Hepa1-6	PRJNA1336197	Fudan	SRR35668828	Hepa1-6		called	right	43.9	49.5	Hepa1-6 205.2
+test	Hepa1-6	PRJNA1438049	Tohoku	SRR37642806	Hepa1-6		called	right	40.1	43.7	Hepa1-6 166.8
+test	Hepa1-6	PRJNA1068985	Jikei	SRR27723468	Hepa1-6		called	right	42.9	48.4	Hepa1-6 236.6
+outside	YUMM	PRJNA1416985	Ottawa	SRR37057515			none	no name	32.2		
+outside	YUMM	PRJNA1116127	Michigan	SRR29161250			none	no name	41.6		
+outside	YUMM	PRJNA1219969	Edinburgh	SRR32252284			none	no name	42.4		
+outside	KPC	PRJNA670964	Osaka	SRR12885025			none	no name	21.4		
+outside	KPC	PRJNA1307606	Ohio State	SRR35030291			none	no name	41.8		
+outside	KPC	PRJNA1124987	Institute of Cancer and Basic Medicine	SRR29445094			none	no name	42.2		
+outside	EL4	PRJNA1434542	Colorado	SRR37566594			unknown	not judged	6.8		
+outside	EL4	PRJNA276568	NHLBI	SRR1820926			none	no name	29.3		
+outside	EL4	PRJNA521784	Rhelixa	SRR8558687			unknown	not judged	2.4		
+outside	C2C12	PRJNA1110970	National Institute on Aging	SRR29005939			none	no name	34.4		
+outside	C2C12	PRJNA1377536	St Jude	SRR36358782			none	no name	34.4		
+outside	C2C12	PRJNA675023	China Agricultural	SRR12999054			none	no name	41.4		
+outside	RAW264.7	PRJNA1207038	Fudan	SRR31903053			none	no name	38.4		
+outside	RAW264.7	PRJNA1286107	Chinese Academy of Agricultural Sciences	SRR34367849			none	no name	37.1		
+outside	RAW264.7	PRJNA1236405	Washington University	SRR32702017			none	no name	38.2		
+outside	NIH3T3	PRJNA665513	KAIST	SRR12707580			none	no name	10.1		
+outside	NIH3T3	PRJNA387446	Pennsylvania	SRR5582483			none	no name	12.1		
+outside	NIH3T3	PRJNA454665	Beijing Geriatrics	SRR7093197			none	no name	41.2		
+outside	P815	PRJNA745454	China Agricultural	SRR17629568			none	no name	40.9		
+outside	P815	PRJNA753456	Zhejiang	SRR15403094			none	no name	35.1		
+outside	MBT2	PRJNA931992	Lyon	SRR23350619			none	no name	30.6		
+outside	MBT2	PRJNA1126245	PLA General Hospital	SRR29482325			none	no name	39.9		
+outside	CMT167	PRJNA1377254	Roswell Park	SRR36350696			unknown	not judged	1.9		
+outside	normal C57BL/6	PRJNA413798	Los Angeles	SRR6154609			none	no name	19.1		
+outside	normal C57BL/6	PRJNA669300	San Diego	SRR12880724			none	no name	30.0		
+outside	normal C57BL/6	PRJNA385315	McGill	SRR5503858			unknown	not judged	0.0		
+outside	normal C57BL/6	PRJNA1561423	Central South	SRR41735713			none	no name	37.9		
+outside	normal C57BL/6	PRJNA297287	Queensland	SRR2534637			none	no name	15.4		
+outside	normal C57BL/6	PRJNA945560	Shanghai Institute of Nutrition	SRR23884973			none	no name	31.7		
+outside	normal BALB/c	PRJNA759329	Shanghai Jiao Tong	SRR15682221			none	no name	25.2		
+outside	normal BALB/c	PRJNA1037015	Hebei Chinese Medicine	SRR26717442			none	no name	22.5		
+outside	normal BALB/c	PRJNA924835	Chengdu Fifth Hospital	SRR23103169			none	no name	37.3		
+outside	normal BALB/c	PRJNA884623	German Center for Lung Research	SRR21721868			none	no name	31.9		
+outside	normal BALB/c	PRJNA892458	THSTI	SRR27236358			none	no name	38.3		
+outside	normal BALB/c	PRJNA670874	Yonsei	SRR12883446			none	no name	30.5		
+beside	67NR	PRJNA1157767	Fudan	SRR30570460	4T1 family		called	no claim	40.8		4T1 family 50.0
+beside	67NR	PRJNA577616	Trondheim	SRR10284750			none	no claim	33.9		
+beside	67NR	PRJNA994528	Dana-Farber	SRR25265024	4T1 family		called	no claim	33.3		4T1 family 45.2
+beside	RENCA	PRJNA1158836	Vanderbilt	SRR30608390	RENCA		called	no claim	36.5	90.6	RENCA 391.8
+beside	RENCA	PRJNA608734	MD Anderson	SRR11181345	RENCA		called	no claim	23.1	66.7	RENCA 279.1
+beside	CT26	PRJNA543001	Nouscom	SRR9056954	CT26		called	no claim	23.9	93.9	CT26 477.2
+beside	MB49	PRJNA822619	Roswell Park	SRR18579126	MB49		called	no claim	25.6	16.5	MB49 74.0

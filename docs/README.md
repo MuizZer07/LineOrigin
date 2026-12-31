@@ -46,7 +46,8 @@ python3 build_table.py --check   # compares the stored files with a fresh build
 | `tumor_a_sites.tsv` | The 804 sites that define tumor A (GRCm39) |
 | `studies.tsv`, `make_studies.py` | GEO numbers and titles, and the script that fetches them |
 | `evidence.py`, `evidence_runs.tsv`, `evidence_changes.tsv` | The numbers behind the pictures, unchanged from Costa 2026 and Wilder 2026 |
-| `checker/`, `test_checker.py`, `test_checker_cells.py`, `test_checker_dna.py`, `test_checker_worker.py` | The checker page, its marks, its example files and tutorial, and [how it was tested](checker/README.md) |
+| `checker/`, `test_checker.py`, `test_checker_cells.py`, `test_checker_dna.py`, `test_checker_worker.py`, `test_checker_lines.py`, `test_lines_expected.json`, `lines.mjs` | The checker page, its marks, its example files and tutorial, and [how it was tested](checker/README.md) |
+| `ct26/`, `build_ct26.py`, `test_ct26_page.py` | [The CT26 page](https://muizzer07.github.io/LineOrigin/ct26/): `table.tsv` has one row per study, `page.html` is the template, `held_back.txt` says how many studies were read and are not listed. How it was made: METHODS, "The CT26 page" |
 | `CHECKERS.md`, `check_0_2/` | The test of other checkers (0.2) |
 | `CONJECTURE.md` | The conjecture and the grant behind this topic |
 | `GUIDE.md` | How to read the page, and what every column means |

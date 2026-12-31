@@ -137,6 +137,8 @@ The test of 0.2 did not ask whether a checker names the *right* MC38 tumor. The 
 
 **Can all sources be wrong together?** Yes. They read the same public data, and at least Costa 2026, Wilder 2026, French 2026 and we had help from the same AI, Claude. That is a reason to look at the evidence yourself.
 
+**My line is not MC38.** For bulk RNA the [checker](https://muizzer07.github.io/LineOrigin/checker/) also looks for ten other mouse tumor lines. For public CT26 studies there is [a page of its own](https://muizzer07.github.io/LineOrigin/ct26/). The lookup itself is for MC38 only.
+
 **I found an error.** Choose *Report an error* on the study. It opens a form on GitHub.
 
 ## The files
