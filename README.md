@@ -47,7 +47,7 @@ including the two clauses (terms 3.2 and 3.7) that anyone applying for item 290 
 - **"We don't know" is an answer.** 154 of the 533 studies have no call, and the page says so. Weak calls are marked.
 - **You can check it, and correct it.** One command rebuilds the table from fixed versions of the sources, and every study has a "Report an error" link.
 
-**CT26 too:** [a page of its own](https://muizzer07.github.io/LineOrigin/ct26/) says for public CT26 studies whether one sample shows the line ([table](docs/ct26/table.tsv)). It rests on our own reading only.
+**CT26 and B16 too:** a page each says for public [CT26 studies](https://muizzer07.github.io/LineOrigin/ct26/) ([table](docs/ct26/table.tsv)) and [B16 studies](https://muizzer07.github.io/LineOrigin/b16/) ([table](docs/b16/table.tsv)) whether one sample shows the line. Both rest on our own reading only.
 
 ## The checker for your own sample
 ![A result of the checker: tumor B, the second opinion agrees, and a table of the marks found for each tumor](docs/figures/checker.png)
