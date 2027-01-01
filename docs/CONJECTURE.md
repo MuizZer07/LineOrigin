@@ -112,7 +112,8 @@ This repository is not a test of the conjecture. It makes the existing public an
 - **154 studies with no answer**, shown as such instead of guessed.
 - **The evidence behind each call**, sample by sample, as pictures and as tables you can download.
 - **A comparison of two studies**: did their data show the same tumor? With a link you can paste into a paper or an e-mail.
-- **A [checker for your own sample](https://muizzer07.github.io/LineOrigin/checker/)** that runs in the browser, for bulk RNA, single cells and DNA, with [its test and what failed](checker/README.md).
+- **A [checker for your own sample](https://muizzer07.github.io/LineOrigin/checker/)** that runs in the browser, for bulk RNA, single cells, spatial data and DNA, with [its test and what failed](checker/README.md).
+- **The same question for two other lines**: lookups for public [CT26](https://muizzer07.github.io/LineOrigin/ct26/) (125) and [B16](https://muizzer07.github.io/LineOrigin/b16/) (269) studies. They are not part of item 290.
 - **A rebuild from fixed versions of the sources** with one command, so that you can check the table rather than trust it.
 
 If you are writing an application: the table tells you which public studies used which tumor, the [guide](GUIDE.md) explains how to read the evidence, and the

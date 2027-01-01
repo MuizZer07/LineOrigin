@@ -34,5 +34,5 @@
    calls with the sources ([METHODS](METHODS.md)). It checks declared rules, not whether the science is right.
 
 ## Data
-Sequencing data: the depositors of each study, named by accession in `table.tsv`. Titles from the European Nucleotide Archive, series numbers from NCBI GEO,
-both read on 25 December 2026; for the studies added in 0.3, and for dates that Wilder 2026 does not give, on 27 December 2026.
+Sequencing data: the depositors of each study, named by accession in `table.tsv` of each lookup (MC38, CT26, B16). Titles from the European Nucleotide Archive, series numbers from NCBI GEO,
+both read on 25 December 2026; for the studies added in 0.3, and for dates that Wilder 2026 does not give, on 27 December 2026; for the CT26 and B16 pages, on 31 December 2026.

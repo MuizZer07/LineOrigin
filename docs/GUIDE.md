@@ -1,7 +1,7 @@
 # Guide: how to use LineOrigin and read its pictures
 
 You need no biology software. Looking up and comparing studies works on the [page](https://muizzer07.github.io/LineOrigin/) itself, without any files. If you have sequencing files of your own, the [checker page](https://muizzer07.github.io/LineOrigin/checker/) reads them in your browser.
-Prefer to watch? The [demo video](https://youtu.be/0ZatgDrz3jE) shows that in 1:48. Not in the video: [if you test your own reads](#if-you-test-your-own-reads).
+Prefer to watch? The [demo video](https://youtu.be/0ZatgDrz3jE) shows that in 1:48. Not in the video: [if you test your own reads](#if-you-test-your-own-reads) and [the CT26 and B16 pages](#reading-the-ct26-and-b16-pages). Something unclear? See the [questions](#questions).
 
 ## The idea in one minute
 **MC38** is the name of a mouse tumor that many laboratories use to study cancer treatments. Public data with that name come from **at least four different tumors**.
@@ -80,6 +80,20 @@ For 2 studies we read Visium slides, several for each study. The numbers shown a
 Each bar is one well-known mutation. Its length is the share of reads that carry it. "4 of 20 reads" is weaker evidence than "40 of 200". "Not read" means that no read covered
 the place. About half of the reads is common for a real mutation, because a cell usually has a second, normal copy of the gene.
 
+## Reading the CT26 and B16 pages
+Public [CT26 studies](https://muizzer07.github.io/LineOrigin/ct26/) (125) and [B16 studies](https://muizzer07.github.io/LineOrigin/b16/) (269) have a page each. They ask a simpler question than the MC38 page: does a sample show the line it is named after? We read one sample of each study, or two. The answers are ours alone; no other source stands beside them.
+
+| Answer | Meaning |
+|---|---|
+| CT26, or B16 | Our checks named this line in the first sample, and no other |
+| Cannot be told | Too few marks could be read. This says nothing about the line |
+| Weak sign of B16 | In both samples only the second of our two checks named B16. Often few of the 35 marks of the first check had reads |
+| CT26 in one of two samples; B16 in one sample, weak sign in the other | The second sample was named CT26 or B16 and nothing else, the first gave no clear answer |
+| Another line; B16 and another line | Both samples say so. It is what the marks fit best, no proof of which cells were used, and it does not say why |
+| No line seen | No line was named in either sample |
+
+The numbers say how many of the readable marks of the line are mutated. That is not the share of its cells in the sample. [How it was done](../METHODS.md#the-ct26-page).
+
 ## If you test your own reads
 The lookup covers published studies. For your own sequencing data you need a checker, a tool that reads the data and names the tumor.
 
@@ -126,7 +140,7 @@ The test of 0.2 did not ask whether a checker names the *right* MC38 tumor. The 
 | Different tumors | Two different letters. A different result in the two papers *can* come from that alone; it does not have to |
 
 ## Questions
-**My study is not there.** No source has read it. That says nothing about its tumor. You can check your own reads on the [checker page](https://muizzer07.github.io/LineOrigin/checker/), or with [mc38id](https://github.com/gustavolac/mc38id) or
+**My study is not there.** For MC38, no source has read it. On the CT26 and B16 pages, its record did not fit our search, or its answer is not settled. That says nothing about its tumor. You can check your own reads on the [checker page](https://muizzer07.github.io/LineOrigin/checker/), or with [mc38id](https://github.com/gustavolac/mc38id) or
 [MC38-Check](https://github.com/Rahul-Gonal/MC38-Check). Read first [how often each of them is wrong](CHECKERS.md).
 
 **Does this show what is in my freezer?** No. It describes data that somebody deposited.
@@ -137,9 +151,17 @@ The test of 0.2 did not ask whether a checker names the *right* MC38 tumor. The 
 
 **Can all sources be wrong together?** Yes. They read the same public data, and at least Costa 2026, Wilder 2026, French 2026 and we had help from the same AI, Claude. That is a reason to look at the evidence yourself.
 
-**My line is not MC38.** For bulk RNA the [checker](https://muizzer07.github.io/LineOrigin/checker/) also looks for ten other mouse tumor lines. For public [CT26 studies](https://muizzer07.github.io/LineOrigin/ct26/) and [B16 studies](https://muizzer07.github.io/LineOrigin/b16/) there is a page each. The lookup itself is for MC38 only.
+**My line is not MC38.** For bulk RNA the [checker](https://muizzer07.github.io/LineOrigin/checker/) also looks for ten other mouse tumor lines. For public [CT26 studies](https://muizzer07.github.io/LineOrigin/ct26/) and [B16 studies](https://muizzer07.github.io/LineOrigin/b16/) there is a [page each](#reading-the-ct26-and-b16-pages). Published studies of other lines have no lookup yet.
 
-**I found an error.** Choose *Report an error* on the study. It opens a form on GitHub.
+**Are my files uploaded?** No. The checker reads them inside your browser, and they stay on your computer.
+
+**Does the checker work for human samples?** No. It is made for mouse tumor lines; other species were not tested.
+
+**A page says "another line" for a CT26 or B16 study. Is the study wrong?** We do not say that. The answer is about one or two samples, and a tube, a label or a file can be exchanged at any step.
+
+**How do I cite LineOrigin?** See [Cite](../README.md#cite). Cite the source of the call too, and for CT26 and B16 the study itself.
+
+**I found an error.** Choose *Report an error* on the study, or *Tell us* at the foot of the CT26 and B16 pages. It opens a form on GitHub.
 
 ## The files
 All are plain tables with tabs between the columns. You can import them into any spreadsheet program.
@@ -147,6 +169,7 @@ All are plain tables with tabs between the columns. You can import them into any
 | File | One row for each |
 |---|---|
 | [table.tsv](table.tsv) | study: who says what, and whether they agree |
+| [ct26/table.tsv](ct26/table.tsv), [b16/table.tsv](b16/table.tsv) | CT26 or B16 study: the answer and the marks |
 | [evidence_runs.tsv](evidence_runs.tsv) | sequenced sample read by Costa 2026: the marks |
 | [evidence_changes.tsv](evidence_changes.tsv) | study read by Wilder 2026: the bars |
 | [check_0_2/calls.tsv](check_0_2/calls.tsv) | sample and checker in the test of the checkers: how its answer was counted |
@@ -169,6 +192,17 @@ In a spreadsheet, import the evidence tables as **text**. Otherwise a count such
 | `wilder_2026_run`, `lineorigin_run`, `rodrigues_2026_run`, `lineorigin_cells_run`, `lineorigin_dna_run`, `lineorigin_spatial_run`, `barra_2026_run`, `french_2026_run` | The sample that was read |
 | `same_data_as` | The study that holds the reads of one sample too, under its own number |
 | `pmid`, `paper`, `paper_note` | The paper as linked by the sources, and whether it was retracted |
+
+### ct26/table.tsv and b16/table.tsv
+| Column | Content |
+|---|---|
+| `study`, `gse`, `title`, `deposited` | As in table.tsv |
+| `kind` | `culture`, `tumor`, or `not said` if the record does not tell |
+| `answer`, `detail` | The answer, and what it rests on |
+| `samples` | How many samples we read, 1 or 2 |
+| `run`, `sample_title` | The first sample |
+| `marks_mutated`, `marks_readable` | Marks of the line in it: mutated, and readable |
+| `run_2`, `sample_title_2`, `marks_mutated_2`, `marks_readable_2` | The same for the second sample, if there is one |
 
 ### evidence_runs.tsv
 | Column | Content |
