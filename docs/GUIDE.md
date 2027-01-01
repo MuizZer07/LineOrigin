@@ -85,14 +85,15 @@ Public [CT26 studies](https://muizzer07.github.io/LineOrigin/ct26/) (125) and [B
 
 | Answer | Meaning |
 |---|---|
-| CT26, or B16 | Our checks named this line in the first sample, and no other |
+| CT26, or B16 | Our checks named this line in the first sample, and none of the other lines they know |
 | Cannot be told | Too few marks could be read. This says nothing about the line |
 | Weak sign of B16 | In both samples only the second of our two checks named B16. Often few of the 35 marks of the first check had reads |
-| CT26 in one of two samples; B16 in one sample, weak sign in the other | The second sample was named CT26 or B16 and nothing else, the first gave no clear answer |
+| CT26 in one of two samples | Only the second sample was clearly named CT26, and no other line that our checks know |
+| B16 in one sample, weak sign in the other | The second sample was named B16, and no other line that our checks know. In the first, only the second check named B16 |
 | Another line; B16 and another line | Both samples say so. It is what the marks fit best, no proof of which cells were used, and it does not say why |
-| No line seen | No line was named in either sample |
+| No line seen | No line was named in either sample. One may still be there |
 
-The numbers say how many of the readable marks of the line are mutated. That is not the share of its cells in the sample. [How it was done](../METHODS.md#the-ct26-page).
+The numbers are those of the first check: how many of the readable marks of the line are mutated. That is not the share of its cells in the sample. Two samples of one study can share their cells, laboratory and processing, so the second is no independent proof. [How it was done](../METHODS.md#the-ct26-page).
 
 ## If you test your own reads
 The lookup covers published studies. For your own sequencing data you need a checker, a tool that reads the data and names the tumor.
@@ -140,7 +141,7 @@ The test of 0.2 did not ask whether a checker names the *right* MC38 tumor. The 
 | Different tumors | Two different letters. A different result in the two papers *can* come from that alone; it does not have to |
 
 ## Questions
-**My study is not there.** For MC38, no source has read it. On the CT26 and B16 pages, its record did not fit our search, or its answer is not settled. That says nothing about its tumor. You can check your own reads on the [checker page](https://muizzer07.github.io/LineOrigin/checker/), or with [mc38id](https://github.com/gustavolac/mc38id) or
+**My study is not there.** No result for it is included here. The sources did not read every study, and on the CT26 and B16 pages a study can also be left out by its record or because its answer is not settled. That says nothing about its tumor. You can check your own reads on the [checker page](https://muizzer07.github.io/LineOrigin/checker/), or with [mc38id](https://github.com/gustavolac/mc38id) or
 [MC38-Check](https://github.com/Rahul-Gonal/MC38-Check). Read first [how often each of them is wrong](CHECKERS.md).
 
 **Does this show what is in my freezer?** No. It describes data that somebody deposited.
